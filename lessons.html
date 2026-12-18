@@ -27,6 +27,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
         <link rel="stylesheet" href="style.css">
+        <script src="site.js" defer></script>
     </head>
     <body>
         <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +67,7 @@
         <article class="lesson" id="if-statements">
             <span class="card-label">Lesson 1 &middot; Python basics</span>
             <h2>If statements: my first fraud rule</h2>
-            <p>My first program was a single fraud rule: flag a transaction if the amount is over 4,000 and the fraud score is above 0.05. It's the same logic I wrote in rule engines for years, just in Python.</p>
+            <p>My first program was a single fraud rule: flag a transaction if the amount is over 4,000 and the <span class="term-wrap"><a class="term" href="glossary.html#fraud-score" aria-describedby="tip-fraud-score">fraud score</a><span class="term-tip" role="tooltip" id="tip-fraud-score">A number, usually from a model, that estimates how risky a transaction is. Higher means more likely fraud.</span></span> is above 0.05. It's the same logic I wrote in <span class="term-wrap"><a class="term" href="glossary.html#rule" aria-describedby="tip-rule">rule engines</a><span class="term-tip" role="tooltip" id="tip-rule">Software that runs many fraud rules, if-then conditions, on every transaction as it happens.</span></span> for years, just in Python.</p>
 <pre><code>transactions = [
     {"id": 1, "amount": 4500, "fraud_score": 0.07, "merchant": "Amazon",  "country": "IN"},
     {"id": 2, "amount": 120,  "fraud_score": 0.02, "merchant": "Swiggy",  "country": "IN"},
@@ -146,7 +147,7 @@ print(f"Total low risk transactions: {low}, Total medium risk transactions: {med
             <h2>Pandas: finding hidden bias in missing data</h2>
             <p>Practicing Pandas on the Titanic dataset, I found that 177 passengers had no age recorded. They survived at 29%, vs 38% overall, and 77% of them were 3rd class. Leaving them out made the analysis look better than reality.</p>
             <div class="callout callout-insight">
-                <strong>Fraud takeaway:</strong> a blank field can be a risk signal. Don't silently drop missing values.
+                <strong>Fraud takeaway:</strong> a blank field can be a risk signal. Don't silently drop <span class="term-wrap"><a class="term" href="glossary.html#missing-values" aria-describedby="tip-missing-values">missing values</a><span class="term-tip" role="tooltip" id="tip-missing-values">Fields where no data was recorded, shown as NULL in SQL and NaN in Pandas.</span></span>.
             </div>
 <pre><code>print(titanic.groupby("pclass")["survived"].mean())
 

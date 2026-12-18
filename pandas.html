@@ -27,6 +27,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
         <link rel="stylesheet" href="style.css">
+        <script src="site.js" defer></script>
     </head>
     <body>
         <a class="skip-link" href="#main">Skip to content</a>
@@ -68,7 +69,7 @@
             <h2>Group by and aggregate: which categories carry the most fraud?</h2>
             <p>
                 A fraud rate on its own can mislead. A category with a 5% fraud rate sounds alarming,
-                but not if it only has 40 transactions. So for every merchant category I wanted two
+                but not if it only has 40 transactions. So for every <span class="term-wrap"><a class="term" href="glossary.html#merchant-category" aria-describedby="tip-merchant-category">merchant category</a><span class="term-tip" role="tooltip" id="tip-merchant-category">The type of business where a purchase happened, such as grocery, gas or online shopping.</span></span> I wanted two
                 numbers side by side: how many transactions it has, and what share of them are fraud.
                 I also wanted to drop the small categories, so that a rate built on only a few
                 transactions doesn't fool me.
@@ -128,10 +129,10 @@ result = result[result["n_txns"] &gt; 20000]</code></pre>
 
             <div class="callout">
                 <strong>What the data said:</strong> 12 of the 14 categories have more than 20,000 transactions.
-                Compared with the overall fraud rate of 0.39%, the riskiest are <strong>shopping_net</strong> (1.21%, about 3&times; baseline),
+                Compared with the overall fraud rate of 0.39%, the riskiest are <strong>shopping_net</strong> (1.21%, about 3&times; <span class="term-wrap"><a class="term" href="glossary.html#baseline" aria-describedby="tip-baseline">baseline</a><span class="term-tip" role="tooltip" id="tip-baseline">The normal level you compare against, such as the overall fraud rate across all transactions.</span></span>),
                 <strong>misc_net</strong> (0.98%, about 2.5&times;) and <strong>grocery_pos</strong> (0.92%, about 2.4&times;).
                 Even the smallest of the three, misc_net, has about 267 frauds behind its rate, which is enough to trust it.
-                My hypothesis: online categories should be the ones driving <em>late-night</em> fraud, because
+                My hypothesis: <span class="term-wrap"><a class="term" href="glossary.html#card-not-present" aria-describedby="tip-card-not-present">online</a><span class="term-tip" role="tooltip" id="tip-card-not-present">Card-not-present (CNP): a payment where the card isn't physically shown to the merchant, such as an online, phone or in-app purchase.</span></span> categories should be the ones driving <em>late-night</em> fraud, because
                 an in-store purchase needs a shop that is open. That's what I test next.
             </div>
         </article>
@@ -294,8 +295,8 @@ print(frauds["time_of_day"].value_counts(normalize=True))</code></pre>
                 (1,807 of 2,145 frauds). The overall fraud rate is 0.08% by day and 1.39% at night, and
                 <em>every one</em> of the 14 categories is between 11&times; and 29&times; riskier at night.
                 My hypothesis was only partly right: the top four night categories are two online
-                (shopping_net, misc_net) and two in-store (grocery_pos, shopping_pos). I didn't expect POS at night.
-                24-hour stores or cloned cards used in person could explain it, and that's worth checking later.
+                (shopping_net, misc_net) and two in-store (grocery_pos, shopping_pos). I didn't expect <span class="term-wrap"><a class="term" href="glossary.html#pos" aria-describedby="tip-pos">POS</a><span class="term-tip" role="tooltip" id="tip-pos">Point of Sale: where an in-person payment happens, such as the card terminal at a shop's checkout.</span></span> at night.
+                24-hour stores or <span class="term-wrap"><a class="term" href="glossary.html#card-cloning" aria-describedby="tip-card-cloning">cloned cards</a><span class="term-tip" role="tooltip" id="tip-card-cloning">Fake cards carrying data copied from a real card's magnetic stripe, used to pay in person.</span></span> used in person could explain it, and that's worth checking later.
             </div>
 
             <div class="callout">
