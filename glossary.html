@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Fraud Glossary | Dhruv Sharma</title>
+        <meta name="description" content="A plain-English fraud glossary: fraud types, payment terms and the measures used to judge fraud rules, each with why it matters and where it appears on this site.">
+        <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/glossary.html">
+
+        <meta property="og:type" content="article">
+        <meta property="og:site_name" content="Dhruv Sharma">
+        <meta property="og:title" content="Fraud Glossary | Dhruv Sharma">
+        <meta property="og:description" content="A plain-English fraud glossary: fraud types, payment terms and the measures used to judge fraud rules, each with why it matters and where it appears on this site.">
+        <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/glossary.html">
+        <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Fraud Glossary | Dhruv Sharma">
+        <meta name="twitter:description" content="A plain-English fraud glossary: fraud types, payment terms and the measures used to judge fraud rules, each with why it matters and where it appears on this site.">
+        <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+
+        <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="style.css">
+        <script src="site.js" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-nav">
+            <a class="brand" href="index.html">
+                <svg class="brand-mark" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><rect x="4" y="0" width="7" height="6" rx="1.5"/><rect x="15" y="0" width="7" height="6" rx="1.5"/><rect x="0" y="4" width="26" height="18" rx="3"/></svg>
+                Dhruv Sharma
+            </a>
+            <nav aria-label="Main">
+                <a href="index.html#projects">Projects</a>
+                <a href="lessons.html">Learning Log</a>
+                <a href="pandas.html">Pandas</a>
+                <a href="practice.html">Practice</a>
+                <a href="glossary.html" aria-current="page">Glossary</a>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <main id="main">
+        <section class="band page-head">
+            <div class="wrap studs">
+                <h1>Fraud Glossary</h1>
+                <p class="hero-sub">The fraud, payments and measurement terms used across this site, in plain English. Each entry says what the term means, why it matters in fraud work, and where it shows up in my projects.</p>
+            </div>
+        </section>
+
+        <div class="read">
+
+        <div class="glossary-tools" id="glossary-tools" hidden>
+            <div class="glossary-search" role="search">
+                <label for="glossary-search">Filter terms</label>
+                <input type="search" id="glossary-search" placeholder="Try &ldquo;recall&rdquo; or &ldquo;card&rdquo;" autocomplete="off" aria-describedby="glossary-count">
+                <p class="glossary-count" id="glossary-count" aria-live="polite"></p>
+            </div>
+        </div>
+
+        <nav aria-label="Jump to letter">
+            <ul class="az">
+                <li><a href="#letter-a">A</a></li>
+                <li><a href="#letter-b">B</a></li>
+                <li><a href="#letter-c">C</a></li>
+                <li><span class="az-off" aria-hidden="true">D</span></li>
+                <li><span class="az-off" aria-hidden="true">E</span></li>
+                <li><a href="#letter-f">F</a></li>
+                <li><span class="az-off" aria-hidden="true">G</span></li>
+                <li><span class="az-off" aria-hidden="true">H</span></li>
+                <li><a href="#letter-i">I</a></li>
+                <li><span class="az-off" aria-hidden="true">J</span></li>
+                <li><span class="az-off" aria-hidden="true">K</span></li>
+                <li><a href="#letter-l">L</a></li>
+                <li><a href="#letter-m">M</a></li>
+                <li><span class="az-off" aria-hidden="true">N</span></li>
+                <li><span class="az-off" aria-hidden="true">O</span></li>
+                <li><a href="#letter-p">P</a></li>
+                <li><span class="az-off" aria-hidden="true">Q</span></li>
+                <li><a href="#letter-r">R</a></li>
+                <li><a href="#letter-s">S</a></li>
+                <li><a href="#letter-t">T</a></li>
+                <li><span class="az-off" aria-hidden="true">U</span></li>
+                <li><a href="#letter-v">V</a></li>
+                <li><span class="az-off" aria-hidden="true">W</span></li>
+                <li><span class="az-off" aria-hidden="true">X</span></li>
+                <li><span class="az-off" aria-hidden="true">Y</span></li>
+                <li><span class="az-off" aria-hidden="true">Z</span></li>
+            </ul>
+        </nav>
+
+        <p class="glossary-legend">
+            <span class="legend-dot brick-red" aria-hidden="true"></span>Fraud types
+            <span class="legend-dot brick-yellow" aria-hidden="true"></span>Payments
+            <span class="legend-dot brick-blue" aria-hidden="true"></span>Rules, data and measurement
+        </p>
+
+        <p class="glossary-count" id="glossary-empty" hidden>No terms match. Try a shorter word.</p>
+
+        <!-- ================= A ================= -->
+        <section class="letter-group" id="letter-a" aria-labelledby="h-a">
+            <h2 id="h-a">A</h2>
+            <div class="term-list">
+                <article class="term-entry brick-blue" id="accuracy">
+                    <span class="card-label">Measurement</span>
+                    <h3>Accuracy</h3>
+                    <p class="term-def">The share of all decisions a rule or model gets right, counting fraud and good transactions together.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> fraud is rare, so a rule that flags nothing can still look almost perfectly accurate while catching no fraud at all. Fraud teams use precision and recall instead.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="project1.html#step-2">Project 1, Step 2</a></p>
+                </article>
+
+                <article class="term-entry brick-red" id="account-takeover">
+                    <span class="card-label">Fraud type</span>
+                    <h3>Account takeover <span class="term-expand">(ATO)</span></h3>
+                    <p class="term-def">A criminal gets control of a real customer's account, often with stolen login details, then uses it to make purchases, move money or change the contact details.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> the activity comes from a genuine, trusted account, so its good history doesn't help. Signals like a new device, a password reset or a changed email or phone number matter more.</p>
+                </article>
+
+                <article class="term-entry brick-blue" id="alert">
+                    <span class="card-label">Rules</span>
+                    <h3>Alert</h3>
+                    <p class="term-def">A transaction or account that a rule or model has flagged for review or action.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> every alert costs analyst time and may hold up a customer, so how many alerts a rule creates matters as much as how much fraud it catches.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="project1.html#step-5">Project 1, Step 5</a></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= B ================= -->
+        <section class="letter-group" id="letter-b" aria-labelledby="h-b">
+            <h2 id="h-b">B</h2>
+            <div class="term-list">
+                <article class="term-entry brick-blue" id="baseline">
+                    <span class="card-label">Measurement</span>
+                    <h3>Baseline</h3>
+                    <p class="term-def">The normal level you compare against, such as the overall fraud rate across all transactions.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> a segment's fraud rate only means something next to the baseline. "3 times the baseline" says more than a raw percentage.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="pandas.html#groupby-agg">Pandas guide: group by and aggregate</a></p>
+                </article>
+
+                <article class="term-entry brick-yellow" id="bin">
+                    <span class="card-label">Payments</span>
+                    <h3>BIN <span class="term-expand">&ndash; Bank Identification Number</span></h3>
+                    <p class="term-def">The first 6 to 8 digits of a card number. They identify the bank that issued the card, and usually the card type and country.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> grouping activity by BIN can reveal attacks aimed at one issuer's cards, and fraudsters use known BINs to generate card numbers for card testing.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= C ================= -->
+        <section class="letter-group" id="letter-c" aria-labelledby="h-c">
+            <h2 id="h-c">C</h2>
+            <div class="term-list">
+                <article class="term-entry brick-red" id="card-cloning">
+                    <span class="card-label">Fraud type</span>
+                    <h3>Card cloning</h3>
+                    <p class="term-def">Copying the data from a card's magnetic stripe, often with a hidden skimming device, onto a fake card that can be used in person.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> it allows in-store fraud while the real card never leaves its owner. Chip cards are much harder to copy, so cloned cards are usually used where the stripe is still accepted.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="pandas.html#pivot-table">Pandas guide: pivot tables</a></p>
+                </article>
+
+                <article class="term-entry brick-yellow" id="card-not-present">
+                    <span class="card-label">Payments</span>
+                    <h3>Card-not-present <span class="term-expand">(CNP)</span></h3>
+                    <p class="term-def">A payment where the card isn't physically shown to the merchant, such as an online, phone or in-app purchase.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> the merchant can't check the physical card or its chip, so stolen card details are enough to commit the fraud. CNP checks lean on other signals, such as the device, the address and how fast purchases arrive.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="pandas.html#groupby-agg">Pandas guide: online categories</a>, <a href="pandas.html#pivot-table">pivot tables</a></p>
+                </article>
+
+                <article class="term-entry brick-red" id="card-testing">
+                    <span class="card-label">Fraud type</span>
+                    <h3>Card testing</h3>
+                    <p class="term-def">Running many small transactions with stolen or generated card numbers to find out which cards work, before using them for bigger purchases.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> a burst of small, often declined attempts at one merchant is a classic early warning. Stopping it protects cardholders before the real losses start.</p>
+                </article>
+
+                <article class="term-entry brick-yellow" id="chargeback">
+                    <span class="card-label">Payments</span>
+                    <h3>Chargeback</h3>
+                    <p class="term-def">When a cardholder disputes a transaction and the card issuer reverses it, taking the money back from the merchant.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> chargebacks are one of the main ways fraud is confirmed after the fact. Merchants lose the money and pay fees, and a high chargeback rate can bring penalties from the card networks.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= F ================= -->
+        <section class="letter-group" id="letter-f" aria-labelledby="h-f">
+            <h2 id="h-f">F</h2>
+            <div class="term-list">
+                <article class="term-entry brick-blue" id="false-positive">
+                    <span class="card-label">Measurement</span>
+                    <h3>False positive</h3>
+                    <p class="term-def">A good transaction that a rule or model wrongly flags as fraud.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> false positives block or annoy genuine customers and fill review queues. Cutting them without missing more fraud is a core goal of fraud strategy.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="index.html#about">Home: About</a>, <a href="project1.html#step-5">Project 1, Step 5</a></p>
+                </article>
+
+                <article class="term-entry brick-blue" id="fraud-rate">
+                    <span class="card-label">Measurement</span>
+                    <h3>Fraud rate</h3>
+                    <p class="term-def">The share of transactions that are fraud. With a 0/1 fraud column, it is simply the average of that column.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> it is the baseline that every segment and every rule gets compared against.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="pandas.html#groupby-agg">Pandas guide: group by and aggregate</a>, <a href="project1.html#step-2">Project 1, Step 2</a></p>
+                </article>
+
+                <article class="term-entry brick-blue" id="fraud-score">
+                    <span class="card-label">Rules</span>
+                    <h3>Fraud score</h3>
+                    <p class="term-def">A number, usually produced by a model, that estimates how risky a transaction is. A higher score means more likely fraud.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> rules often combine a score with other conditions, such as "amount over a limit and score above a cutoff", to decide what to flag.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="lessons.html#if-statements">Learning Log, Lesson 1</a></p>
+                </article>
+
+                <article class="term-entry brick-red" id="friendly-fraud">
+                    <span class="card-label">Fraud type</span>
+                    <h3>Friendly fraud</h3>
+                    <p class="term-def">A cardholder disputes a purchase they made or allowed, claiming it was fraud or never arrived. Sometimes it's an honest mistake, like a forgotten purchase or one made by a family member.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> it looks like real fraud in chargeback data, so it can distort fraud numbers, and the merchant usually bears the cost.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= I ================= -->
+        <section class="letter-group" id="letter-i" aria-labelledby="h-i">
+            <h2 id="h-i">I</h2>
+            <div class="term-list">
+                <article class="term-entry brick-blue" id="imbalanced-data">
+                    <span class="card-label">Data</span>
+                    <h3>Imbalanced data</h3>
+                    <p class="term-def">A dataset where one outcome is much rarer than the other, like fraud at 0.39% of transactions.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> it makes accuracy misleading, and it means even a small share of false alerts can outnumber the real fraud a rule catches.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="project1.html#step-2">Project 1, Step 2</a></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= L ================= -->
+        <section class="letter-group" id="letter-l" aria-labelledby="h-l">
+            <h2 id="h-l">L</h2>
+            <div class="term-list">
+                <article class="term-entry brick-blue" id="logistic-regression">
+                    <span class="card-label">Models</span>
+                    <h3>Logistic regression</h3>
+                    <p class="term-def">A simple statistical model that estimates the probability of a yes-or-no outcome, such as fraud or not fraud, from several inputs at once.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> it is a common first model because it is fast to build and easy to explain, which helps when a decision has to be justified to a customer or a regulator.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="project1.html#next-build">Project 1, Next build</a></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= M ================= -->
+        <section class="letter-group" id="letter-m" aria-labelledby="h-m">
+            <h2 id="h-m">M</h2>
+            <div class="term-list">
+                <article class="term-entry brick-yellow" id="merchant-category">
+                    <span class="card-label">Payments</span>
+                    <h3>Merchant category</h3>
+                    <p class="term-def">The type of business where a purchase happened, such as grocery, gas or online shopping. Card networks label these with merchant category codes (MCCs).</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> fraud rates differ a lot between categories, so category is one of the most useful signals to add to a rule.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="pandas.html#groupby-agg">Pandas guide: group by and aggregate</a>, <a href="project1.html#next-build">Project 1, Next build</a></p>
+                </article>
+
+                <article class="term-entry brick-blue" id="missing-values">
+                    <span class="card-label">Data</span>
+                    <h3>Missing values</h3>
+                    <p class="term-def">Fields where no data was recorded, shown as NULL in SQL and NaN in Pandas.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> a blank field can itself be a risk signal, and quietly dropping rows with blanks can bias the results.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="lessons.html#pandas">Learning Log, Lesson 4</a></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= P ================= -->
+        <section class="letter-group" id="letter-p" aria-labelledby="h-p">
+            <h2 id="h-p">P</h2>
+            <div class="term-list">
+                <article class="term-entry brick-red" id="phishing">
+                    <span class="card-label">Fraud type</span>
+                    <h3>Phishing</h3>
+                    <p class="term-def">Tricking people into handing over login details, card numbers or other personal information, usually with fake emails or websites made to look like a real company.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> details stolen this way feed account takeover and card fraud later, so phishing is often the first step of a bigger attack.</p>
+                </article>
+
+                <article class="term-entry brick-yellow" id="pos">
+                    <span class="card-label">Payments</span>
+                    <h3>POS <span class="term-expand">&ndash; Point of Sale</span></h3>
+                    <p class="term-def">Where an in-person payment happens, such as the card terminal at a shop's checkout. In my dataset, category names ending in <code>_pos</code> are in-store purchases.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> in-person payments carry different risks from online ones. Chip cards make them harder to fake, but stolen and cloned cards are still used at the checkout.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="pandas.html#groupby-agg">Pandas guide: group by and aggregate</a>, <a href="pandas.html#pivot-table">pivot tables</a></p>
+                </article>
+
+                <article class="term-entry brick-blue" id="precision">
+                    <span class="card-label">Measurement</span>
+                    <h3>Precision</h3>
+                    <p class="term-def">Of all the transactions a rule flags, the share that are really fraud.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> low precision means many good customers are stopped for every fraud caught, which costs both goodwill and review time.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="project1.html#step-2">Project 1, Step 2</a>, <a href="index.html#projects">Home: Case studies</a></p>
+                </article>
+
+                <article class="term-entry brick-blue" id="precision-recall-curve">
+                    <span class="card-label">Measurement</span>
+                    <h3>Precision-recall curve</h3>
+                    <p class="term-def">A chart of precision against recall as a rule's or model's threshold moves.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> it shows the trade-off between catching fraud and creating false alerts in one picture, and it suits rare events like fraud better than accuracy does.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="project1.html#step-4">Project 1, Step 4</a>, <a href="project1.html#next-build">Next build</a></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= R ================= -->
+        <section class="letter-group" id="letter-r" aria-labelledby="h-r">
+            <h2 id="h-r">R</h2>
+            <div class="term-list">
+                <article class="term-entry brick-blue" id="recall">
+                    <span class="card-label">Measurement</span>
+                    <h3>Recall</h3>
+                    <p class="term-def">Of all the fraud, the share a rule catches. It is also called the detection rate.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> low recall means fraud gets through and turns into losses.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="project1.html#step-2">Project 1, Step 2</a>, <a href="index.html#projects">Home: Case studies</a></p>
+                </article>
+
+                <article class="term-entry brick-blue" id="roc-curve">
+                    <span class="card-label">Measurement</span>
+                    <h3>ROC curve <span class="term-expand">&ndash; Receiver Operating Characteristic</span></h3>
+                    <p class="term-def">A chart of the share of fraud caught against the share of good transactions wrongly flagged, across every threshold. The area under it (AUC) sums it up in one number.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> it is a standard way to compare models. When fraud is very rare, a precision-recall curve often shows the differences more clearly.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="project1.html#next-build">Project 1, Next build</a></p>
+                </article>
+
+                <article class="term-entry brick-blue" id="rule">
+                    <span class="card-label">Rules</span>
+                    <h3>Rule <span class="term-expand">(fraud rule)</span></h3>
+                    <p class="term-def">An if-then condition that flags, holds or declines a transaction, such as "amount over $300 at night". A rule engine is the software that runs many rules on every transaction as it happens.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> rules are fast to change and easy to explain, so they are often the first line of defense, working alongside models.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="project1.html#step-3">Project 1, Step 3</a>, <a href="lessons.html#if-statements">Learning Log, Lesson 1</a></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= S ================= -->
+        <section class="letter-group" id="letter-s" aria-labelledby="h-s">
+            <h2 id="h-s">S</h2>
+            <div class="term-list">
+                <article class="term-entry brick-blue" id="simulated-data">
+                    <span class="card-label">Data</span>
+                    <h3>Simulated data</h3>
+                    <p class="term-def">Data generated by a program to look like real activity, instead of being collected from real customers.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> real fraud data is private, so public simulated datasets let people practice. Their patterns can be cleaner than real life, so a finding needs testing on real data before anyone acts on it.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="index.html">Home</a>, <a href="project1.html#step-2">Project 1, Step 2</a>, <a href="pandas.html">Pandas guide</a></p>
+                </article>
+
+                <article class="term-entry brick-red" id="smishing">
+                    <span class="card-label">Fraud type</span>
+                    <h3>Smishing <span class="term-expand">(SMS phishing)</span></h3>
+                    <p class="term-def">Phishing by text message, such as a fake delivery notice or bank alert with a link to a fake website.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> texts feel personal and urgent, and links are hard to check on a phone, which makes this a common route to stolen card details and account takeover.</p>
+                </article>
+
+                <article class="term-entry brick-red" id="synthetic-identity">
+                    <span class="card-label">Fraud type</span>
+                    <h3>Synthetic identity</h3>
+                    <p class="term-def">A fake identity built by mixing real and made-up details, for example a real ID number with an invented name and date of birth.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> there is no real victim to notice and complain, so these accounts can build up credit for months and then max it out and disappear.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= T ================= -->
+        <section class="letter-group" id="letter-t" aria-labelledby="h-t">
+            <h2 id="h-t">T</h2>
+            <div class="term-list">
+                <article class="term-entry brick-blue" id="threshold">
+                    <span class="card-label">Rules</span>
+                    <h3>Threshold</h3>
+                    <p class="term-def">The cutoff value where a rule or model switches from "don't flag" to "flag", such as an amount or a score.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> moving the threshold trades recall for precision. Lower it and you catch more fraud but stop more good customers.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="project1.html#step-1">Project 1, Step 1</a></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= V ================= -->
+        <section class="letter-group" id="letter-v" aria-labelledby="h-v">
+            <h2 id="h-v">V</h2>
+            <div class="term-list">
+                <article class="term-entry brick-blue" id="velocity-check">
+                    <span class="card-label">Rules</span>
+                    <h3>Velocity check</h3>
+                    <p class="term-def">A rule that counts how often something happens in a short time, such as purchases per card per hour or new accounts per device per day.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> fraud often comes in bursts, as in card testing, and velocity checks catch patterns that a rule looking at one transaction at a time would miss.</p>
+                </article>
+
+                <article class="term-entry brick-red" id="vishing">
+                    <span class="card-label">Fraud type</span>
+                    <h3>Vishing <span class="term-expand">(voice phishing)</span></h3>
+                    <p class="term-def">Phishing by phone call. The caller pretends to be a bank, a company or an official to get information, or to talk the victim into sending money.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> when the victim makes the payment themselves, the transaction looks genuine, so it is hard to stop and hard to recover.</p>
+                </article>
+            </div>
+        </section>
+
+        </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built by hand with HTML and CSS while learning to code.</span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
+    </body>
+</html>

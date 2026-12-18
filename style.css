@@ -530,6 +530,120 @@ figcaption { color: var(--muted); font-size: var(--fs-1); margin-top: 10px; }
 .site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px var(--sp-3); }
 .site-footer a { color: var(--on-navy); }
 
+/* ---------- Glossary page ---------- */
+
+[hidden] { display: none !important; }
+
+.glossary-tools { display: grid; gap: var(--sp-2); margin: var(--sp-4) 0 var(--sp-2); }
+.glossary-search label { display: block; font-family: var(--font-head); font-weight: 600; margin-bottom: 6px; }
+.glossary-search input {
+    width: 100%;
+    max-width: 440px;
+    min-height: 48px;
+    padding: 0 14px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 2px solid var(--line-strong);
+    border-radius: var(--r-md);
+}
+.glossary-search input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-color: var(--blue); }
+.glossary-count { color: var(--muted); font-size: var(--fs-1); margin: 6px 0 0; }
+
+.az { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: var(--sp-2) 0 0; }
+.az a, .az-off {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--r-sm);
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+.az a { background: var(--surface); color: var(--ink); text-decoration: none; border: 1px solid var(--line); box-shadow: 0 2px 0 var(--line-strong); }
+.az a:hover { color: var(--blue); border-color: var(--blue); }
+.az-off { color: var(--muted); }
+
+.letter-group { margin-top: var(--sp-5); scroll-margin-top: 88px; }
+.letter-group > h2 {
+    font-size: var(--fs-5);
+    color: var(--red-ink);
+    margin: 0 0 var(--sp-2);
+    padding-bottom: var(--sp-1);
+    border-bottom: 2px solid var(--line);
+}
+
+.term-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: var(--sp-3); }
+.term-entry {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 6px solid var(--accent);
+    border-radius: var(--r-md);
+    padding: var(--sp-3);
+    box-shadow: var(--shadow-brick);
+    scroll-margin-top: 88px;
+}
+.term-entry h3 { margin: 6px 0 var(--sp-1); }
+.term-expand { font-family: var(--font-body); font-weight: 500; font-size: var(--fs-2); color: var(--muted); letter-spacing: 0; }
+.term-entry p { margin: 0 0 10px; font-size: 0.97rem; }
+.term-entry p:last-child { margin-bottom: 0; }
+.term-why, .term-used { color: var(--muted); }
+.term-why strong, .term-used strong { color: var(--ink); }
+.term-entry:target { box-shadow: 0 0 0 3px var(--yellow), var(--shadow-brick); }
+
+.glossary-legend { color: var(--muted); font-size: var(--fs-1); margin: var(--sp-2) 0 0; }
+.legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 10px; vertical-align: baseline; background: var(--accent); }
+.legend-dot:first-child { margin-left: 0; }
+
+/* ---------- Glossary terms inside articles ---------- */
+
+/* The word links to its glossary entry; the short definition shows on hover and on keyboard focus */
+.term-wrap { position: relative; }
+a.term {
+    color: inherit;
+    text-decoration: underline dotted var(--blue);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+a.term:hover { color: var(--blue); }
+.term-tip {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 8px);
+    z-index: 20;
+    width: max-content;
+    max-width: min(19rem, 80vw);
+    padding: 10px 12px;
+    background: var(--navy);
+    color: var(--on-navy);
+    border: 1px solid var(--line-strong);
+    border-top: 3px solid var(--yellow);
+    border-radius: var(--r-sm);
+    box-shadow: 0 10px 24px rgba(20, 33, 61, 0.25);
+    font: 400 0.875rem/1.5 var(--font-body);
+    letter-spacing: normal;
+    text-transform: none;
+    text-align: left;
+    white-space: normal;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+.term-tip::before {   /* invisible bridge, so the pointer can move onto the tip */
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -12px;
+    height: 12px;
+}
+@media (hover: hover) {
+    .term-wrap:hover .term-tip { visibility: visible; opacity: 1; }
+}
+.term:focus-visible + .term-tip { visibility: visible; opacity: 1; }
+.tips-off .term-tip { visibility: hidden !important; opacity: 0 !important; }
+
 /* ---------- Motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
