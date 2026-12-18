@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="style.css">
+        <title>Learning Log | Dhruv Sharma</title>
+    </head>
+    <body>
+        <header class="site-nav">
+            <a class="brand" href="index.html">Dhruv Sharma</a>
+            <nav>
+                <a href="index.html#projects">Projects</a>
+                <a href="lessons.html">Learning Log</a>
+                <a href="pandas.html">Pandas</a>
+                <a href="practice.html">Practice</a>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <h1>My Learning Log</h1>
+        <p class="hero-sub">A record of what I've learned so far, in order. Each entry is a real exercise I wrote myself, with the mistakes I made along the way.</p>
+
+        <ol class="toc">
+            <li><a href="#if-statements">If statements: my first fraud rule</a></li>
+            <li><a href="#functions">Functions: a reusable rule</a></li>
+            <li><a href="#loops">Lists and loops: scoring many transactions</a></li>
+            <li><a href="#pandas">Pandas: finding hidden bias in missing data</a></li>
+        </ol>
+
+        <article class="lesson" id="if-statements">
+            <span class="card-label">Lesson 1 &middot; Python basics</span>
+            <h2>If statements: my first fraud rule</h2>
+            <p>My first program was a single fraud rule: flag a transaction if the amount is over 4,000 and the fraud score is above 0.05. It's the same logic I wrote in rule engines for years, just in Python.</p>
+<pre><code>transactions = [
+    {"id": 1, "amount": 4500, "fraud_score": 0.07, "merchant": "Amazon",  "country": "IN"},
+    {"id": 2, "amount": 120,  "fraud_score": 0.02, "merchant": "Swiggy",  "country": "IN"},
+    {"id": 3, "amount": 9000, "fraud_score": 0.12, "merchant": "Apple",   "country": "US"},
+    {"id": 4, "amount": 6200, "fraud_score": 0.09, "merchant": "Unknown", "country": "NG"},
+    {"id": 5, "amount": 4100, "fraud_score": 0.06, "merchant": "Flipkart","country": "IN"},
+]
+
+def check_transactions(amount, fraud_score, country):
+    if amount > 4000 and fraud_score > 0.05 and country != "US":
+        return "FLAG"
+    else:
+        return "APPROVE"
+
+flag_count = 0
+for txn in transactions:
+    flag_result = check_transactions(txn["amount"], txn["fraud_score"], txn["country"])
+    if flag_result == "FLAG":
+        print("Transaction ID:", txn["id"], "Result", flag_result)
+        flag_count += 1
+
+print("Number of flagged transactions:", flag_count)</code></pre>
+        </article>
+
+        <article class="lesson" id="functions">
+            <span class="card-label">Lesson 2 &middot; Python basics</span>
+            <h2>Functions: a reusable rule</h2>
+            <p>Next I wrapped the rule in a function so it could score any transaction.</p>
+            <div class="callout">
+                <strong>Bug I hit:</strong> I used a variable the function couldn't see, and Python told me "name is not defined". The fix was to pass it in as a parameter.
+            </div>
+<pre><code>def check_transactions(amount, fraud_score, country):
+    if amount > 4000 and fraud_score > 0.05 and country != "US":
+        return "FLAG"
+    else:
+        return "APPROVE"</code></pre>
+        </article>
+
+        <article class="lesson" id="loops">
+            <span class="card-label">Lesson 3 &middot; Python basics</span>
+            <h2>Lists and loops: scoring many transactions</h2>
+            <p>Then I looped over a list of transactions and sorted them into HIGH, MEDIUM and LOW risk.</p>
+            <div class="callout">
+                <strong>Bug I hit:</strong> a missing upper limit on MEDIUM sent high-risk transactions into the wrong bucket, a classic rule-ordering bug.
+            </div>
+<pre><code>transactions = [
+    {"id": 1, "amount": 4500, "fraud_score": 0.07, "merchant": "Amazon",  "country": "IN"},
+    {"id": 2, "amount": 120,  "fraud_score": 0.02, "merchant": "Swiggy",  "country": "IN"},
+    {"id": 3, "amount": 9000, "fraud_score": 0.12, "merchant": "Apple",   "country": "US"},
+    {"id": 4, "amount": 6200, "fraud_score": 0.09, "merchant": "Unknown", "country": "NG"},
+    {"id": 5, "amount": 4100, "fraud_score": 0.06, "merchant": "Flipkart","country": "IN"},
+]
+
+def risk_level(amount, fraud_score):
+    if fraud_score >= 0.05 and fraud_score &lt; 0.10 and amount > 4000:
+        return "MEDIUM"
+    elif fraud_score >= 0.10:
+        return "HIGH"
+    else:
+        return "LOW"
+
+low, medium, high = 0, 0, 0
+for txn in transactions:
+    level = risk_level(txn["amount"], txn["fraud_score"])
+    print(f"Transaction ID: {txn['id']}, Risk level: {level}")
+    if level == "LOW":
+        low += 1
+    elif level == "MEDIUM":
+        medium += 1
+    elif level == "HIGH":
+        high += 1
+print(f"Total low risk transactions: {low}, Total medium risk transactions: {medium}, Total high risk transactions: {high}")</code></pre>
+        </article>
+
+        <article class="lesson" id="pandas">
+            <span class="card-label">Lesson 4 &middot; Pandas</span>
+            <h2>Pandas: finding hidden bias in missing data</h2>
+            <p>Practising Pandas on the Titanic dataset, I found that 177 passengers had no age recorded. They survived at 29%, vs 38% overall, and 77% of them were 3rd class. Leaving them out made the analysis look better than reality.</p>
+            <div class="callout callout-insight">
+                <strong>Fraud takeaway:</strong> a blank field can be a risk signal. Don't silently drop missing values.
+            </div>
+<pre><code>print(titanic.groupby("pclass")["survived"].mean())
+
+print(titanic["survived"].mean())
+
+print(titanic.groupby("sex")["survived"].mean())
+print(titanic.groupby(["sex", "age"])["survived"].mean())
+print(titanic.groupby(["sex", "pclass"])["survived"].mean())
+
+#1st class females have the highest survival rate, while 3rd class males have the lowest survival rate.
+
+titanic['age_group'] = pd.cut(titanic["age"], bins=[0, 12, 18, 60, 80], labels=["Child", "Teen", "Adult", "Senior"]).cat.add_categories("Unknown")
+print(titanic['age_group'].value_counts())
+
+print(titanic.groupby(["age_group"])["survived"].mean())
+
+print(titanic["age_group"].isna().sum())
+
+titanic["age_group"] = titanic["age_group"].fillna("Unknown")
+
+print(titanic.groupby(["age_group"])["survived"].mean())
+
+# Unknown were mainly 3rd class male passengers, earlier leaving them out had skewed the results.
+
+print(titanic[titanic["age_group"] == "Unknown"].value_counts("pclass"))
+
+print(titanic[titanic["age_group"] == "Unknown"].value_counts(["pclass", "sex"]))</code></pre>
+        </article>
+
+        <p class="footer-note">Next up: SQL to Pandas practice questions. <a href="index.html">Back to Home</a></p>
+    </body>
+</html>

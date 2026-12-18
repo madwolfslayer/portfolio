@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="style.css">
+        <title>SQL to Pandas Practice | Dhruv Sharma</title>
+    </head>
+    <body>
+        <header class="site-nav">
+            <a class="brand" href="index.html">Dhruv Sharma</a>
+            <nav>
+                <a href="index.html#projects">Projects</a>
+                <a href="lessons.html">Learning Log</a>
+                <a href="pandas.html">Pandas</a>
+                <a href="practice.html">Practice</a>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <h1>SQL to Pandas Practice</h1>
+        <p class="hero-sub">I've written SQL for years. Here I solve interview-style data questions twice: first in SQL, the way I'd normally do it, then in Pandas, mapping each SQL idea to its Pandas equivalent.</p>
+
+        <ol class="toc">
+            <li><a href="#lc175">LeetCode 175: Combine Two Tables</a></li>
+            <li><a href="#lc176">LeetCode 176: Second Highest Salary</a></li>
+            <li><a href="#lc181">LeetCode 181: Employees Earning More Than Their Managers</a></li>
+            <li><a href="#lc182">LeetCode 182: Duplicate Emails</a></li>
+            <li><a href="#lc183">LeetCode 183: Customers Who Never Order</a></li>
+        </ol>
+
+        <!-- ================= LC 175 ================= -->
+        <article class="lesson" id="lc175">
+            <span class="card-label">LeetCode 175 &middot; Easy &middot; Joins</span>
+            <h2>Combine Two Tables</h2>
+            <p>
+                For every person, show their first name, last name, city and state.
+                If a person has no address, city and state should be null.
+                (<a href="https://leetcode.com/problems/combine-two-tables/" target="_blank" rel="noopener noreferrer">Problem on LeetCode</a>)
+            </p>
+
+            <span class="code-label">SQL</span>
+<pre><code>SELECT p.firstName, p.lastName, a.city, a.state
+FROM Person p
+LEFT JOIN Address a
+  ON p.personId = a.personId;</code></pre>
+
+            <span class="code-label">Pandas</span>
+<pre><code>def combine_two_tables(person: pd.DataFrame, address: pd.DataFrame) -> pd.DataFrame:
+    # LEFT JOIN person to address, on personId
+    merged_table = person.merge(address, how="left", on="personId")
+    # Keep only the 4 columns, in order
+    merged_table_filtered = merged_table[["firstName", "lastName", "city", "state"]]
+    return merged_table_filtered</code></pre>
+
+            <table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>LEFT JOIN ... ON</code></td><td><code>left_df.merge(right_df, how="left", on="col")</code></td></tr>
+                    <tr><td><code>SELECT a, b</code></td><td><code>df[["a", "b"]]</code></td></tr>
+                    <tr><td><code>NULL</code></td><td><code>NaN</code></td></tr>
+                </tbody>
+            </table>
+
+            <div class="callout">
+                <strong>Gotcha:</strong> <code>merge()</code> defaults to an <em>inner</em> join. Forget <code>how="left"</code> and people without an address silently disappear.
+            </div>
+        </article>
+
+        <!-- ================= LC 176 ================= -->
+        <article class="lesson" id="lc176">
+            <span class="card-label">LeetCode 176 &middot; Medium &middot; Aggregation, subqueries</span>
+            <h2>Second Highest Salary</h2>
+            <p>
+                Find the second highest distinct salary. If there isn't one, return null.
+                (<a href="https://leetcode.com/problems/second-highest-salary/" target="_blank" rel="noopener noreferrer">Problem on LeetCode</a>)
+            </p>
+
+            <span class="code-label">SQL</span>
+<pre><code>SELECT MAX(salary) AS SecondHighestSalary
+FROM Employee
+WHERE salary NOT IN (SELECT MAX(salary) FROM Employee);</code></pre>
+
+            <span class="code-label">Pandas</span>
+<pre><code>def second_highest_salary(employee: pd.DataFrame) -> pd.DataFrame:
+    # The subquery: highest salary
+    top = employee["salary"].max()
+    # The WHERE: rows that are not the highest
+    mask = employee["salary"] != top
+    # MAX of what's left (NaN if nothing is left)
+    new_max = employee.loc[mask, "salary"].max()
+    # AS SecondHighestSalary: one-row result table
+    return pd.DataFrame({"SecondHighestSalary": [new_max]})</code></pre>
+
+            <table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>SELECT MAX(col)</code></td><td><code>df["col"].max()</code></td></tr>
+                    <tr><td><code>WHERE col &lt;&gt; value</code></td><td><code>df[df["col"] != value]</code></td></tr>
+                    <tr><td><code>SELECT col ... WHERE ...</code></td><td><code>df.loc[mask, "col"]</code></td></tr>
+                    <tr><td><code>MAX()</code> of zero rows is <code>NULL</code></td><td><code>.max()</code> of an empty Series is <code>NaN</code></td></tr>
+                    <tr><td><code>AS alias</code> (one value)</td><td><code>pd.DataFrame({"alias": [value]})</code></td></tr>
+                </tbody>
+            </table>
+
+            <div class="callout">
+                <strong>Bugs I hit:</strong> I first called <code>.max()</code> on the whole filtered table, which returns the max of <em>every</em> column, and I put <code>'salary'</code> in quotes inside the result, which printed the word "salary" instead of the number.
+            </div>
+            <div class="callout callout-insight">
+                <strong>Why this approach:</strong> "max excluding the max" handles duplicate top salaries (300, 300, 200 returns 200) and returns null automatically when there's no second salary.
+            </div>
+        </article>
+
+        <!-- ================= LC 181 ================= -->
+        <article class="lesson" id="lc181">
+            <span class="card-label">LeetCode 181 &middot; Easy &middot; Self-joins</span>
+            <h2>Employees Earning More Than Their Managers</h2>
+            <p>
+                Each employee may have a manager, stored as another row in the same table.
+                Return the names of employees who earn more than their manager.
+                (<a href="https://leetcode.com/problems/employees-earning-more-than-their-managers/" target="_blank" rel="noopener noreferrer">Problem on LeetCode</a>)
+            </p>
+
+            <span class="code-label">SQL</span>
+<pre><code>SELECT e.name AS Employee
+FROM Employee e
+JOIN Employee m
+  ON e.managerId = m.id
+WHERE e.salary > m.salary;</code></pre>
+
+            <span class="code-label">Pandas</span>
+<pre><code>def find_employees(employee: pd.DataFrame) -> pd.DataFrame:
+    # Self-join: each employee's managerId matches the manager's id
+    joined_table = employee.merge(employee, left_on="managerId", right_on="id",
+                                  suffixes=["_emp", "_man"])
+    # WHERE e.salary > m.salary
+    filtered = joined_table[joined_table["salary_emp"] > joined_table["salary_man"]]
+    # AS Employee
+    f_new = filtered.rename(columns={"name_emp": "Employee"})
+    return f_new[["Employee"]]</code></pre>
+
+            <table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>JOIN ... ON a.x = b.y</code></td><td><code>merge(..., left_on="x", right_on="y")</code></td></tr>
+                    <tr><td>Self-join with aliases <code>e</code> / <code>m</code></td><td><code>df.merge(df, ..., suffixes=["_emp", "_man"])</code></td></tr>
+                    <tr><td><code>WHERE col1 &gt; col2</code></td><td><code>df[df["col1"] &gt; df["col2"]]</code></td></tr>
+                    <tr><td><code>AS alias</code></td><td><code>.rename(columns={"old": "new"})</code></td></tr>
+                </tbody>
+            </table>
+
+            <div class="callout">
+                <strong>Bug I hit:</strong> I returned <code>f_new["Employee"]</code>, a Series (one column on its own). LeetCode wants a DataFrame, so it needs double brackets: <code>f_new[["Employee"]]</code>.
+            </div>
+        </article>
+
+        <!-- ================= LC 182 ================= -->
+        <article class="lesson" id="lc182">
+            <span class="card-label">LeetCode 182 &middot; Easy &middot; Group by + Having</span>
+            <h2>Duplicate Emails</h2>
+            <p>
+                A table of people and their emails. Return every email that appears more than once, listed once each.
+                (<a href="https://leetcode.com/problems/duplicate-emails/" target="_blank" rel="noopener noreferrer">Problem on LeetCode</a>)
+            </p>
+
+            <span class="code-label">SQL</span>
+<pre><code>SELECT email AS Email
+FROM Person
+GROUP BY email
+HAVING COUNT(id) > 1;</code></pre>
+
+            <span class="code-label">Pandas</span>
+<pre><code>def duplicate_emails(person: pd.DataFrame) -> pd.DataFrame:
+    # GROUP BY email, COUNT(*) as a normal table
+    counts = person.groupby("email").size().reset_index(name="cnt")
+    # HAVING COUNT(*) > 1
+    cnt_updated = counts[counts["cnt"] > 1]
+    # SELECT email AS Email
+    emails = cnt_updated[["email"]]
+    return emails.rename(columns={"email": "Email"})</code></pre>
+
+            <table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>GROUP BY email</code> + <code>COUNT(*)</code></td><td><code>df.groupby("email").size()</code></td></tr>
+                    <tr><td>(grouped result back to a table)</td><td><code>.reset_index(name="cnt")</code></td></tr>
+                    <tr><td><code>HAVING COUNT(*) &gt; 1</code></td><td>a normal filter after the groupby: <code>t[t["cnt"] &gt; 1]</code></td></tr>
+                    <tr><td><code>AS alias</code></td><td><code>.rename(columns={"old": "new"})</code></td></tr>
+                </tbody>
+            </table>
+
+            <div class="callout callout-insight">
+                <strong>What clicked:</strong> Pandas has no separate <code>HAVING</code>. Filter <em>before</em> the <code>groupby</code> and it acts like <code>WHERE</code>; filter <em>after</em> it and it acts like <code>HAVING</code>. In fraud work this is the "cards with more than N transactions" check.
+            </div>
+        </article>
+
+        <!-- ================= LC 183 ================= -->
+        <article class="lesson" id="lc183">
+            <span class="card-label">LeetCode 183 &middot; Easy &middot; Anti-joins</span>
+            <h2>Customers Who Never Order</h2>
+            <p>
+                A customers table and an orders table. Return the customers who have never placed an order.
+                (<a href="https://leetcode.com/problems/customers-who-never-order/" target="_blank" rel="noopener noreferrer">Problem on LeetCode</a>)
+            </p>
+
+            <span class="code-label">SQL</span>
+<pre><code>SELECT c.name AS Customers
+FROM Customers c
+LEFT JOIN Orders o
+  ON c.id = o.customerId
+WHERE o.customerId IS NULL;</code></pre>
+
+            <span class="code-label">Pandas</span>
+<pre><code>def find_customers(customers: pd.DataFrame, orders: pd.DataFrame) -> pd.DataFrame:
+    # LEFT JOIN customers to orders
+    new_data = customers.merge(orders, how="left", left_on="id", right_on="customerId")
+    # WHERE o.customerId IS NULL: no matching order
+    new_data1 = new_data[new_data["customerId"].isna()]
+    # SELECT c.name AS Customers
+    cust = new_data1[["name"]]
+    return cust.rename(columns={"name": "Customers"})</code></pre>
+
+            <table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>LEFT JOIN ... ON c.id = o.customerId</code></td><td><code>merge(..., how="left", left_on="id", right_on="customerId")</code></td></tr>
+                    <tr><td><code>WHERE col IS NULL</code></td><td><code>df[df["col"].isna()]</code></td></tr>
+                    <tr><td><code>WHERE id NOT IN (SELECT ...)</code></td><td><code>df[~df["id"].isin(other["col"])]</code></td></tr>
+                    <tr><td><code>AS alias</code></td><td><code>.rename(columns={"old": "new"})</code></td></tr>
+                </tbody>
+            </table>
+
+            <div class="callout">
+                <strong>Bug I hit:</strong> I left out <code>how="left"</code>, so Pandas did its default inner join. Customers with no orders were dropped before the <code>IS NULL</code> filter ran, and the result was empty. In Pandas, the join type always has to be written out.
+            </div>
+        </article>
+
+        <p class="footer-note">More questions added as I solve them. <a href="index.html">Back to Home</a></p>
+    </body>
+</html>

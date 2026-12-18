@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="style.css">
+        <title>Project 1: Night-time Fraud Rule | Dhruv Sharma</title>
+    </head>
+    <body>
+        <header class="site-nav">
+            <a class="brand" href="index.html">Dhruv Sharma</a>
+            <nav>
+                <a href="index.html#projects">Projects</a>
+                <a href="lessons.html">Learning Log</a>
+                <a href="pandas.html">Pandas</a>
+                <a href="practice.html">Practice</a>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <span class="card-label">Case study &middot; Pandas, Matplotlib</span>
+        <h1>Project 1: Night-time Fraud Rule</h1>
+        <h2 class="tagline">Finding the right amount threshold with precision and recall</h2>
+
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-value">555,719</span>
+                <span class="stat-label">transactions analysed</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value">0.39%</span>
+                <span class="stat-label">are fraud (2,145)</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value">$300</span>
+                <span class="stat-label">chosen threshold</span>
+            </div>
+        </div>
+
+        <h2>The Problem</h2>
+        <p>
+            Fraud teams often write rules like "flag large transactions at night." But where
+            exactly should the amount cutoff be? Set it too low and good customers get blocked;
+            set it too high and fraud slips through. I tested 20 thresholds to find the balance.
+        </p>
+
+        <h2>The Data</h2>
+        <p>
+            I used a public card-transaction dataset from Kaggle
+            (<a href="https://www.kaggle.com/datasets/kartik2112/fraud-detection" target="_blank" rel="noopener noreferrer">kartik2112/fraud-detection</a>),
+            a simulated dataset of 555,719 test transactions. Only 0.39% of them are fraud.
+        </p>
+        <p>
+            That imbalance is why <strong>accuracy is useless here</strong>. A "rule" that never
+            flags anything would be 99.61% accurate and catch zero fraud. So I measured two things instead:
+        </p>
+        <ul>
+            <li><strong>Precision:</strong> of the transactions I flag, how many are really fraud? (Low precision means angry good customers.)</li>
+            <li><strong>Recall:</strong> of all the fraud, how much do I catch? (Low recall means losses.)</li>
+        </ul>
+
+        <h2>The Rule</h2>
+        <p>
+            While exploring the data I found that 84% of fraud happens between 10pm and 3am,
+            so the rule combines time and amount:
+        </p>
+        <pre><code>flag = (hour in [22, 23, 0, 1, 2, 3]) AND (amount &gt; threshold)</code></pre>
+        <p>
+            I ran it for every threshold from $50 to $1,000 in steps of $50, using a Pandas loop,
+            and recorded precision and recall each time.
+        </p>
+
+        <h2>Results</h2>
+        <figure>
+            <img src="precision_recall_tradeoff.png" alt="Line chart of precision and recall across amount thresholds from $50 to $1000. Recall falls as the threshold rises, with a sharp drop between $300 and $350; precision rises to a peak of about 61% at $750.">
+            <figcaption>Precision (blue) and recall (orange) for the night-time rule at each amount threshold.</figcaption>
+        </figure>
+        <table>
+            <thead>
+                <tr>
+                    <th>Threshold</th>
+                    <th>Flagged</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>$50</td><td>67,502</td><td>2.1%</td><td>66.2%</td></tr>
+                <tr><td>$200</td><td>7,035</td><td>19.4%</td><td>63.5%</td></tr>
+                <tr class="highlight"><td>$300</td><td>3,600</td><td>33.3%</td><td>55.9%</td></tr>
+                <tr><td>$350</td><td>2,914</td><td>32.4%</td><td>44.0%</td></tr>
+                <tr><td>$500</td><td>1,988</td><td>44.3%</td><td>41.1%</td></tr>
+                <tr><td>$750</td><td>1,223</td><td>60.9%</td><td>34.7%</td></tr>
+                <tr><td>$1,000</td><td>504</td><td>46.6%</td><td>11.0%</td></tr>
+            </tbody>
+        </table>
+        <p>
+            Raising the threshold trades recall for precision, but not smoothly. Two things stand out:
+        </p>
+        <ul>
+            <li><strong>A recall cliff between $300 and $350.</strong> Recall drops 12 points, which means 255 more frauds missed, while precision does not improve at all.</li>
+            <li><strong>Precision falls after $750.</strong> Very large night-time purchases are more often legitimate (for example travel or hotels), so a higher cutoff stops helping.</li>
+        </ul>
+
+        <h2>My Decision</h2>
+        <p>
+            I would set the threshold at <strong>$300</strong>. It sits just before the recall cliff,
+            catching 56% of all fraud with a single simple rule. About 1 in 3 flagged
+            transactions is real fraud, which is a workable alert queue for a review team.
+            Going to $350 would miss 255 more frauds for no gain in precision.
+        </p>
+
+        <h2>What I'd Do Next</h2>
+        <ul>
+            <li>Add more signals (merchant category, distance from home, customer age) instead of relying on amount alone.</li>
+            <li>Build a machine-learning model (starting with logistic regression) and compare it to this rule.</li>
+            <li>Evaluate both with ROC and precision-recall curves, which suit imbalanced data like this.</li>
+        </ul>
+
+        <p class="footer-note">
+            Built with Python (Pandas, Matplotlib). <a href="index.html">Back to Home</a>
+        </p>
+    </body>
+</html>

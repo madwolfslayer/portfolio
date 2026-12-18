@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="style.css">
+        <title>Pandas for Fraud Analysts | Dhruv Sharma</title>
+    </head>
+    <body>
+        <header class="site-nav">
+            <a class="brand" href="index.html">Dhruv Sharma</a>
+            <nav>
+                <a href="index.html#projects">Projects</a>
+                <a href="lessons.html">Learning Log</a>
+                <a href="pandas.html">Pandas</a>
+                <a href="practice.html">Practice</a>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <h1>Pandas for Fraud Analysts</h1>
+        <p class="hero-sub">I'm learning Pandas properly, one topic at a time, before I move on to the next library. Each topic starts from the SQL I already know, gets applied to a real fraud dataset of 555,719 card transactions, and ends with the mistake I actually made along the way.</p>
+
+        <ol class="toc">
+            <li><a href="#groupby-agg">Group by and aggregate: which categories carry the most fraud?</a></li>
+            <li><a href="#case-when">CASE WHEN without NumPy: labelling night and day</a></li>
+            <li><a href="#pivot-table">Pivot tables: does fraud really happen at night?</a></li>
+        </ol>
+
+        <!-- ================= GROUPBY + AGG ================= -->
+        <article class="lesson" id="groupby-agg">
+            <span class="card-label">Pandas &middot; Aggregation</span>
+            <h2>Group by and aggregate: which categories carry the most fraud?</h2>
+            <p>
+                A fraud rate on its own can mislead. A category with a 5% fraud rate sounds alarming,
+                but not if it only has 40 transactions. So for every merchant category I wanted two
+                numbers side by side: how many transactions it has, and what share of them are fraud.
+                I also wanted to drop the small categories, so that a rate built on only a few
+                transactions doesn't fool me.
+            </p>
+
+            <span class="code-label">SQL</span>
+<pre><code>SELECT category,
+       COUNT(*)      AS n_txns,
+       AVG(is_fraud) AS fraud_rate
+FROM fraud_data
+GROUP BY category
+HAVING COUNT(*) &gt; 20000
+ORDER BY fraud_rate DESC;</code></pre>
+
+            <span class="code-label">Pandas</span>
+<pre><code># GROUP BY category, then two stats on is_fraud in one go
+result = fraud_data.groupby("category")["is_fraud"].agg(
+    n_txns="count",
+    fraud_rate="mean",
+)
+
+# ORDER BY fraud_rate DESC (save the result!)
+result = result.sort_values(by="fraud_rate", ascending=False)
+
+# HAVING COUNT(*) &gt; 20000: just filter the grouped table
+result = result[result["n_txns"] &gt; 20000]</code></pre>
+
+            <table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>GROUP BY category</code></td><td><code>df.groupby("category")</code></td></tr>
+                    <tr><td><code>COUNT(*)</code>, <code>AVG(col)</code></td><td><code>["col"].agg(n="count", avg="mean")</code></td></tr>
+                    <tr><td><code>AS n_txns</code></td><td>the name before the <code>=</code> inside <code>.agg()</code></td></tr>
+                    <tr><td><code>ORDER BY fraud_rate DESC</code></td><td><code>.sort_values(by="fraud_rate", ascending=False)</code></td></tr>
+                    <tr><td><code>HAVING COUNT(*) &gt; 20000</code></td><td><code>result[result["n_txns"] &gt; 20000]</code></td></tr>
+                </tbody>
+            </table>
+
+            <div class="callout">
+                <strong>Gotcha 1:</strong> my first try was <code>groupby("category").agg(fraud_rate="mean")</code>
+                and Pandas threw <code>TypeError: Must provide 'func' or tuples of '(column, aggfunc)'</code>.
+                After a groupby, <em>every</em> column is still there, so "mean" doesn't say <em>which</em> column.
+                It is the Pandas version of writing <code>AVG()</code> with nothing inside the brackets.
+                Picking the column first with <code>["is_fraud"]</code> fixed it.
+            </div>
+
+            <div class="callout">
+                <strong>Gotcha 2:</strong> I wrote <code>result.sort_values(...)</code> on its own line and moved on.
+                <code>sort_values</code> doesn't change <code>result</code>. It returns a new, sorted copy, and I
+                never saved it. My table stayed in alphabetical order, so I read the first two rows,
+                entertainment and food_dining, as the riskiest categories. In fact both are <em>below</em> the 0.39%
+                average. A missing <code>result = </code> turned into a wrong business conclusion. Now I always
+                assign the result back.
+            </div>
+
+            <div class="callout">
+                <strong>What the data said:</strong> 12 of the 14 categories have more than 20,000 transactions.
+                Compared with the overall fraud rate of 0.39%, the riskiest are <strong>shopping_net</strong> (1.21%, about 3&times; baseline),
+                <strong>misc_net</strong> (0.98%, about 2.5&times;) and <strong>grocery_pos</strong> (0.92%, about 2.4&times;).
+                Even the smallest of the three, misc_net, has about 267 frauds behind its rate, which is enough to trust it.
+                My hypothesis: online categories should be the ones driving <em>late-night</em> fraud, because
+                an in-store purchase needs a shop that is open. That's what I test next.
+            </div>
+        </article>
+
+        <!-- ================= CASE WHEN ================= -->
+        <article class="lesson" id="case-when">
+            <span class="card-label">Pandas &middot; Conditional columns</span>
+            <h2>CASE WHEN without NumPy: labelling night and day</h2>
+            <p>
+                To test my late-night hypothesis I first needed every transaction labelled as
+                <em>night</em> or <em>day</em>. I count night as 10 pm to 3 am, the same window
+                as the night rule in my threshold project. In SQL this is a single
+                <code>CASE WHEN</code>. In Pandas there is no CASE keyword, but the same logic
+                takes two lines: give every row the default, then overwrite the rows that match.
+            </p>
+
+            <span class="code-label">SQL</span>
+<pre><code>SELECT *,
+       CASE WHEN EXTRACT(HOUR FROM trans_date_trans_time) IN (22, 23, 0, 1, 2, 3)
+            THEN 'night'
+            ELSE 'day'
+       END AS time_of_day
+FROM fraud_data;</code></pre>
+
+            <span class="code-label">Pandas</span>
+<pre><code># The CSV stores the timestamp as text, so convert it first
+fraud_data["trans_date_trans_time"] = pd.to_datetime(fraud_data["trans_date_trans_time"])
+fraud_data["hour"] = fraud_data["trans_date_trans_time"].dt.hour
+
+# ELSE 'day': every row starts with the default
+fraud_data["time_of_day"] = "day"
+
+# WHEN hour IN (...) THEN 'night': overwrite only the matching rows
+fraud_data.loc[fraud_data["hour"].isin([22, 23, 0, 1, 2, 3]), "time_of_day"] = "night"
+
+print(fraud_data["time_of_day"].value_counts(normalize=True))</code></pre>
+
+            <table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>EXTRACT(HOUR FROM ts)</code></td><td><code>pd.to_datetime(df["ts"]).dt.hour</code></td></tr>
+                    <tr><td><code>ELSE 'day'</code></td><td><code>df["time_of_day"] = "day"</code> (set first)</td></tr>
+                    <tr><td><code>WHEN hour IN (22, 23, ...)</code></td><td><code>df["hour"].isin([22, 23, ...])</code></td></tr>
+                    <tr><td><code>THEN 'night'</code></td><td><code>df.loc[condition, "time_of_day"] = "night"</code></td></tr>
+                    <tr><td><code>COUNT(*) ... GROUP BY time_of_day</code></td><td><code>df["time_of_day"].value_counts()</code></td></tr>
+                </tbody>
+            </table>
+
+            <div class="callout">
+                <strong>Gotcha 1:</strong> my first run crashed with
+                <code>AttributeError: Can only use .dt accessor with datetimelike values</code>.
+                <code>read_csv</code> brings the timestamp in as plain text like <code>"2020-06-21 12:14:25"</code>,
+                and <code>.dt</code> only works on real dates. Converting the column with <code>pd.to_datetime</code>
+                first fixed it.
+            </div>
+
+            <div class="callout">
+                <strong>Gotcha 2:</strong> I wrote <code>isin(22, 23, 0, 1, 2, 3)</code>, six separate numbers.
+                <code>isin</code> takes <em>one</em> argument: a list. In SQL the brackets in <code>IN (...)</code> make the list.
+                In Python you need square brackets: <code>isin([22, 23, 0, 1, 2, 3])</code>.
+            </div>
+
+            <div class="callout">
+                <strong>Gotcha 3:</strong> once it ran, the counts didn't appear. In a notebook the last line
+                shows itself, but in a <code>.py</code> script a bare <code>df["col"].value_counts()</code> works the answer out
+                and throws it away. Anything I want to see needs <code>print()</code>.
+            </div>
+
+            <div class="callout">
+                <strong>What the data said:</strong> 130,139 transactions happen at night and 425,580 during the day.
+                Night is only <strong>23%</strong> of all card activity. Keep that number in mind for the next topic.
+            </div>
+        </article>
+
+        <!-- ================= PIVOT TABLE ================= -->
+        <article class="lesson" id="pivot-table">
+            <span class="card-label">Pandas &middot; Reshaping</span>
+            <h2>Pivot tables: does fraud really happen at night?</h2>
+            <p>
+                Now I could test the hypothesis from the first topic: is late-night fraud mostly
+                <em>online</em> fraud? That needs the fraud rate for every category <em>and</em> every time of day.
+                A <code>groupby</code> on two columns gives the right numbers as one long list of 28 rows, which is
+                hard to read. A pivot table spreads the second column across the top, so each category gets
+                one row with its day and night rates side by side.
+            </p>
+
+            <span class="code-label">SQL</span>
+<pre><code>SELECT category,
+       AVG(CASE WHEN time_of_day = 'day'   THEN is_fraud END) AS day,
+       AVG(CASE WHEN time_of_day = 'night' THEN is_fraud END) AS night,
+       AVG(CASE WHEN time_of_day = 'night' THEN is_fraud END)
+     / AVG(CASE WHEN time_of_day = 'day'   THEN is_fraud END) AS ratio
+FROM fraud_data
+GROUP BY category
+ORDER BY night DESC;</code></pre>
+
+            <span class="code-label">Pandas</span>
+<pre><code># Categories down the side, day/night across the top, fraud rate in each cell
+pivot = fraud_data.pivot_table(
+    index="category",
+    columns="time_of_day",
+    values="is_fraud",
+    aggfunc="mean",
+)
+pivot = pivot.sort_values(by="night", ascending=False)
+
+# How many times riskier is night than day?
+pivot["ratio"] = pivot["night"] / pivot["day"]
+
+# Of all the fraud, what share happened at night?
+frauds = fraud_data[fraud_data["is_fraud"] == 1]
+print(frauds["time_of_day"].value_counts(normalize=True))</code></pre>
+
+            <table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>GROUP BY category</code></td><td><code>index="category"</code></td></tr>
+                    <tr><td>one <code>CASE WHEN</code> column per value</td><td><code>columns="time_of_day"</code> (made for you)</td></tr>
+                    <tr><td><code>AVG(is_fraud)</code></td><td><code>values="is_fraud", aggfunc="mean"</code></td></tr>
+                    <tr><td><code>night / day AS ratio</code></td><td><code>pivot["night"] / pivot["day"]</code></td></tr>
+                    <tr><td><code>WHERE is_fraud = 1</code></td><td><code>fraud_data[fraud_data["is_fraud"] == 1]</code></td></tr>
+                </tbody>
+            </table>
+
+            <div class="callout">
+                <strong>Gotcha 1:</strong> I first wrote <code>values="fraud_rate"</code> and got <code>KeyError: 'fraud_rate'</code>.
+                <code>fraud_rate</code> was a name I invented inside <code>.agg()</code> in the first topic. It only
+                exists in that small grouped table, never in the raw data. <code>values</code> needs the real column
+                you are measuring, <code>is_fraud</code>, and <code>aggfunc</code> does the maths on it.
+                A <code>KeyError</code> now makes me ask two things: is the name spelled right, and am I looking in the right table?
+            </div>
+
+            <div class="callout">
+                <strong>Gotcha 2:</strong> my first ratio column was <code>day + night</code>. Python didn't complain,
+                because adding is valid maths, and the sort order even looked believable, since the big night numbers
+                swamp the tiny day ones. A ratio means dividing. This is the scariest kind of bug: no error, just a
+                wrong column that looks fine.
+            </div>
+
+            <table class="mapping">
+                <thead>
+                    <tr><th>Category</th><th>Day rate</th><th>Night rate</th><th>Night &divide; day</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>shopping_net</td><td>0.26%</td><td>4.10%</td><td>16&times;</td></tr>
+                    <tr><td>misc_net</td><td>0.17%</td><td>2.75%</td><td>16&times;</td></tr>
+                    <tr><td>grocery_pos</td><td>0.21%</td><td>2.34%</td><td>11&times;</td></tr>
+                    <tr><td>shopping_pos</td><td>0.08%</td><td>1.57%</td><td>19&times;</td></tr>
+                    <tr><td>personal_care</td><td>0.03%</td><td>0.90%</td><td>29&times;</td></tr>
+                    <tr><td>gas_transport</td><td>0.06%</td><td>0.69%</td><td>11&times;</td></tr>
+                </tbody>
+            </table>
+
+            <div class="callout">
+                <strong>What the data said:</strong> night holds only <strong>23% of transactions but 84% of fraud</strong>
+                (1,807 of 2,145 frauds). The overall fraud rate is 0.08% by day and 1.39% at night, and
+                <em>every one</em> of the 14 categories is between 11&times; and 29&times; riskier at night.
+                My hypothesis was only partly right: the top four night categories are two online
+                (shopping_net, misc_net) and two in-store (grocery_pos, shopping_pos). I didn't expect POS at night.
+                24-hour stores or cloned cards used in person could explain it, and that's worth checking later.
+            </div>
+
+            <div class="callout">
+                <strong>Interesting vs actionable:</strong> personal_care has the biggest jump (29&times;), but only
+                because its day rate is tiny. Its night rate is still under 1%. shopping_net jumps less (16&times;),
+                yet at night about <strong>1 in 25</strong> of its transactions is fraud. A big ratio tells me something is
+                <em>unusual</em>. The actual rate, together with the volume, tells me what is worth <em>flagging</em>.
+                That's the idea I take into the next version of my fraud rule: category plus time of day, not time alone.
+            </div>
+        </article>
+
+        <p class="footer-note">
+            Built with Python (Pandas). <a href="index.html">Back to Home</a>
+        </p>
+    </body>
+</html>
