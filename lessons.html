@@ -3,17 +3,40 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316191c'/%3E%3Crect x='10' y='10' width='12' height='12' rx='3' fill='%23e8251a'/%3E%3C/svg%3E">
+        <title>Learning Log | Dhruv Sharma</title>
+        <meta name="description" content="Python basics taught through fraud examples: if statements, functions, loops and Pandas, with the mistakes I made along the way.">
+        <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/lessons.html">
+
+        <meta property="og:type" content="article">
+        <meta property="og:site_name" content="Dhruv Sharma">
+        <meta property="og:title" content="Learning Log | Dhruv Sharma">
+        <meta property="og:description" content="Python basics taught through fraud examples: if statements, functions, loops and Pandas, with the mistakes I made along the way.">
+        <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/lessons.html">
+        <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Learning Log | Dhruv Sharma">
+        <meta name="twitter:description" content="Python basics taught through fraud examples: if statements, functions, loops and Pandas, with the mistakes I made along the way.">
+        <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='5' width='7' height='6' rx='1.5' fill='%23b3362c'/%3E%3Crect x='18' y='5' width='7' height='6' rx='1.5' fill='%23b3362c'/%3E%3Crect x='2' y='9' width='28' height='18' rx='3' fill='%23b3362c'/%3E%3C/svg%3E">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
         <link rel="stylesheet" href="style.css">
-        <title>Learning Log | Dhruv Sharma</title>
     </head>
     <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
         <header class="site-nav">
-            <a class="brand" href="index.html">Dhruv Sharma</a>
-            <nav>
+            <a class="brand" href="index.html">
+                <svg class="brand-mark" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><rect x="4" y="0" width="7" height="6" rx="1.5"/><rect x="15" y="0" width="7" height="6" rx="1.5"/><rect x="0" y="4" width="26" height="18" rx="3"/></svg>
+                Dhruv Sharma
+            </a>
+            <nav aria-label="Main">
                 <a href="index.html#projects">Projects</a>
                 <a href="lessons.html" aria-current="page">Learning Log</a>
                 <a href="pandas.html">Pandas</a>
@@ -22,14 +45,15 @@
             </nav>
         </header>
 
+        <main id="main">
         <section class="band page-head">
-            <div class="wrap">
+            <div class="wrap studs">
                 <h1>My Learning Log</h1>
                 <p class="hero-sub">A record of what I've learned so far, in order. Each entry is a real exercise I wrote myself, with the mistakes I made along the way.</p>
             </div>
         </section>
 
-        <main class="read">
+        <div class="read">
 
         <ol class="toc">
             <li><a href="#if-statements">If statements: my first fraud rule</a></li>
@@ -119,7 +143,7 @@ print(f"Total low risk transactions: {low}, Total medium risk transactions: {med
         <article class="lesson" id="pandas">
             <span class="card-label">Lesson 4 &middot; Pandas</span>
             <h2>Pandas: finding hidden bias in missing data</h2>
-            <p>Practising Pandas on the Titanic dataset, I found that 177 passengers had no age recorded. They survived at 29%, vs 38% overall, and 77% of them were 3rd class. Leaving them out made the analysis look better than reality.</p>
+            <p>Practicing Pandas on the Titanic dataset, I found that 177 passengers had no age recorded. They survived at 29%, vs 38% overall, and 77% of them were 3rd class. Leaving them out made the analysis look better than reality.</p>
             <div class="callout callout-insight">
                 <strong>Fraud takeaway:</strong> a blank field can be a risk signal. Don't silently drop missing values.
             </div>
@@ -150,11 +174,12 @@ print(titanic[titanic["age_group"] == "Unknown"].value_counts("pclass"))
 
 print(titanic[titanic["age_group"] == "Unknown"].value_counts(["pclass", "sex"]))</code></pre>
         </article>
+        </div>
         </main>
 
         <footer class="site-footer">
             <div class="wrap">
-                <span>Next up: SQL to Pandas practice questions. <a href="index.html">Back to Home</a></span>
+                <span>Built by hand with HTML and CSS while learning to code.</span>
                 <span>&copy; Dhruv Sharma</span>
             </div>
         </footer>
