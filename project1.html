@@ -3,17 +3,40 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316191c'/%3E%3Crect x='10' y='10' width='12' height='12' rx='3' fill='%23e8251a'/%3E%3C/svg%3E">
+        <title>Project 1: Night-time Fraud Rule | Dhruv Sharma</title>
+        <meta name="description" content="Case study: tuning the amount threshold of a night-time fraud rule with precision and recall on 555,719 simulated card transactions.">
+        <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/project1.html">
+
+        <meta property="og:type" content="article">
+        <meta property="og:site_name" content="Dhruv Sharma">
+        <meta property="og:title" content="Project 1: Night-time Fraud Rule | Dhruv Sharma">
+        <meta property="og:description" content="Case study: tuning the amount threshold of a night-time fraud rule with precision and recall on 555,719 simulated card transactions.">
+        <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/project1.html">
+        <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Project 1: Night-time Fraud Rule | Dhruv Sharma">
+        <meta name="twitter:description" content="Case study: tuning the amount threshold of a night-time fraud rule with precision and recall on 555,719 simulated card transactions.">
+        <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='5' width='7' height='6' rx='1.5' fill='%23b3362c'/%3E%3Crect x='18' y='5' width='7' height='6' rx='1.5' fill='%23b3362c'/%3E%3Crect x='2' y='9' width='28' height='18' rx='3' fill='%23b3362c'/%3E%3C/svg%3E">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
         <link rel="stylesheet" href="style.css">
-        <title>Project 1: Night-time Fraud Rule | Dhruv Sharma</title>
     </head>
     <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
         <header class="site-nav">
-            <a class="brand" href="index.html">Dhruv Sharma</a>
-            <nav>
+            <a class="brand" href="index.html">
+                <svg class="brand-mark" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><rect x="4" y="0" width="7" height="6" rx="1.5"/><rect x="15" y="0" width="7" height="6" rx="1.5"/><rect x="0" y="4" width="26" height="18" rx="3"/></svg>
+                Dhruv Sharma
+            </a>
+            <nav aria-label="Main">
                 <a href="index.html#projects" aria-current="page">Projects</a>
                 <a href="lessons.html">Learning Log</a>
                 <a href="pandas.html">Pandas</a>
@@ -22,115 +45,164 @@
             </nav>
         </header>
 
-        <section class="band page-head">
-            <div class="wrap">
-                <span class="card-label">Case study &middot; Pandas, Matplotlib</span>
+        <main id="main">
+        <section class="band page-head page-head-wide">
+            <div class="wrap studs">
+                <span class="card-label">Case study &middot; Project 1</span>
                 <h1>Project 1: Night-time Fraud Rule</h1>
-                <h2 class="tagline">Finding the right amount threshold with precision and recall</h2>
+                <p class="tagline">Finding the right amount threshold with precision and recall</p>
             </div>
         </section>
 
-        <main class="read">
+        <div class="read read-wide">
+        <div class="case-layout">
+
+        <aside class="glance" aria-labelledby="glance-title">
+            <h2 id="glance-title">At a glance</h2>
+            <dl>
+                <div><dt>Question</dt><dd>Where should the amount cutoff sit in a night-time fraud rule?</dd></div>
+                <div><dt>Data</dt><dd>555,719 simulated card transactions from a public Kaggle dataset; 0.39% fraud</dd></div>
+                <div><dt>Rule</dt><dd>Night (10 pm&ndash;4 am) and amount above a threshold</dd></div>
+                <div><dt>Tested</dt><dd>20 thresholds, $50 to $1,000</dd></div>
+                <div><dt>Decision</dt><dd>$300: catches 56% of fraud; about 1 in 3 alerts is fraud</dd></div>
+                <div><dt>Tools</dt><dd class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Matplotlib</span></dd></div>
+            </dl>
+        </aside>
+
+        <div class="case-body">
 
         <div class="stats">
-            <div class="stat">
+            <div class="stat brick-blue">
                 <span class="stat-value">555,719</span>
-                <span class="stat-label">transactions analysed</span>
+                <span class="stat-label">simulated transactions analyzed</span>
             </div>
-            <div class="stat">
+            <div class="stat stat-hot brick-red">
                 <span class="stat-value">0.39%</span>
                 <span class="stat-label">are fraud (2,145)</span>
             </div>
-            <div class="stat">
+            <div class="stat brick-yellow">
                 <span class="stat-value">$300</span>
                 <span class="stat-label">chosen threshold</span>
             </div>
         </div>
 
-        <h2>The Problem</h2>
-        <p>
-            Fraud teams often write rules like "flag large transactions at night." But where
-            exactly should the amount cutoff be? Set it too low and good customers get blocked;
-            set it too high and fraud slips through. I tested 20 thresholds to find the balance.
-        </p>
+        <section aria-labelledby="step-1">
+            <span class="step-label">Step 1</span>
+            <h2 id="step-1">The clue: the problem</h2>
+            <p>
+                Fraud teams often write rules like "flag large transactions at night." But where
+                exactly should the amount cutoff be? Set it too low and good customers get blocked;
+                set it too high and fraud slips through. I tested 20 thresholds to find the balance.
+            </p>
+        </section>
 
-        <h2>The Data</h2>
-        <p>
-            I used a public card-transaction dataset from Kaggle
-            (<a href="https://www.kaggle.com/datasets/kartik2112/fraud-detection" target="_blank" rel="noopener noreferrer">kartik2112/fraud-detection</a>),
-            a simulated dataset of 555,719 test transactions. Only 0.39% of them are fraud.
-        </p>
-        <p>
-            That imbalance is why <strong>accuracy is useless here</strong>. A "rule" that never
-            flags anything would be 99.61% accurate and catch zero fraud. So I measured two things instead:
-        </p>
-        <ul>
-            <li><strong>Precision:</strong> of the transactions I flag, how many are really fraud? (Low precision means angry good customers.)</li>
-            <li><strong>Recall:</strong> of all the fraud, how much do I catch? (Low recall means losses.)</li>
-        </ul>
+        <section aria-labelledby="step-2">
+            <span class="step-label">Step 2</span>
+            <h2 id="step-2">The pieces: the data</h2>
+            <p>
+                I used a public card-transaction dataset from Kaggle
+                (<a href="https://www.kaggle.com/datasets/kartik2112/fraud-detection" target="_blank" rel="noopener noreferrer">kartik2112/fraud-detection</a>),
+                a simulated dataset of 555,719 test transactions. Only 0.39% of them are fraud.
+            </p>
+            <p>
+                That imbalance is why <strong>accuracy is useless here</strong>. A "rule" that never
+                flags anything would be 99.61% accurate and catch zero fraud. So I measured two things instead:
+            </p>
+            <ul>
+                <li><strong>Precision:</strong> of the transactions I flag, how many are really fraud? (Low precision means angry good customers.)</li>
+                <li><strong>Recall:</strong> of all the fraud, how much do I catch? (Low recall means losses.)</li>
+            </ul>
+        </section>
 
-        <h2>The Rule</h2>
-        <p>
-            While exploring the data I found that 84% of fraud happens between 10pm and 3am,
-            so the rule combines time and amount:
-        </p>
-        <pre><code>flag = (hour in [22, 23, 0, 1, 2, 3]) AND (amount &gt; threshold)</code></pre>
-        <p>
-            I ran it for every threshold from $50 to $1,000 in steps of $50, using a Pandas loop,
-            and recorded precision and recall each time.
-        </p>
+        <section aria-labelledby="step-3">
+            <span class="step-label">Step 3</span>
+            <h2 id="step-3">Assembly: the method</h2>
+            <p>
+                While exploring the data I found that 84% of fraud happens between 10 pm and 4 am
+                (hours 22, 23, 0, 1, 2 and 3), so the rule combines time and amount:
+            </p>
+            <pre><code>flag = (hour in [22, 23, 0, 1, 2, 3]) AND (amount &gt; threshold)</code></pre>
+            <p>
+                I ran it for every threshold from $50 to $1,000 in steps of $50, using a Pandas loop,
+                and recorded precision and recall each time.
+            </p>
+        </section>
 
-        <h2>Results</h2>
-        <figure>
-            <img src="precision_recall_tradeoff.png" alt="Line chart of precision and recall across amount thresholds from $50 to $1000. Recall falls as the threshold rises, with a sharp drop between $300 and $350; precision rises to a peak of about 61% at $750.">
-            <figcaption>Precision (blue) and recall (orange) for the night-time rule at each amount threshold.</figcaption>
-        </figure>
-        <div class="table-wrap"><table>
-            <thead>
-                <tr>
-                    <th>Threshold</th>
-                    <th>Flagged</th>
-                    <th>Precision</th>
-                    <th>Recall</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr><td>$50</td><td>67,502</td><td>2.1%</td><td>66.2%</td></tr>
-                <tr><td>$200</td><td>7,035</td><td>19.4%</td><td>63.5%</td></tr>
-                <tr class="highlight"><td>$300</td><td>3,600</td><td>33.3%</td><td>55.9%</td></tr>
-                <tr><td>$350</td><td>2,914</td><td>32.4%</td><td>44.0%</td></tr>
-                <tr><td>$500</td><td>1,988</td><td>44.3%</td><td>41.1%</td></tr>
-                <tr><td>$750</td><td>1,223</td><td>60.9%</td><td>34.7%</td></tr>
-                <tr><td>$1,000</td><td>504</td><td>46.6%</td><td>11.0%</td></tr>
-            </tbody>
-        </table></div>
-        <p>
-            Raising the threshold trades recall for precision, but not smoothly. Two things stand out:
-        </p>
-        <ul>
-            <li><strong>A recall cliff between $300 and $350.</strong> Recall drops 12 points, which means 255 more frauds missed, while precision does not improve at all.</li>
-            <li><strong>Precision falls after $750.</strong> Very large night-time purchases are more often legitimate (for example travel or hotels), so a higher cutoff stops helping.</li>
-        </ul>
+        <section aria-labelledby="step-4">
+            <span class="step-label">Step 4</span>
+            <h2 id="step-4">The picture: key chart and findings</h2>
+            <figure>
+                <img src="precision_recall_tradeoff.png" width="1036" height="703" alt="Line chart of precision and recall across amount thresholds from $50 to $1000. Recall falls as the threshold rises, with a sharp drop between $300 and $350; precision rises to a peak of about 61% at $750.">
+                <figcaption>Precision (blue) and recall (orange) for the night-time rule at each amount threshold.</figcaption>
+            </figure>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Threshold</th>
+                        <th scope="col">Flagged</th>
+                        <th scope="col">Precision</th>
+                        <th scope="col">Recall</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>$50</td><td>67,502</td><td>2.1%</td><td>66.2%</td></tr>
+                    <tr><td>$200</td><td>7,035</td><td>19.4%</td><td>63.5%</td></tr>
+                    <tr class="highlight"><td>$300</td><td>3,600</td><td>33.3%</td><td>55.9%</td></tr>
+                    <tr><td>$350</td><td>2,914</td><td>32.4%</td><td>44.0%</td></tr>
+                    <tr><td>$500</td><td>1,988</td><td>44.3%</td><td>41.1%</td></tr>
+                    <tr><td>$750</td><td>1,223</td><td>60.9%</td><td>34.7%</td></tr>
+                    <tr><td>$1,000</td><td>504</td><td>46.6%</td><td>11.0%</td></tr>
+                </tbody>
+            </table></div>
+            <p>
+                Raising the threshold trades recall for precision, but not smoothly. Two things stand out:
+            </p>
+            <ul>
+                <li><strong>A recall cliff between $300 and $350.</strong> Recall drops 12 points, which means 255 more frauds missed, while precision does not improve at all.</li>
+                <li><strong>Precision falls after $750.</strong> A higher cutoff stops helping.</li>
+            </ul>
+            <div class="callout callout-insight">
+                <strong>Hypothesis, not yet tested:</strong> very large night-time purchases may more often be legitimate (for example travel or hotels). I haven't checked this in the data. Project 2 will look at which categories sit above $750.
+            </div>
+        </section>
 
-        <h2>My Decision</h2>
-        <p>
-            I would set the threshold at <strong>$300</strong>. It sits just before the recall cliff,
-            catching 56% of all fraud with a single simple rule. About 1 in 3 flagged
-            transactions is real fraud, which is a workable alert queue for a review team.
-            Going to $350 would miss 255 more frauds for no gain in precision.
-        </p>
+        <section aria-labelledby="step-5">
+            <span class="step-label">Step 5</span>
+            <h2 id="step-5">Why it matters: business impact</h2>
+            <p>
+                I would set the threshold at <strong>$300</strong>. It sits just before the recall cliff,
+                catching 56% of all fraud with a single simple rule. About 1 in 3 flagged
+                transactions is fraud, which is a workable alert queue for a review team.
+                Going to $350 would miss 255 more frauds for no gain in precision.
+            </p>
+            <p>At $300, on this dataset, the rule produces:</p>
+            <ul>
+                <li><strong>3,600 alerts</strong> for a review team to work.</li>
+                <li><strong>About 1,199 frauds caught</strong>, out of 2,145.</li>
+                <li><strong>About 2,401 false alerts</strong>, good customers who would be stopped.</li>
+            </ul>
+        </section>
 
-        <h2>What I'd Do Next</h2>
-        <ul>
-            <li>Add more signals (merchant category, distance from home, customer age) instead of relying on amount alone.</li>
-            <li>Build a machine-learning model (starting with logistic regression) and compare it to this rule.</li>
-            <li>Evaluate both with ROC and precision-recall curves, which suit imbalanced data like this.</li>
-        </ul>
+        <section aria-labelledby="next-build">
+            <span class="step-label">Next build</span>
+            <h2 id="next-build">What I'd do next</h2>
+            <ul>
+                <li>Estimate the dollar value of fraud caught at each threshold, not just the count.</li>
+                <li>Project 2: add the riskiest night-time categories to the rule, and check which categories sit above $750.</li>
+                <li>Add more signals (merchant category, distance from home, customer age) instead of relying on amount alone.</li>
+                <li>Build a machine-learning model (starting with logistic regression) and compare it to this rule.</li>
+                <li>Evaluate both with ROC and precision-recall curves, which suit imbalanced data like this.</li>
+            </ul>
+        </section>
+
+        </div>
+        </div>
+        </div>
         </main>
 
         <footer class="site-footer">
             <div class="wrap">
-                <span>Built with Python (Pandas, Matplotlib). <a href="index.html">Back to Home</a></span>
+                <span>Built by hand with HTML and CSS while learning to code.</span>
                 <span>&copy; Dhruv Sharma</span>
             </div>
         </footer>
