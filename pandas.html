@@ -3,6 +3,10 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316191c'/%3E%3Crect x='10' y='10' width='12' height='12' rx='3' fill='%23e8251a'/%3E%3C/svg%3E">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap">
         <link rel="stylesheet" href="style.css">
         <title>Pandas for Fraud Analysts | Dhruv Sharma</title>
     </head>
@@ -12,14 +16,20 @@
             <nav>
                 <a href="index.html#projects">Projects</a>
                 <a href="lessons.html">Learning Log</a>
-                <a href="pandas.html">Pandas</a>
+                <a href="pandas.html" aria-current="page">Pandas</a>
                 <a href="practice.html">Practice</a>
                 <a href="index.html#connect">Connect</a>
             </nav>
         </header>
 
-        <h1>Pandas for Fraud Analysts</h1>
-        <p class="hero-sub">I'm learning Pandas properly, one topic at a time, before I move on to the next library. Each topic starts from the SQL I already know, gets applied to a real fraud dataset of 555,719 card transactions, and ends with the mistake I actually made along the way.</p>
+        <section class="band page-head">
+            <div class="wrap">
+                <h1>Pandas for Fraud Analysts</h1>
+                <p class="hero-sub">I'm learning Pandas properly, one topic at a time, before I move on to the next library. Each topic starts from the SQL I already know, gets applied to a real fraud dataset of 555,719 card transactions, and ends with the mistake I actually made along the way.</p>
+            </div>
+        </section>
+
+        <main class="read">
 
         <ol class="toc">
             <li><a href="#groupby-agg">Group by and aggregate: which categories carry the most fraud?</a></li>
@@ -61,7 +71,7 @@ result = result.sort_values(by="fraud_rate", ascending=False)
 # HAVING COUNT(*) &gt; 20000: just filter the grouped table
 result = result[result["n_txns"] &gt; 20000]</code></pre>
 
-            <table class="mapping">
+            <div class="table-wrap"><table class="mapping">
                 <thead>
                     <tr><th>SQL</th><th>Pandas</th></tr>
                 </thead>
@@ -72,7 +82,7 @@ result = result[result["n_txns"] &gt; 20000]</code></pre>
                     <tr><td><code>ORDER BY fraud_rate DESC</code></td><td><code>.sort_values(by="fraud_rate", ascending=False)</code></td></tr>
                     <tr><td><code>HAVING COUNT(*) &gt; 20000</code></td><td><code>result[result["n_txns"] &gt; 20000]</code></td></tr>
                 </tbody>
-            </table>
+            </table></div>
 
             <div class="callout">
                 <strong>Gotcha 1:</strong> my first try was <code>groupby("category").agg(fraud_rate="mean")</code>
@@ -134,7 +144,7 @@ fraud_data.loc[fraud_data["hour"].isin([22, 23, 0, 1, 2, 3]), "time_of_day"] = "
 
 print(fraud_data["time_of_day"].value_counts(normalize=True))</code></pre>
 
-            <table class="mapping">
+            <div class="table-wrap"><table class="mapping">
                 <thead>
                     <tr><th>SQL</th><th>Pandas</th></tr>
                 </thead>
@@ -145,7 +155,7 @@ print(fraud_data["time_of_day"].value_counts(normalize=True))</code></pre>
                     <tr><td><code>THEN 'night'</code></td><td><code>df.loc[condition, "time_of_day"] = "night"</code></td></tr>
                     <tr><td><code>COUNT(*) ... GROUP BY time_of_day</code></td><td><code>df["time_of_day"].value_counts()</code></td></tr>
                 </tbody>
-            </table>
+            </table></div>
 
             <div class="callout">
                 <strong>Gotcha 1:</strong> my first run crashed with
@@ -212,7 +222,7 @@ pivot["ratio"] = pivot["night"] / pivot["day"]
 frauds = fraud_data[fraud_data["is_fraud"] == 1]
 print(frauds["time_of_day"].value_counts(normalize=True))</code></pre>
 
-            <table class="mapping">
+            <div class="table-wrap"><table class="mapping">
                 <thead>
                     <tr><th>SQL</th><th>Pandas</th></tr>
                 </thead>
@@ -223,7 +233,7 @@ print(frauds["time_of_day"].value_counts(normalize=True))</code></pre>
                     <tr><td><code>night / day AS ratio</code></td><td><code>pivot["night"] / pivot["day"]</code></td></tr>
                     <tr><td><code>WHERE is_fraud = 1</code></td><td><code>fraud_data[fraud_data["is_fraud"] == 1]</code></td></tr>
                 </tbody>
-            </table>
+            </table></div>
 
             <div class="callout">
                 <strong>Gotcha 1:</strong> I first wrote <code>values="fraud_rate"</code> and got <code>KeyError: 'fraud_rate'</code>.
@@ -240,7 +250,7 @@ print(frauds["time_of_day"].value_counts(normalize=True))</code></pre>
                 wrong column that looks fine.
             </div>
 
-            <table class="mapping">
+            <div class="table-wrap"><table class="mapping">
                 <thead>
                     <tr><th>Category</th><th>Day rate</th><th>Night rate</th><th>Night &divide; day</th></tr>
                 </thead>
@@ -252,7 +262,7 @@ print(frauds["time_of_day"].value_counts(normalize=True))</code></pre>
                     <tr><td>personal_care</td><td>0.03%</td><td>0.90%</td><td>29&times;</td></tr>
                     <tr><td>gas_transport</td><td>0.06%</td><td>0.69%</td><td>11&times;</td></tr>
                 </tbody>
-            </table>
+            </table></div>
 
             <div class="callout">
                 <strong>What the data said:</strong> night holds only <strong>23% of transactions but 84% of fraud</strong>
@@ -271,9 +281,13 @@ print(frauds["time_of_day"].value_counts(normalize=True))</code></pre>
                 That's the idea I take into the next version of my fraud rule: category plus time of day, not time alone.
             </div>
         </article>
+        </main>
 
-        <p class="footer-note">
-            Built with Python (Pandas). <a href="index.html">Back to Home</a>
-        </p>
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built with Python (Pandas). <a href="index.html">Back to Home</a></span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
     </body>
 </html>

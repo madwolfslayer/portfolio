@@ -3,10 +3,14 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="style.css">
         <title>Dhruv Sharma | Python for Fraud Analysts</title>
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316191c'/%3E%3Crect x='10' y='10' width='12' height='12' rx='3' fill='%23e8251a'/%3E%3C/svg%3E">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="style.css">
     </head>
-    <body>
+    <body class="home">
         <header class="site-nav">
             <a class="brand" href="index.html">Dhruv Sharma</a>
             <nav>
@@ -18,68 +22,150 @@
             </nav>
         </header>
 
-        <section class="hero">
-            <h1>Dhruv Sharma</h1>
-            <p class="hero-sub">Fraud Strategy Leader Learning to Build with Python</p>
-            <p class="hero-tags">
-                <span class="tag">9+ years in fraud</span>
-                <span class="tag">JPMorgan Chase</span>
-                <span class="tag">Navan</span>
-                <span class="tag">Python &amp; Pandas</span>
-            </p>
+        <!-- ================= HERO ================= -->
+        <section class="band band-night">
+            <div class="wrap hero">
+                <div>
+                    <h1>Dhruv Sharma</h1>
+                    <p class="hero-role">Fraud Strategy Leader Learning to Build with Python</p>
+                    <div class="tags">
+                        <span class="tag">9+ years in fraud</span>
+                        <span class="tag">JPMorgan Chase</span>
+                        <span class="tag">Navan</span>
+                        <span class="tag">Python &amp; Pandas</span>
+                    </div>
+                    <div class="actions">
+                        <a class="btn" href="project1.html">Read the case study</a>
+                        <a class="btn btn-ghost" href="https://www.linkedin.com/in/dhruv-sharmaokstate" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    </div>
+                </div>
+
+                <div class="readout">
+                    <p class="readout-kicker">From my analysis of 555,719 card transactions</p>
+                    <h2>Night has 23% of the transactions but 84% of the fraud</h2>
+                    <div class="meter">
+                        <div class="meter-head">
+                            <span class="meter-label">Transactions between 10 pm and 3 am</span>
+                            <span class="meter-value">23%</span>
+                        </div>
+                        <div class="track"><div class="fill" style="width: 23%"></div></div>
+                    </div>
+                    <div class="meter meter-hot">
+                        <div class="meter-head">
+                            <span class="meter-label">Fraud between 10 pm and 3 am</span>
+                            <span class="meter-value">84%</span>
+                        </div>
+                        <div class="track"><div class="fill" style="width: 84%"></div></div>
+                    </div>
+                    <p class="readout-note">How I found it: <a href="pandas.html#pivot-table">Pivot tables in my Pandas guide</a></p>
+                </div>
+            </div>
         </section>
 
-        <h2>About</h2>
-        <p>
-            I have spent over 9 years fighting fraud across banking, fintech, and retail. As an Assistant Vice President of Fraud Strategy at JPMorgan Chase, I led a team of analysts, built rules that prevented millions of dollars in losses, and cut false positives by 18%. Most recently, I led fraud strategy at Navan, where I designed controls for card and wallet fraud.
-        </p>
-        <p>
-            This site documents my journey learning Python from scratch and applying it to real fraud problems. It starts with the basics, like variables and if statements, and builds up to complete fraud detection projects. If you work in fraud or risk and want to start coding, you can learn alongside me.
-        </p>
-
-        <h2 id="projects">Projects</h2>
-        <div class="card-grid">
-            <a class="card" href="project1.html">
-                <span class="card-label">Case study</span>
-                <span class="card-title">Night-time Fraud Rule: Finding the Right Threshold</span>
-                <span class="card-text">Tested 20 amount thresholds on 555,719 transactions to balance precision and recall, and found a recall cliff between $300 and $350.</span>
-                <span class="card-link">Read the case study &rarr;</span>
-            </a>
-            <div class="card card-muted">
-                <span class="card-label">In progress</span>
-                <span class="card-title">A Fraud Rule Engine Built from Scratch</span>
-                <span class="card-text">Turning single if-statement rules into a reusable engine that scores and sorts transactions by risk.</span>
+        <!-- ================= KEY FIGURES ================= -->
+        <section class="band band-steel">
+            <div class="wrap figures">
+                <div>
+                    <span class="figure-value">9+</span>
+                    <span class="figure-label">years fighting fraud across banking, fintech and retail</span>
+                </div>
+                <div>
+                    <span class="figure-value"><em>18%</em></span>
+                    <span class="figure-label">fewer false positives from the rules I built at JPMorgan Chase</span>
+                </div>
+                <div>
+                    <span class="figure-value">555,719</span>
+                    <span class="figure-label">card transactions analysed in Python for my projects</span>
+                </div>
             </div>
-        </div>
+        </section>
 
-        <h2>Learning</h2>
-        <div class="card-grid">
-            <a class="card" href="lessons.html">
-                <span class="card-label">Learning log</span>
-                <span class="card-title">Python Basics for Fraud Analysts</span>
-                <span class="card-text">If statements, functions, loops and Pandas, each taught through a fraud example, with the mistakes I made along the way.</span>
-                <span class="card-link">Open the log &rarr;</span>
-            </a>
-            <a class="card" href="pandas.html">
-                <span class="card-label">Pandas</span>
-                <span class="card-title">Pandas for Fraud Analysts</span>
-                <span class="card-text">One Pandas topic at a time, mapped from SQL and applied to 555,719 real card transactions, with the mistakes I made along the way.</span>
-                <span class="card-link">Read the guide &rarr;</span>
-            </a>
-            <a class="card" href="practice.html">
-                <span class="card-label">Practice</span>
-                <span class="card-title">SQL to Pandas Practice</span>
-                <span class="card-text">Interview-style data questions, solved first in SQL and then in Pandas, side by side.</span>
-                <span class="card-link">See the solutions &rarr;</span>
-            </a>
-        </div>
+        <!-- ================= ABOUT ================= -->
+        <section class="band">
+            <div class="wrap split">
+                <h2>About</h2>
+                <div>
+                    <p>
+                        I have spent over 9 years fighting fraud across banking, fintech, and retail. As an Assistant Vice President of Fraud Strategy at JPMorgan Chase, I led a team of analysts, built rules that prevented millions of dollars in losses, and cut false positives by 18%. Most recently, I led fraud strategy at Navan, where I designed controls for card and wallet fraud.
+                    </p>
+                    <p>
+                        This site documents my journey learning Python from scratch and applying it to real fraud problems. It starts with the basics, like variables and if statements, and builds up to complete fraud detection projects. If you work in fraud or risk and want to start coding, you can learn alongside me.
+                    </p>
+                </div>
+            </div>
+        </section>
 
-        <h2 id="connect">Connect with Me</h2>
-        <p>
-            <a href="https://www.linkedin.com/in/dhruv-sharmaokstate" target="_blank" rel="noopener noreferrer">Visit my LinkedIn profile &rarr;</a><br>
-            <a href="https://www.youtube.com/@thatdatanerd" target="_blank" rel="noopener noreferrer">Watch me solve SQL questions live on YouTube &rarr;</a>
-        </p>
+        <!-- ================= PROJECTS ================= -->
+        <section class="band band-steel" id="projects">
+            <div class="wrap">
+                <div class="section-head"><h2>Projects</h2></div>
+                <div class="project-row">
+                    <a class="card card-feature" href="project1.html">
+                        <div class="card-media">
+                            <img src="precision_recall_tradeoff.png" alt="Precision and recall of the night-time rule across amount thresholds from $50 to $1,000.">
+                        </div>
+                        <div class="card-body">
+                            <span class="card-label">Case study</span>
+                            <span class="card-title">Night-time Fraud Rule: Finding the Right Threshold</span>
+                            <span class="card-text">Tested 20 amount thresholds on 555,719 transactions to balance precision and recall, and found a recall cliff between $300 and $350.</span>
+                            <span class="card-link">Read the case study &rarr;</span>
+                        </div>
+                    </a>
+                    <div class="card card-muted">
+                        <span class="card-label">In progress</span>
+                        <span class="card-title">A Fraud Rule Engine Built from Scratch</span>
+                        <span class="card-text">Turning single if-statement rules into a reusable engine that scores and sorts transactions by risk.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        <p class="footer-note">Built by hand with HTML and CSS while learning to code.</p>
+        <!-- ================= LEARNING ================= -->
+        <section class="band">
+            <div class="wrap">
+                <div class="section-head"><h2>Learning</h2></div>
+                <div class="card-grid">
+                    <a class="card" href="lessons.html">
+                        <span class="card-label">Learning log</span>
+                        <span class="card-title">Python Basics for Fraud Analysts</span>
+                        <span class="card-text">If statements, functions, loops and Pandas, each taught through a fraud example, with the mistakes I made along the way.</span>
+                        <span class="card-link">Open the log &rarr;</span>
+                    </a>
+                    <a class="card" href="pandas.html">
+                        <span class="card-label">Pandas</span>
+                        <span class="card-title">Pandas for Fraud Analysts</span>
+                        <span class="card-text">One Pandas topic at a time, mapped from SQL and applied to 555,719 real card transactions, with the mistakes I made along the way.</span>
+                        <span class="card-link">Read the guide &rarr;</span>
+                    </a>
+                    <a class="card" href="practice.html">
+                        <span class="card-label">Practice</span>
+                        <span class="card-title">SQL to Pandas Practice</span>
+                        <span class="card-text">Interview-style data questions, solved first in SQL and then in Pandas, side by side.</span>
+                        <span class="card-link">See the solutions &rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONNECT ================= -->
+        <section class="band band-night" id="connect">
+            <div class="wrap connect">
+                <div>
+                    <h2>Connect with Me</h2>
+                    <p>Find me on LinkedIn, or watch me solve SQL questions live on YouTube.</p>
+                </div>
+                <div class="actions">
+                    <a class="btn" href="https://www.linkedin.com/in/dhruv-sharmaokstate" target="_blank" rel="noopener noreferrer">Visit my LinkedIn profile</a>
+                    <a class="btn btn-ghost" href="https://www.youtube.com/@thatdatanerd" target="_blank" rel="noopener noreferrer">YouTube: That Data Nerd</a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built by hand with HTML and CSS while learning to code.</span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
     </body>
 </html>

@@ -3,6 +3,10 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316191c'/%3E%3Crect x='10' y='10' width='12' height='12' rx='3' fill='%23e8251a'/%3E%3C/svg%3E">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap">
         <link rel="stylesheet" href="style.css">
         <title>Learning Log | Dhruv Sharma</title>
     </head>
@@ -11,15 +15,21 @@
             <a class="brand" href="index.html">Dhruv Sharma</a>
             <nav>
                 <a href="index.html#projects">Projects</a>
-                <a href="lessons.html">Learning Log</a>
+                <a href="lessons.html" aria-current="page">Learning Log</a>
                 <a href="pandas.html">Pandas</a>
                 <a href="practice.html">Practice</a>
                 <a href="index.html#connect">Connect</a>
             </nav>
         </header>
 
-        <h1>My Learning Log</h1>
-        <p class="hero-sub">A record of what I've learned so far, in order. Each entry is a real exercise I wrote myself, with the mistakes I made along the way.</p>
+        <section class="band page-head">
+            <div class="wrap">
+                <h1>My Learning Log</h1>
+                <p class="hero-sub">A record of what I've learned so far, in order. Each entry is a real exercise I wrote myself, with the mistakes I made along the way.</p>
+            </div>
+        </section>
+
+        <main class="read">
 
         <ol class="toc">
             <li><a href="#if-statements">If statements: my first fraud rule</a></li>
@@ -140,7 +150,13 @@ print(titanic[titanic["age_group"] == "Unknown"].value_counts("pclass"))
 
 print(titanic[titanic["age_group"] == "Unknown"].value_counts(["pclass", "sex"]))</code></pre>
         </article>
+        </main>
 
-        <p class="footer-note">Next up: SQL to Pandas practice questions. <a href="index.html">Back to Home</a></p>
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Next up: SQL to Pandas practice questions. <a href="index.html">Back to Home</a></span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
     </body>
 </html>

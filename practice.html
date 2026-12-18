@@ -3,6 +3,10 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316191c'/%3E%3Crect x='10' y='10' width='12' height='12' rx='3' fill='%23e8251a'/%3E%3C/svg%3E">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap">
         <link rel="stylesheet" href="style.css">
         <title>SQL to Pandas Practice | Dhruv Sharma</title>
     </head>
@@ -13,13 +17,19 @@
                 <a href="index.html#projects">Projects</a>
                 <a href="lessons.html">Learning Log</a>
                 <a href="pandas.html">Pandas</a>
-                <a href="practice.html">Practice</a>
+                <a href="practice.html" aria-current="page">Practice</a>
                 <a href="index.html#connect">Connect</a>
             </nav>
         </header>
 
-        <h1>SQL to Pandas Practice</h1>
-        <p class="hero-sub">I've written SQL for years. Here I solve interview-style data questions twice: first in SQL, the way I'd normally do it, then in Pandas, mapping each SQL idea to its Pandas equivalent.</p>
+        <section class="band page-head">
+            <div class="wrap">
+                <h1>SQL to Pandas Practice</h1>
+                <p class="hero-sub">I've written SQL for years. Here I solve interview-style data questions twice: first in SQL, the way I'd normally do it, then in Pandas, mapping each SQL idea to its Pandas equivalent.</p>
+            </div>
+        </section>
+
+        <main class="read">
 
         <ol class="toc">
             <li><a href="#lc175">LeetCode 175: Combine Two Tables</a></li>
@@ -54,7 +64,7 @@ LEFT JOIN Address a
     merged_table_filtered = merged_table[["firstName", "lastName", "city", "state"]]
     return merged_table_filtered</code></pre>
 
-            <table class="mapping">
+            <div class="table-wrap"><table class="mapping">
                 <thead>
                     <tr><th>SQL</th><th>Pandas</th></tr>
                 </thead>
@@ -63,7 +73,7 @@ LEFT JOIN Address a
                     <tr><td><code>SELECT a, b</code></td><td><code>df[["a", "b"]]</code></td></tr>
                     <tr><td><code>NULL</code></td><td><code>NaN</code></td></tr>
                 </tbody>
-            </table>
+            </table></div>
 
             <div class="callout">
                 <strong>Gotcha:</strong> <code>merge()</code> defaults to an <em>inner</em> join. Forget <code>how="left"</code> and people without an address silently disappear.
@@ -95,7 +105,7 @@ WHERE salary NOT IN (SELECT MAX(salary) FROM Employee);</code></pre>
     # AS SecondHighestSalary: one-row result table
     return pd.DataFrame({"SecondHighestSalary": [new_max]})</code></pre>
 
-            <table class="mapping">
+            <div class="table-wrap"><table class="mapping">
                 <thead>
                     <tr><th>SQL</th><th>Pandas</th></tr>
                 </thead>
@@ -106,7 +116,7 @@ WHERE salary NOT IN (SELECT MAX(salary) FROM Employee);</code></pre>
                     <tr><td><code>MAX()</code> of zero rows is <code>NULL</code></td><td><code>.max()</code> of an empty Series is <code>NaN</code></td></tr>
                     <tr><td><code>AS alias</code> (one value)</td><td><code>pd.DataFrame({"alias": [value]})</code></td></tr>
                 </tbody>
-            </table>
+            </table></div>
 
             <div class="callout">
                 <strong>Bugs I hit:</strong> I first called <code>.max()</code> on the whole filtered table, which returns the max of <em>every</em> column, and I put <code>'salary'</code> in quotes inside the result, which printed the word "salary" instead of the number.
@@ -144,7 +154,7 @@ WHERE e.salary > m.salary;</code></pre>
     f_new = filtered.rename(columns={"name_emp": "Employee"})
     return f_new[["Employee"]]</code></pre>
 
-            <table class="mapping">
+            <div class="table-wrap"><table class="mapping">
                 <thead>
                     <tr><th>SQL</th><th>Pandas</th></tr>
                 </thead>
@@ -154,7 +164,7 @@ WHERE e.salary > m.salary;</code></pre>
                     <tr><td><code>WHERE col1 &gt; col2</code></td><td><code>df[df["col1"] &gt; df["col2"]]</code></td></tr>
                     <tr><td><code>AS alias</code></td><td><code>.rename(columns={"old": "new"})</code></td></tr>
                 </tbody>
-            </table>
+            </table></div>
 
             <div class="callout">
                 <strong>Bug I hit:</strong> I returned <code>f_new["Employee"]</code>, a Series (one column on its own). LeetCode wants a DataFrame, so it needs double brackets: <code>f_new[["Employee"]]</code>.
@@ -186,7 +196,7 @@ HAVING COUNT(id) > 1;</code></pre>
     emails = cnt_updated[["email"]]
     return emails.rename(columns={"email": "Email"})</code></pre>
 
-            <table class="mapping">
+            <div class="table-wrap"><table class="mapping">
                 <thead>
                     <tr><th>SQL</th><th>Pandas</th></tr>
                 </thead>
@@ -196,7 +206,7 @@ HAVING COUNT(id) > 1;</code></pre>
                     <tr><td><code>HAVING COUNT(*) &gt; 1</code></td><td>a normal filter after the groupby: <code>t[t["cnt"] &gt; 1]</code></td></tr>
                     <tr><td><code>AS alias</code></td><td><code>.rename(columns={"old": "new"})</code></td></tr>
                 </tbody>
-            </table>
+            </table></div>
 
             <div class="callout callout-insight">
                 <strong>What clicked:</strong> Pandas has no separate <code>HAVING</code>. Filter <em>before</em> the <code>groupby</code> and it acts like <code>WHERE</code>; filter <em>after</em> it and it acts like <code>HAVING</code>. In fraud work this is the "cards with more than N transactions" check.
@@ -229,7 +239,7 @@ WHERE o.customerId IS NULL;</code></pre>
     cust = new_data1[["name"]]
     return cust.rename(columns={"name": "Customers"})</code></pre>
 
-            <table class="mapping">
+            <div class="table-wrap"><table class="mapping">
                 <thead>
                     <tr><th>SQL</th><th>Pandas</th></tr>
                 </thead>
@@ -239,7 +249,7 @@ WHERE o.customerId IS NULL;</code></pre>
                     <tr><td><code>WHERE id NOT IN (SELECT ...)</code></td><td><code>df[~df["id"].isin(other["col"])]</code></td></tr>
                     <tr><td><code>AS alias</code></td><td><code>.rename(columns={"old": "new"})</code></td></tr>
                 </tbody>
-            </table>
+            </table></div>
 
             <div class="callout">
                 <strong>Bug I hit:</strong> I left out <code>how="left"</code>, so Pandas did its default inner join. Customers with no orders were dropped before the <code>IS NULL</code> filter ran, and the result was empty. In Pandas, the join type always has to be written out.
@@ -333,7 +343,13 @@ WHERE o.customerId IS NULL;</code></pre>
                 </a>
             </div>
         </section>
+        </main>
 
-        <p class="footer-note">More questions added as I solve them. <a href="index.html">Back to Home</a></p>
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>More questions added as I solve them. <a href="index.html">Back to Home</a></span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
     </body>
 </html>

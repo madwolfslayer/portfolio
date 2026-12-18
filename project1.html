@@ -3,6 +3,10 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316191c'/%3E%3Crect x='10' y='10' width='12' height='12' rx='3' fill='%23e8251a'/%3E%3C/svg%3E">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap">
         <link rel="stylesheet" href="style.css">
         <title>Project 1: Night-time Fraud Rule | Dhruv Sharma</title>
     </head>
@@ -10,7 +14,7 @@
         <header class="site-nav">
             <a class="brand" href="index.html">Dhruv Sharma</a>
             <nav>
-                <a href="index.html#projects">Projects</a>
+                <a href="index.html#projects" aria-current="page">Projects</a>
                 <a href="lessons.html">Learning Log</a>
                 <a href="pandas.html">Pandas</a>
                 <a href="practice.html">Practice</a>
@@ -18,9 +22,15 @@
             </nav>
         </header>
 
-        <span class="card-label">Case study &middot; Pandas, Matplotlib</span>
-        <h1>Project 1: Night-time Fraud Rule</h1>
-        <h2 class="tagline">Finding the right amount threshold with precision and recall</h2>
+        <section class="band page-head">
+            <div class="wrap">
+                <span class="card-label">Case study &middot; Pandas, Matplotlib</span>
+                <h1>Project 1: Night-time Fraud Rule</h1>
+                <h2 class="tagline">Finding the right amount threshold with precision and recall</h2>
+            </div>
+        </section>
+
+        <main class="read">
 
         <div class="stats">
             <div class="stat">
@@ -75,7 +85,7 @@
             <img src="precision_recall_tradeoff.png" alt="Line chart of precision and recall across amount thresholds from $50 to $1000. Recall falls as the threshold rises, with a sharp drop between $300 and $350; precision rises to a peak of about 61% at $750.">
             <figcaption>Precision (blue) and recall (orange) for the night-time rule at each amount threshold.</figcaption>
         </figure>
-        <table>
+        <div class="table-wrap"><table>
             <thead>
                 <tr>
                     <th>Threshold</th>
@@ -93,7 +103,7 @@
                 <tr><td>$750</td><td>1,223</td><td>60.9%</td><td>34.7%</td></tr>
                 <tr><td>$1,000</td><td>504</td><td>46.6%</td><td>11.0%</td></tr>
             </tbody>
-        </table>
+        </table></div>
         <p>
             Raising the threshold trades recall for precision, but not smoothly. Two things stand out:
         </p>
@@ -116,9 +126,13 @@
             <li>Build a machine-learning model (starting with logistic regression) and compare it to this rule.</li>
             <li>Evaluate both with ROC and precision-recall curves, which suit imbalanced data like this.</li>
         </ul>
+        </main>
 
-        <p class="footer-note">
-            Built with Python (Pandas, Matplotlib). <a href="index.html">Back to Home</a>
-        </p>
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built with Python (Pandas, Matplotlib). <a href="index.html">Back to Home</a></span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
     </body>
 </html>
