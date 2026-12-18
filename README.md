@@ -7,7 +7,9 @@ practice and my learning log.
 
 Live site: https://madwolfslayer.github.io/portfolio/
 
-It's plain HTML and CSS: no frameworks, no build step, no JavaScript. GitHub Pages
+It's plain HTML and CSS, with one small JavaScript file (`site.js`) for the glossary
+filter and for closing definition pop-ups with Escape. Every page works without it.
+No frameworks, no build step. GitHub Pages
 serves it from the `main` branch under the `/portfolio/` path, so every internal
 link is relative.
 
@@ -20,7 +22,9 @@ link is relative.
 | `pandas.html` | Pandas guide: one topic per article, mapped from SQL |
 | `practice.html` | SQL to Pandas practice questions, plus SQL questions solved live on YouTube |
 | `lessons.html` | Learning log: Python basics through fraud examples |
+| `glossary.html` | Fraud glossary: A-Z terms with plain-English definitions and a filter box |
 | `style.css` | The whole design system: color, type, spacing, radius and shadow tokens, then components |
+| `site.js` | Glossary filter, and Escape to close definition pop-ups (optional extra) |
 | `precision_recall_tradeoff.png` | Project 1 chart, produced by `Project 1.py` (kept outside this repo) |
 | `og-image.png` | 1200x630 preview image used when a page is shared on LinkedIn and other sites |
 | `apple-touch-icon.png` | Icon used when the site is saved to a phone's home screen |
@@ -45,6 +49,55 @@ to stop the server.
 
 To check dark mode, switch Windows to dark (Settings > Personalization > Colors)
 and refresh. To check phone layout, press F12 in the browser, then Ctrl + Shift + M.
+
+## How to add a glossary term
+
+### 1. Add the entry to `glossary.html`
+
+Find the section for the term's first letter (for example `<section ... id="letter-v">`)
+and paste this inside its `<div class="term-list">`, in alphabetical order:
+
+```html
+<article class="term-entry brick-red" id="your-term">
+    <span class="card-label">Fraud type</span>
+    <h3>Your term <span class="term-expand">&ndash; What it stands for</span></h3>
+    <p class="term-def">One or two plain sentences saying what it means.</p>
+    <p class="term-why"><strong>Why it matters in fraud:</strong> one sentence.</p>
+    <p class="term-used"><strong>Used in:</strong> <a href="project1.html#step-2">Project 1, Step 2</a></p>
+</article>
+```
+
+- `id`: lowercase, words joined with hyphens (`account-takeover`). This becomes the
+  link: `glossary.html#account-takeover`.
+- Brick color and label: `brick-red` + "Fraud type", `brick-yellow` + "Payments",
+  or `brick-blue` + "Measurement", "Rules", "Models" or "Data".
+- Leave out the `term-expand` span if there's no short form to expand.
+- Leave out the "Used in" line if no page uses the term yet.
+
+**If the letter is new** (no section for it yet), copy a whole
+`<section class="letter-group" ...>` block, change the letter in its `id`,
+`aria-labelledby` and `<h2>`, and put it in the right place. Then, in the A-Z list
+near the top, swap that letter's `<span class="az-off" ...>` for a link:
+`<a href="#letter-v">V</a>`.
+
+The filter box finds new terms on its own. There's nothing else to update.
+
+### 2. Link it from an article (optional)
+
+Link only the **first** time the term appears on a page, and keep it to about
+5 linked terms per page. Wrap the word like this:
+
+```html
+<span class="term-wrap"><a class="term" href="glossary.html#your-term" aria-describedby="tip-your-term">your term</a><span class="term-tip" role="tooltip" id="tip-your-term">The short definition, one sentence.</span></span>
+```
+
+- Use the same id three times: in `href` after the `#`, and in `aria-describedby`
+  and `id` after `tip-`.
+- The pop-up text is usually the first sentence of the glossary definition.
+- Don't put a term link inside a table or inside a card that is itself a link: the
+  pop-up gets cut off, and links can't sit inside links.
+- If that page doesn't load `site.js` yet, add `<script src="site.js" defer></script>`
+  just before `</head>`, so Escape closes the pop-up.
 
 ## Publishing
 
