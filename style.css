@@ -303,3 +303,22 @@ tr.highlight {
     color: #555;
     font-size: 0.9em;
 }
+
+/* ---------- YouTube video cards ---------- */
+
+.video-card {
+    padding: 0 0 14px;
+    overflow: hidden;
+}
+
+.video-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+}
+
+.video-card .card-label,
+.video-card .card-title {
+    padding: 0 14px;
+}
