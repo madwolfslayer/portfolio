@@ -7,8 +7,8 @@ practice and my learning log.
 
 Live site: https://madwolfslayer.github.io/portfolio/
 
-It's plain HTML and CSS, with one small JavaScript file (`site.js`) for the glossary
-filter and for closing definition pop-ups with Escape. Every page works without it.
+It's plain HTML and CSS, with one small JavaScript file (`site.js`) that lets
+Escape close the glossary definition pop-ups. Every page works without it.
 No frameworks, no build step. GitHub Pages
 serves it from the `main` branch under the `/portfolio/` path, so every internal
 link is relative.
@@ -22,9 +22,9 @@ link is relative.
 | `pandas.html` | Pandas guide: one topic per article, mapped from SQL |
 | `practice.html` | SQL to Pandas practice questions, plus SQL questions solved live on YouTube |
 | `lessons.html` | Learning log: Python basics through fraud examples |
-| `glossary.html` | Fraud glossary: A-Z terms with plain-English definitions and a filter box |
+| `glossary.html` | Fraud glossary: terms in alphabetical order, with plain-English definitions |
 | `style.css` | The whole design system: color, type, spacing, radius and shadow tokens, then components |
-| `site.js` | Glossary filter, and Escape to close definition pop-ups (optional extra) |
+| `site.js` | Escape closes glossary definition pop-ups (optional extra) |
 | `precision_recall_tradeoff.png` | Project 1 chart, produced by `Project 1.py` (kept outside this repo) |
 | `og-image.png` | 1200x630 preview image used when a page is shared on LinkedIn and other sites |
 | `apple-touch-icon.png` | Icon used when the site is saved to a phone's home screen |
@@ -54,8 +54,9 @@ and refresh. To check phone layout, press F12 in the browser, then Ctrl + Shift 
 
 ### 1. Add the entry to `glossary.html`
 
-Find the section for the term's first letter (for example `<section ... id="letter-v">`)
-and paste this inside its `<div class="term-list">`, in alphabetical order:
+Find the section for the term's first letter (each starts with a comment like
+`<!-- ================= V ================= -->`) and paste this inside its
+`<div class="term-list">`, in alphabetical order:
 
 ```html
 <article class="term-entry brick-red" id="your-term">
@@ -75,12 +76,9 @@ and paste this inside its `<div class="term-list">`, in alphabetical order:
 - Leave out the "Used in" line if no page uses the term yet.
 
 **If the letter is new** (no section for it yet), copy a whole
-`<section class="letter-group" ...>` block, change the letter in its `id`,
-`aria-labelledby` and `<h2>`, and put it in the right place. Then, in the A-Z list
-near the top, swap that letter's `<span class="az-off" ...>` for a link:
-`<a href="#letter-v">V</a>`.
-
-The filter box finds new terms on its own. There's nothing else to update.
+`<section class="letter-group">` block, including its comment line, change the
+letter in the comment and the `<h2>`, and put it in alphabetical order with the
+other letters. There's nothing else to update.
 
 ### 2. Link it from an article (optional)
 

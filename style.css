@@ -532,41 +532,8 @@ figcaption { color: var(--muted); font-size: var(--fs-1); margin-top: 10px; }
 
 /* ---------- Glossary page ---------- */
 
-[hidden] { display: none !important; }
-
-.glossary-tools { display: grid; gap: var(--sp-2); margin: var(--sp-4) 0 var(--sp-2); }
-.glossary-search label { display: block; font-family: var(--font-head); font-weight: 600; margin-bottom: 6px; }
-.glossary-search input {
-    width: 100%;
-    max-width: 440px;
-    min-height: 48px;
-    padding: 0 14px;
-    font: inherit;
-    color: var(--ink);
-    background: var(--surface);
-    border: 2px solid var(--muted);   /* form fields need 3:1 against the page */
-    border-radius: var(--r-md);
-}
-.glossary-search input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-color: var(--blue); }
-.glossary-count { color: var(--muted); font-size: var(--fs-1); margin: 6px 0 0; }
-
-ul.az { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: var(--sp-2) 0 0; }
-.az li { margin: 0; }
-.az a, .az-off {
-    display: inline-grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border-radius: var(--r-sm);
-    font-family: var(--font-head);
-    font-weight: 700;
-    font-size: 0.95rem;
-}
-.az a { background: var(--surface); color: var(--ink); text-decoration: none; border: 1px solid var(--line); box-shadow: 0 2px 0 var(--line-strong); }
-.az a:hover { color: var(--blue); border-color: var(--blue); }
-.az-off { color: var(--muted); }
-
-.letter-group { margin-top: var(--sp-5); scroll-margin-top: 88px; }
+.letter-group { margin-top: var(--sp-5); }
+.letter-group:first-child { margin-top: var(--sp-4); }
 .letter-group > h2 {
     font-size: var(--fs-5);
     color: var(--red-ink);
@@ -592,10 +559,6 @@ ul.az { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; 
 .term-why, .term-used { color: var(--muted); }
 .term-why strong, .term-used strong { color: var(--ink); }
 .term-entry:target { box-shadow: 0 0 0 3px var(--yellow), var(--shadow-brick); }
-
-.glossary-legend { color: var(--muted); font-size: var(--fs-1); margin: var(--sp-2) 0 0; }
-.legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 10px; vertical-align: baseline; background: var(--accent); }
-.legend-dot:first-child { margin-left: 0; }
 
 /* ---------- Glossary terms inside articles ---------- */
 
