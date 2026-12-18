@@ -373,8 +373,16 @@ main.read li { margin: 6px 0; }
 
 @media (max-width: 600px) {
     body { font-size: 16px; }
-    .site-nav { position: static; }
-    .site-nav nav { gap: 2px 16px; }
+    .site-nav { position: static; padding-block: 12px 6px; }
+    .site-nav nav { gap: 2px 12px; flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
+    .site-nav nav a { font-size: 13.5px; flex: none; }
     th, td { font-size: 13.5px; padding: 8px 10px; }
+    td code { background: none; border: 0; padding: 0; }
     .toc { padding-left: 40px; }
+}
+
+@media (max-width: 380px) {
+    .site-nav { padding-inline: 14px; }
+    .site-nav nav { gap: 2px 10px; }
+    .site-nav nav a { font-size: 13px; }
 }
