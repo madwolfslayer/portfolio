@@ -164,7 +164,7 @@
                 <li><strong>Precision falls after $750.</strong> A higher cutoff stops helping.</li>
             </ul>
             <div class="callout callout-insight">
-                <strong>Hypothesis, not yet tested:</strong> very large night-time purchases may more often be legitimate (for example travel or hotels). I haven't checked this in the data. Project 2 will look at which categories sit above $750.
+                <strong>Hypothesis, not yet tested:</strong> very large night-time purchases may more often be legitimate (for example travel or hotels). I haven't checked this in the data yet. Looking at which categories sit above $750 is on the list for my next build, after <a href="project2.html">Project 2</a>.
             </div>
         </section>
 
@@ -190,8 +190,9 @@
             <h2 id="next-build">What I'd do next</h2>
             <ul>
                 <li>Estimate the dollar value of fraud caught at each threshold, not just the count.</li>
-                <li>Project 2: add the riskiest night-time categories to the rule, and check which categories sit above $750.</li>
-                <li>Add more signals (merchant category, distance from home, customer age) instead of relying on amount alone.</li>
+                <li>Add the riskiest night-time categories to the rule. Done in <a href="project2.html">Project 2</a>: 893 fewer false alerts for 70 more missed frauds.</li>
+                <li>Check which categories sit above $750, to test the travel and hotels hypothesis above.</li>
+                <li>Add more signals (distance from home, customer age) instead of relying on time and amount alone.</li>
                 <li>Build a machine-learning model (starting with <span class="term-wrap"><a class="term" href="glossary.html#logistic-regression" aria-describedby="tip-logistic-regression">logistic regression</a><span class="term-tip" role="tooltip" id="tip-logistic-regression">A simple statistical model that estimates the probability of a yes-or-no outcome, such as fraud or not fraud.</span></span>) and compare it to this rule.</li>
                 <li>Evaluate both with ROC and precision-recall curves, which suit imbalanced data like this.</li>
             </ul>
