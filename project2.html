@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Project 2: Night + Category + Amount Rule | Dhruv Sharma</title>
+        <meta name="description" content="Case study: adding the riskiest night-time merchant categories to a fraud rule. 893 fewer false alerts for 70 more missed frauds, on 555,719 simulated card transactions.">
+        <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/project2.html">
+
+        <meta property="og:type" content="article">
+        <meta property="og:site_name" content="Dhruv Sharma">
+        <meta property="og:title" content="Project 2: Night + Category + Amount Rule | Dhruv Sharma">
+        <meta property="og:description" content="Case study: adding the riskiest night-time merchant categories to a fraud rule. 893 fewer false alerts for 70 more missed frauds, on 555,719 simulated card transactions.">
+        <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/project2.html">
+        <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Project 2: Night + Category + Amount Rule | Dhruv Sharma">
+        <meta name="twitter:description" content="Case study: adding the riskiest night-time merchant categories to a fraud rule. 893 fewer false alerts for 70 more missed frauds, on 555,719 simulated card transactions.">
+        <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+
+        <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="style.css">
+        <script src="site.js" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-nav">
+            <a class="brand" href="index.html">
+                <svg class="brand-mark" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><rect x="4" y="0" width="7" height="6" rx="1.5"/><rect x="15" y="0" width="7" height="6" rx="1.5"/><rect x="0" y="4" width="26" height="18" rx="3"/></svg>
+                Dhruv Sharma
+            </a>
+            <nav aria-label="Main">
+                <a href="index.html#projects" aria-current="page">Projects</a>
+                <a href="lessons.html">Learning Log</a>
+                <a href="pandas.html">Pandas</a>
+                <a href="practice.html">Practice</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <main id="main">
+        <section class="band page-head page-head-wide">
+            <div class="wrap studs">
+                <span class="card-label">Case study &middot; Project 2</span>
+                <h1>Project 2: Night + Category + Amount Rule</h1>
+                <p class="tagline">Adding merchant category to my night-time rule: fewer alerts, sharper precision</p>
+            </div>
+        </section>
+
+        <div class="read read-wide">
+        <div class="case-layout">
+
+        <aside class="glance" aria-labelledby="glance-title">
+            <h2 id="glance-title">At a glance</h2>
+            <dl>
+                <div><dt>Question</dt><dd>Does adding the riskiest night-time categories make my Project 1 rule better?</dd></div>
+                <div><dt>Data</dt><dd>The same 555,719 simulated card transactions as Project 1; 0.39% fraud</dd></div>
+                <div><dt>Rule</dt><dd>Night (10 pm&ndash;4 am), amount above $300, and one of four categories</dd></div>
+                <div><dt>Compared with</dt><dd>Project 1's rule at $300: night and amount only</dd></div>
+                <div><dt>Decision</dt><dd>Switch: 893 fewer false alerts for 70 more missed frauds</dd></div>
+                <div><dt>Tools</dt><dd class="chips"><span class="chip">Python</span><span class="chip">Pandas</span></dd></div>
+            </dl>
+        </aside>
+
+        <div class="case-body">
+
+        <div class="stats">
+            <div class="stat brick-blue">
+                <span class="stat-value">2,637</span>
+                <span class="stat-label">alerts, down from 3,600</span>
+            </div>
+            <div class="stat brick-yellow">
+                <span class="stat-value">42.9%</span>
+                <span class="stat-label">precision, up from 33.3%</span>
+            </div>
+            <div class="stat stat-hot brick-red">
+                <span class="stat-value">893</span>
+                <span class="stat-label">fewer good customers stopped</span>
+            </div>
+        </div>
+
+        <section aria-labelledby="step-1">
+            <span class="step-label">Step 1</span>
+            <h2 id="step-1">The clue: the problem</h2>
+            <p>
+                My <a href="project1.html">Project 1</a> rule flags large purchases at night. At a $300 threshold
+                it catches 56% of fraud, but two out of every three alerts are good customers.
+                It only looks at time and amount.
+            </p>
+            <p>
+                The <a href="pandas.html#pivot-table">pivot table in my Pandas guide</a> showed that fraud at night is
+                not spread evenly. A few <span class="term-wrap"><a class="term" href="glossary.html#merchant-category" aria-describedby="tip-merchant-category">merchant categories</a><span class="term-tip" role="tooltip" id="tip-merchant-category">The type of business where a purchase happened, such as grocery, gas or online shopping.</span></span>
+                carry far higher night-time fraud rates than the rest. So the question was: if the rule only fires in
+                those categories, do we lose much fraud, and how many good customers do we stop bothering?
+            </p>
+        </section>
+
+        <section aria-labelledby="step-2">
+            <span class="step-label">Step 2</span>
+            <h2 id="step-2">The pieces: the data</h2>
+            <p>
+                Same public, simulated Kaggle dataset as Project 1: 555,719 card transactions, 2,145 of them fraud.
+                I kept everything else the same, the 10 pm&ndash;4 am night window and the $300 threshold, so that
+                category is the only thing that changes between the two rules.
+            </p>
+            <p>The four categories with the highest fraud rates at night, from my pivot table:</p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Category</th>
+                        <th scope="col">Night fraud rate</th>
+                        <th scope="col">Type</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>shopping_net</td><td>4.10%</td><td>Online</td></tr>
+                    <tr><td>misc_net</td><td>2.75%</td><td>Online</td></tr>
+                    <tr><td>grocery_pos</td><td>2.34%</td><td>In-store</td></tr>
+                    <tr><td>shopping_pos</td><td>1.57%</td><td>In-store</td></tr>
+                </tbody>
+            </table></div>
+        </section>
+
+        <section aria-labelledby="step-3">
+            <span class="step-label">Step 3</span>
+            <h2 id="step-3">Assembly: the method</h2>
+            <p>
+                Both rules are True/False columns. The new rule is the old rule with one more condition joined by
+                <code>&amp;</code> (AND):
+            </p>
+<pre><code># Old rule (Project 1): night and over $300
+fraud_data["flag_old"] = (fraud_data["time_of_day"] == "night") &amp; (fraud_data["amt"] &gt; 300)
+
+# New rule: the same, plus one of the four riskiest night-time categories
+risky = ["shopping_net", "misc_net", "grocery_pos", "shopping_pos"]
+fraud_data["flag_new"] = fraud_data["flag_old"] &amp; fraud_data["category"].isin(risky)</code></pre>
+            <p>Then, for each rule, the same two measures as Project 1:</p>
+<pre><code># Precision: of the flagged transactions, the share that are fraud
+flagged = fraud_data[fraud_data["flag_new"]]
+precision = flagged["is_fraud"].mean()
+
+# Recall: of all the fraud, the share the rule flags
+frauds = fraud_data[fraud_data["is_fraud"] == 1]
+recall = frauds["flag_new"].mean()</code></pre>
+            <div class="callout">
+                <strong>Bugs I hit:</strong> my first version of the old rule wrapped the night condition in
+                <code>fraud_data[ ... ]</code>. That turns a True/False condition into a filtered <em>table</em>,
+                and combining a table with a condition made Pandas try to build a 555,719 &times; 130,139 grid:
+                <code>Unable to allocate 539. GiB</code>. Conditions joined with <code>&amp;</code> must stay
+                conditions. Later, copying the old rule's print line, I left <code>flag_old_txns</code> in the
+                new rule's line, so both rules reported 3,600 alerts. No error, just a wrong number.
+            </div>
+        </section>
+
+        <section aria-labelledby="step-4">
+            <span class="step-label">Step 4</span>
+            <h2 id="step-4">The picture: results and findings</h2>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Rule</th>
+                        <th scope="col">Alerts</th>
+                        <th scope="col">Frauds caught</th>
+                        <th scope="col">False alerts</th>
+                        <th scope="col">Precision</th>
+                        <th scope="col">Recall</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Old: night + over $300</td><td>3,600</td><td>1,200</td><td>2,400</td><td>33.3%</td><td>55.9%</td></tr>
+                    <tr class="highlight"><td>New: + four categories</td><td>2,637</td><td>1,130</td><td>1,507</td><td>42.9%</td><td>52.7%</td></tr>
+                    <tr><td>Change</td><td>&minus;963</td><td>&minus;70</td><td>&minus;893</td><td>+9.5 pts</td><td>&minus;3.3 pts</td></tr>
+                </tbody>
+            </table></div>
+            <ul>
+                <li><strong>Most of what the new rule drops is noise.</strong> Of the 963 alerts it no longer raises, 893 were good customers and 70 were fraud.</li>
+                <li><strong>The queue gets sharper.</strong> The old rule needed 3.0 alerts per fraud caught; the new one needs 2.3.</li>
+                <li><strong><span class="term-wrap"><a class="term" href="glossary.html#recall" aria-describedby="tip-recall">Recall</a><span class="term-tip" role="tooltip" id="tip-recall">Of all the fraud, the share a rule catches.</span></span> can only fall.</strong> The new rule flags a subset of what the old rule flagged, so it cannot catch a fraud the old rule missed. Adding an AND condition can keep recall the same or lower it, never raise it.</li>
+            </ul>
+            <div class="callout callout-insight">
+                <strong>What I got wrong:</strong> before running it, I guessed the new rule would raise both
+                <span class="term-wrap"><a class="term" href="glossary.html#precision" aria-describedby="tip-precision">precision</a><span class="term-tip" role="tooltip" id="tip-precision">Of all the transactions a rule flags, the share that are really fraud.</span></span>
+                and recall. Precision did go up, but recall went down, and the logic above says it always would.
+                Writing the guess down first is what made that lesson stick.
+            </div>
+        </section>
+
+        <section aria-labelledby="step-5">
+            <span class="step-label">Step 5</span>
+            <h2 id="step-5">Why it matters: business impact</h2>
+            <p>
+                I would switch to the new rule. It gives up 70 frauds, about 3 points of recall, to stop blocking
+                893 good customers: roughly 13 good customers saved for every fraud lost. The review queue also
+                shrinks by about 27%, from 3,600 alerts to 2,637.
+            </p>
+            <p>On this dataset, compared with Project 1, the new rule means:</p>
+            <ul>
+                <li><strong>963 fewer alerts</strong> for a review team to work.</li>
+                <li><strong>893 fewer <span class="term-wrap"><a class="term" href="glossary.html#false-positive" aria-describedby="tip-false-positive">false alerts</a><span class="term-tip" role="tooltip" id="tip-false-positive">False positives: good transactions that a rule or model wrongly flags as fraud.</span></span></strong>, good customers who are no longer stopped.</li>
+                <li><strong>70 more frauds missed</strong>, out of 2,145.</li>
+            </ul>
+            <p>
+                Before switching for real, I'd check the dollar value of those 70 missed frauds. If they are large,
+                a separate rule aimed at them may be worth adding.
+            </p>
+        </section>
+
+        <section aria-labelledby="next-build">
+            <span class="step-label">Next build</span>
+            <h2 id="next-build">What I'd do next</h2>
+            <ul>
+                <li>Estimate the dollar value of the 70 frauds the new rule misses, and of the fraud each rule catches.</li>
+                <li>Check which categories sit above $750, to test the travel and hotels hypothesis from Project 1.</li>
+                <li>Re-tune the amount threshold for the new rule. $300 was chosen for the old rule, and it may not be the best cutoff once category is added.</li>
+                <li>Test the category list itself: add or drop one category at a time and see how precision and recall move.</li>
+            </ul>
+        </section>
+
+        </div>
+        </div>
+        </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built by hand with HTML and CSS while learning to code.</span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
+    </body>
+</html>

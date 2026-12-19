@@ -19,6 +19,7 @@ link is relative.
 |---|---|
 | `index.html` | Home: value line, key figures, case studies, learning in public, about, contact |
 | `project1.html` | Case study: Night-time fraud rule, finding the right amount threshold |
+| `project2.html` | Case study: adding merchant category to the night-time rule |
 | `pandas.html` | Pandas guide: one topic per article, mapped from SQL |
 | `practice.html` | SQL to Pandas practice questions, plus SQL questions solved live on YouTube |
 | `lessons.html` | Learning log: Python basics through fraud examples |
