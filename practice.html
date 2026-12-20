@@ -64,6 +64,7 @@
             <li><a href="#lc183">LeetCode 183: Customers Who Never Order</a></li>
 <li><a href="#lc584">LeetCode 584: Find Customer Referee</a></li>
 <li><a href="#lc595">LeetCode 595: Big Countries</a></li>
+<li><a href="#lc596">LeetCode 596: Classes With at Least 5 Students</a></li>
             <li><a href="#youtube">Solved live on YouTube (15 videos)</a></li>
         </ol>
 
@@ -371,6 +372,51 @@ WHERE area &gt;= 3000000 OR population &gt;= 25000000;</code></pre>
                 <strong>Why OR matters here:</strong> in the sample data, neither big country, Afghanistan or Algeria,
                 reaches 3,000,000 km&sup2;. Both qualify on population alone. With <code>AND</code> instead of
                 <code>OR</code>, the answer would have been empty. This one ran correctly on the first try.
+            </div>
+        </article>
+
+        <!-- ================= LC 596 ================= -->
+        <article class="lesson" id="lc596">
+            <span class="card-label">LeetCode 596 &middot; Easy &middot; Group by + Having</span>
+            <h2>Classes With at Least 5 Students</h2>
+            <p>
+                Each row is one student enrolled in one class. Return every class that has at least 5 students.
+                (<a href="https://leetcode.com/problems/classes-more-than-5-students/" target="_blank" rel="noopener noreferrer">Problem on LeetCode</a>)
+            </p>
+
+            <span class="code-label">SQL</span>
+<pre><code>SELECT class
+FROM Courses
+GROUP BY class
+HAVING COUNT(student) &gt;= 5;</code></pre>
+
+            <span class="code-label">Pandas</span>
+<pre><code>def find_classes(courses: pd.DataFrame) -> pd.DataFrame:
+    # GROUP BY class, COUNT(student)
+    grouped = courses.groupby("class")["student"].agg(total_students="count")
+    # HAVING COUNT(student) >= 5, then move "class" back out of the index
+    big = grouped[grouped["total_students"] &gt;= 5].reset_index()
+    # SELECT class
+    return big[["class"]]</code></pre>
+
+            <div class="table-wrap"><table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>GROUP BY class</code>, <code>COUNT(student)</code></td><td><code>df.groupby("class")["student"].agg(total_students="count")</code></td></tr>
+                    <tr><td><code>HAVING COUNT(student) &gt;= 5</code></td><td>a normal filter after the groupby</td></tr>
+                    <tr><td><code>class</code> stays a column</td><td><code>.reset_index()</code> moves it back from the index</td></tr>
+                    <tr><td><code>SELECT class</code></td><td><code>df[["class"]]</code></td></tr>
+                </tbody>
+            </table></div>
+
+            <div class="callout">
+                <strong>What tripped me up:</strong> after <code>groupby("class")</code>, the class names are no longer
+                a column. They become the <em>index</em>, the row labels on the left, so <code>[["class"]]</code> gave a
+                <code>KeyError</code>. In SQL this never happens, because <code>GROUP BY</code> keeps the column.
+                <code>.reset_index()</code> moves the index back into a normal column, and it returns a new table,
+                so the result has to be saved.
             </div>
         </article>
 
