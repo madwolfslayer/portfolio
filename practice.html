@@ -65,6 +65,7 @@
 <li><a href="#lc584">LeetCode 584: Find Customer Referee</a></li>
 <li><a href="#lc595">LeetCode 595: Big Countries</a></li>
 <li><a href="#lc596">LeetCode 596: Classes With at Least 5 Students</a></li>
+<li><a href="#lc511">LeetCode 511: Game Play Analysis I</a></li>
             <li><a href="#youtube">Solved live on YouTube (15 videos)</a></li>
         </ol>
 
@@ -417,6 +418,45 @@ HAVING COUNT(student) &gt;= 5;</code></pre>
                 <code>KeyError</code>. In SQL this never happens, because <code>GROUP BY</code> keeps the column.
                 <code>.reset_index()</code> moves the index back into a normal column, and it returns a new table,
                 so the result has to be saved.
+            </div>
+        </article>
+
+        <!-- ================= LC 511 ================= -->
+        <article class="lesson" id="lc511">
+            <span class="card-label">LeetCode 511 &middot; Easy &middot; Group by + MIN</span>
+            <h2>Game Play Analysis I</h2>
+            <p>
+                Each row is one player logging in on one day. Return every player's first login date.
+                (<a href="https://leetcode.com/problems/game-play-analysis-i/" target="_blank" rel="noopener noreferrer">Problem on LeetCode</a>)
+            </p>
+
+            <span class="code-label">SQL</span>
+<pre><code>SELECT player_id, MIN(event_date) AS first_login
+FROM Activity
+GROUP BY player_id;</code></pre>
+
+            <span class="code-label">Pandas</span>
+<pre><code>def game_analysis(activity: pd.DataFrame) -> pd.DataFrame:
+    # MIN(event_date) AS first_login ... GROUP BY player_id
+    earliest = activity.groupby("player_id")["event_date"].agg(first_login="min")
+    # GROUP BY keeps player_id as a column; Pandas needs reset_index()
+    return earliest.reset_index()</code></pre>
+
+            <div class="table-wrap"><table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>MIN(event_date)</code></td><td><code>.agg(... = "min")</code></td></tr>
+                    <tr><td><code>AS first_login</code></td><td>the name inside <code>.agg(first_login="min")</code></td></tr>
+                    <tr><td><code>GROUP BY player_id</code></td><td><code>df.groupby("player_id")</code>, then <code>.reset_index()</code></td></tr>
+                </tbody>
+            </table></div>
+
+            <div class="callout">
+                <strong>Why it matters in fraud:</strong> this is the same query as "the first date a card or account
+                was seen". Activity on a brand-new card or account is a classic fraud signal. This one ran correctly on
+                the first try, using the <code>reset_index()</code> lesson from LeetCode 596.
             </div>
         </article>
 
