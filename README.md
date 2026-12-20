@@ -20,6 +20,7 @@ link is relative.
 | `index.html` | Home: value line, key figures, case studies, learning in public, about, contact |
 | `project1.html` | Case study: Night-time fraud rule, finding the right amount threshold |
 | `project2.html` | Case study: adding merchant category to the night-time rule |
+| `project3.html` | Case study: velocity (time since the card's last purchase) as a priority signal |
 | `pandas.html` | Pandas guide: one topic per article, mapped from SQL |
 | `practice.html` | SQL to Pandas practice questions, plus SQL questions solved live on YouTube |
 | `lessons.html` | Learning log: Python basics through fraud examples |
