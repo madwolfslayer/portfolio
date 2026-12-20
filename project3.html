@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Project 3: Velocity as a Priority Signal | Dhruv Sharma</title>
+        <meta name="description" content="Case study: testing a velocity rule (a big purchase within 30 minutes of the card's last one). It found almost no new fraud, but it doubled precision on night-time alerts, from 33% to 65%. 555,719 simulated card transactions.">
+        <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/project3.html">
+
+        <meta property="og:type" content="article">
+        <meta property="og:site_name" content="Dhruv Sharma">
+        <meta property="og:title" content="Project 3: Velocity as a Priority Signal | Dhruv Sharma">
+        <meta property="og:description" content="Case study: testing a velocity rule (a big purchase within 30 minutes of the card's last one). It found almost no new fraud, but it doubled precision on night-time alerts, from 33% to 65%. 555,719 simulated card transactions.">
+        <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/project3.html">
+        <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Project 3: Velocity as a Priority Signal | Dhruv Sharma">
+        <meta name="twitter:description" content="Case study: testing a velocity rule (a big purchase within 30 minutes of the card's last one). It found almost no new fraud, but it doubled precision on night-time alerts, from 33% to 65%. 555,719 simulated card transactions.">
+        <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+
+        <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="style.css">
+        <script src="site.js" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-nav">
+            <a class="brand" href="index.html">
+                <svg class="brand-mark" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><rect x="4" y="0" width="7" height="6" rx="1.5"/><rect x="15" y="0" width="7" height="6" rx="1.5"/><rect x="0" y="4" width="26" height="18" rx="3"/></svg>
+                Dhruv Sharma
+            </a>
+            <nav aria-label="Main">
+                <a href="index.html#projects" aria-current="page">Projects</a>
+                <a href="lessons.html">Learning Log</a>
+                <a href="pandas.html">Pandas</a>
+                <a href="practice.html">Practice</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <main id="main">
+        <section class="band page-head page-head-wide">
+            <div class="wrap studs">
+                <span class="card-label">Case study &middot; Project 3</span>
+                <h1>Project 3: Velocity as a Priority Signal</h1>
+                <p class="tagline">Speed didn't find new fraud, but it showed which night-time alerts to work first</p>
+            </div>
+        </section>
+
+        <div class="read read-wide">
+        <div class="case-layout">
+
+        <aside class="glance" aria-labelledby="glance-title">
+            <h2 id="glance-title">At a glance</h2>
+            <dl>
+                <div><dt>Question</dt><dd>Does a fast follow-up purchase on the same card add anything to my night rule?</dd></div>
+                <div><dt>Data</dt><dd>The same 555,719 simulated card transactions as Projects 1 and 2; 0.39% fraud</dd></div>
+                <div><dt>Signal</dt><dd>Minutes since the card's previous purchase</dd></div>
+                <div><dt>Rule tested</dt><dd>30 minutes or less since the last purchase, and amount above $300</dd></div>
+                <div><dt>Decision</dt><dd>Use speed to rank night-time alerts, not as a rule of its own</dd></div>
+                <div><dt>Tools</dt><dd class="chips"><span class="chip">Python</span><span class="chip">Pandas</span></dd></div>
+            </dl>
+        </aside>
+
+        <div class="case-body">
+
+        <div class="stats">
+            <div class="stat brick-blue">
+                <span class="stat-value">447 of 450</span>
+                <span class="stat-label">fast-rule frauds were already caught by the night rule</span>
+            </div>
+            <div class="stat brick-yellow">
+                <span class="stat-value">64.9%</span>
+                <span class="stat-label">precision on night + fast alerts, up from 33.3%</span>
+            </div>
+            <div class="stat stat-hot brick-red">
+                <span class="stat-value">689</span>
+                <span class="stat-label">top-priority alerts out of 3,600</span>
+            </div>
+        </div>
+
+        <section aria-labelledby="step-1">
+            <span class="step-label">Step 1</span>
+            <h2 id="step-1">The clue: the problem</h2>
+            <p>
+                My <a href="project1.html">Project 1</a> and <a href="project2.html">Project 2</a> rules judge each
+                transaction on its own: its time, amount and category. They never look at what the same card did just
+                before. In fraud work, speed matters: someone using a stolen card tends to spend quickly, before the
+                card is blocked. That is the idea behind a
+                <span class="term-wrap"><a class="term" href="glossary.html#velocity-check" aria-describedby="tip-velocity-check">velocity check</a><span class="term-tip" role="tooltip" id="tip-velocity-check">A rule that counts how often something happens in a short time, such as purchases per card per hour.</span></span>.
+            </p>
+            <p>
+                So the question was: if I measure the time since each card's previous purchase, does a fast follow-up
+                purchase help find fraud?
+            </p>
+        </section>
+
+        <section aria-labelledby="step-2">
+            <span class="step-label">Step 2</span>
+            <h2 id="step-2">The pieces: the data</h2>
+            <p>
+                Same public, simulated Kaggle dataset as before: 555,719 card transactions on 924 cards over about six
+                months, 2,145 of them fraud. For every transaction I worked out the minutes since the same card's
+                previous purchase (how, in my <a href="pandas.html#window-functions">Pandas guide</a>).
+            </p>
+            <p>
+                The first signal was clear. The median gap before a fraud purchase is <strong>82 minutes</strong>;
+                before a normal purchase it is <strong>231 minutes</strong>. Grouping the gaps into bands shows the
+                same thing:
+            </p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Minutes since the card's last purchase</th>
+                        <th scope="col">Transactions</th>
+                        <th scope="col">Fraud rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>0&ndash;5</td><td>10,430</td><td>1.40%</td></tr>
+                    <tr><td>5&ndash;30</td><td>47,266</td><td>1.01%</td></tr>
+                    <tr><td>30&ndash;60</td><td>47,852</td><td>0.63%</td></tr>
+                    <tr><td>60&ndash;240</td><td>178,141</td><td>0.29%</td></tr>
+                    <tr><td>Over 240</td><td>271,106</td><td>0.25%</td></tr>
+                </tbody>
+            </table></div>
+            <p>
+                The faster the follow-up, the riskier the purchase: the 0&ndash;5 minute band is about 5 times as risky
+                as the slowest band. But even the fastest band is only 1.4% fraud, so speed alone would make a very
+                noisy rule. I paired it with the $300 amount cutoff from Project 1.
+            </p>
+        </section>
+
+        <section aria-labelledby="step-3">
+            <span class="step-label">Step 3</span>
+            <h2 id="step-3">Assembly: the method</h2>
+<pre><code># Put each card's purchases in time order, then measure the gap to the previous one
+fraud_data = fraud_data.sort_values(["cc_num", "trans_date_trans_time"])
+gap = fraud_data.groupby("cc_num")["trans_date_trans_time"].diff()
+fraud_data["mins_since_prev"] = gap.dt.total_seconds() / 60
+
+# Velocity rule: 30 minutes or less since the last purchase, and over $300
+fraud_data["flag_fast"] = (fraud_data["mins_since_prev"] &lt;= 30) &amp; (fraud_data["amt"] &gt; 300)
+
+# Night rule from Projects 1 and 2, to compare against
+fraud_data["flag_old"] = (fraud_data["time_of_day"] == "night") &amp; (fraud_data["amt"] &gt; 300)
+
+# Where do the two rules overlap, and what does speed catch in daytime?
+both = fraud_data["flag_fast"] &amp; fraud_data["flag_old"]
+fast_day = fraud_data["flag_fast"] &amp; (fraud_data["time_of_day"] == "day")</code></pre>
+            <p>Each flag was scored with the same precision and recall code as Project 2.</p>
+            <div class="callout">
+                <strong>Bugs I hit:</strong> my first version skipped the sort. It still gave the right answer,
+                but only because this file happens to be in time order already. On a file that isn't,
+                <code>diff()</code> would give wrong gaps with no error, so the sort stays in. Then my band counts came
+                out 948 short of the total. 924 of those are each card's first purchase, which has no previous
+                purchase to measure from. The other 24 were gaps of exactly 0 minutes, which fell outside my first
+                band <code>(0, 5]</code>: the same edge problem I had written about in my
+                <a href="pandas.html#amount-bands">amount bands article</a>.
+            </div>
+        </section>
+
+        <section aria-labelledby="step-4">
+            <span class="step-label">Step 4</span>
+            <h2 id="step-4">The picture: results and findings</h2>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Rule</th>
+                        <th scope="col">Alerts</th>
+                        <th scope="col">Frauds caught</th>
+                        <th scope="col">Precision</th>
+                        <th scope="col">Recall</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Night + over $300 (Project 1)</td><td>3,600</td><td>1,200</td><td>33.3%</td><td>55.9%</td></tr>
+                    <tr><td>Fast + over $300</td><td>1,596</td><td>450</td><td>28.2%</td><td>21.0%</td></tr>
+                    <tr class="highlight"><td>&hellip; of which at night</td><td>689</td><td>447</td><td>64.9%</td><td>20.8%</td></tr>
+                    <tr><td>&hellip; of which in daytime</td><td>907</td><td>3</td><td>0.3%</td><td>0.1%</td></tr>
+                </tbody>
+            </table></div>
+            <ul>
+                <li><strong>On its own, the velocity rule is worse.</strong> It loses to the night rule on both
+                    <span class="term-wrap"><a class="term" href="glossary.html#precision" aria-describedby="tip-precision">precision</a><span class="term-tip" role="tooltip" id="tip-precision">Of all the transactions a rule flags, the share that are really fraud.</span></span>
+                    and <span class="term-wrap"><a class="term" href="glossary.html#recall" aria-describedby="tip-recall">recall</a><span class="term-tip" role="tooltip" id="tip-recall">Of all the fraud, the share a rule catches.</span></span>.</li>
+                <li><strong>It finds almost no new fraud.</strong> 447 of its 450 frauds happen at night, and the night rule already catches every one of them.</li>
+                <li><strong>In daytime it is nearly all noise.</strong> 907 alerts for 3 frauds: 904
+                    <span class="term-wrap"><a class="term" href="glossary.html#false-positive" aria-describedby="tip-false-positive">false alerts</a><span class="term-tip" role="tooltip" id="tip-false-positive">False positives: good transactions that a rule or model wrongly flags as fraud.</span></span>.</li>
+                <li><strong>But inside the night rule, speed is a sharp filter.</strong> Night alerts that also came fast are 64.9% fraud, about 2 in 3, against 1 in 3 for the night rule as a whole.</li>
+            </ul>
+            <div class="callout callout-insight">
+                <strong>What I got wrong:</strong> I guessed the velocity rule would beat the night rule on both
+                precision and recall. It lost on both. The useful finding only showed up when I asked a second question:
+                are its frauds <em>new</em>, or ones I already catch?
+            </div>
+        </section>
+
+        <section aria-labelledby="step-5">
+            <span class="step-label">Step 5</span>
+            <h2 id="step-5">Why it matters: business impact</h2>
+            <p>
+                Velocity is a <strong>priority signal</strong>, not a new <strong>catch signal</strong>. I would not add
+                it as a separate rule. Instead I would use it to split the night rule's alerts into two tiers:
+            </p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Tier</th>
+                        <th scope="col">Alerts</th>
+                        <th scope="col">Frauds</th>
+                        <th scope="col">Precision</th>
+                        <th scope="col">Handling</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="highlight"><td>Tier 1: night + fast + over $300</td><td>689</td><td>447</td><td>64.9%</td><td>Strongest response, such as a block or instant customer contact</td></tr>
+                    <tr><td>Tier 2: rest of the night rule</td><td>2,911</td><td>753</td><td>25.9%</td><td>Normal review queue</td></tr>
+                </tbody>
+            </table></div>
+            <p>
+                The rule still catches the same 1,200 frauds. What changes is the order: the riskiest fifth of the
+                queue gets worked first, and that fifth holds more than a third of the fraud.
+            </p>
+        </section>
+
+        <section aria-labelledby="next-build">
+            <span class="step-label">Next build</span>
+            <h2 id="next-build">What I'd do next</h2>
+            <ul>
+                <li>Estimate the dollar value of the frauds in each tier, to see whether Tier 1 also holds the biggest losses.</li>
+                <li>Test other speed cutoffs (5, 60 and 240 minutes) instead of 30.</li>
+                <li>Count purchases per card in the last hour, a fuller velocity check than the gap to one previous purchase.</li>
+                <li>Combine speed with the four risky categories from Project 2 and see whether Tier 1 gets sharper still.</li>
+            </ul>
+        </section>
+
+        </div>
+        </div>
+        </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built by hand with HTML and CSS while learning to code.</span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
+    </body>
+</html>
