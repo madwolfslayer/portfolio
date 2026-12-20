@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Project 4: Who Carries the Fraud? | Dhruv Sharma</title>
+        <meta name="description" content="Case study: joining card details to transactions across 1,852,394 simulated purchases. Brand-new cards stood out sharply, older cardholders modestly, and gender not at all.">
+        <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/project4.html">
+
+        <meta property="og:type" content="article">
+        <meta property="og:site_name" content="Dhruv Sharma">
+        <meta property="og:title" content="Project 4: Who Carries the Fraud? | Dhruv Sharma">
+        <meta property="og:description" content="Case study: joining card details to transactions across 1,852,394 simulated purchases. Brand-new cards stood out sharply, older cardholders modestly, and gender not at all.">
+        <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/project4.html">
+        <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Project 4: Who Carries the Fraud? | Dhruv Sharma">
+        <meta name="twitter:description" content="Case study: joining card details to transactions across 1,852,394 simulated purchases. Brand-new cards stood out sharply, older cardholders modestly, and gender not at all.">
+        <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+
+        <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="style.css">
+        <script src="site.js" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-nav">
+            <a class="brand" href="index.html">
+                <svg class="brand-mark" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><rect x="4" y="0" width="7" height="6" rx="1.5"/><rect x="15" y="0" width="7" height="6" rx="1.5"/><rect x="0" y="4" width="26" height="18" rx="3"/></svg>
+                Dhruv Sharma
+            </a>
+            <nav aria-label="Main">
+                <a href="index.html#projects" aria-current="page">Projects</a>
+                <a href="lessons.html">Learning Log</a>
+                <a href="pandas.html">Pandas</a>
+                <a href="practice.html">Practice</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <main id="main">
+        <section class="band page-head page-head-wide">
+            <div class="wrap studs">
+                <span class="card-label">Case study &middot; Project 4</span>
+                <h1>Project 4: Who Carries the Fraud?</h1>
+                <p class="tagline">Joining card details to transactions: brand-new cards stood out, gender didn't</p>
+            </div>
+        </section>
+
+        <div class="read read-wide">
+        <div class="case-layout">
+
+        <aside class="glance" aria-labelledby="glance-title">
+            <h2 id="glance-title">At a glance</h2>
+            <dl>
+                <div><dt>Question</dt><dd>Which cards and cardholders carry the fraud: by gender, by how new the card is, and by age?</dd></div>
+                <div><dt>Data</dt><dd>1,852,394 simulated card transactions on 999 cards over 24 months, from both files of the dataset</dd></div>
+                <div><dt>Signals</dt><dd>Gender, new card (first seen in the later period), age at purchase</dd></div>
+                <div><dt>Decision</dt><dd>Use "first time we've seen this card" as a risk signal; don't decline purchases on gender or age</dd></div>
+                <div><dt>Tools</dt><dd class="chips"><span class="chip">Python</span><span class="chip">Pandas</span></dd></div>
+            </dl>
+        </aside>
+
+        <div class="case-body">
+
+        <div class="stats">
+            <div class="stat stat-hot brick-red">
+                <span class="stat-value">163 of 163</span>
+                <span class="stat-label">purchases on brand-new cards were fraud</span>
+            </div>
+            <div class="stat brick-yellow">
+                <span class="stat-value">1.4&times;</span>
+                <span class="stat-label">the fraud rate for cardholders over 55</span>
+            </div>
+            <div class="stat brick-blue">
+                <span class="stat-value">0.38% vs 0.39%</span>
+                <span class="stat-label">women vs men: no difference</span>
+            </div>
+        </div>
+
+        <section aria-labelledby="step-1">
+            <span class="step-label">Step 1</span>
+            <h2 id="step-1">The clue: the problem</h2>
+            <p>
+                Projects <a href="project1.html">1</a>, <a href="project2.html">2</a> and <a href="project3.html">3</a>
+                judged the purchase: its time, amount, category and speed. This one looks at the card and the person
+                behind it. At a bank those details sit in a separate customer table, so the work starts with a join.
+            </p>
+            <p>
+                I tested three things a fraud team often asks about: does fraud differ by gender, by age, and for cards
+                we have never seen before?
+            </p>
+        </section>
+
+        <section aria-labelledby="step-2">
+            <span class="step-label">Step 2</span>
+            <h2 id="step-2">The pieces: the data</h2>
+            <p>
+                The public, simulated Kaggle dataset comes in two files: an earlier one (January 2019 to June 2020) and a
+                later one (June to December 2020). Projects 1 to 3 used only the later file. Here I stacked both into
+                one 24-month history and checked the result: the row counts add up, and no transaction ID appears twice.
+            </p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">File</th>
+                        <th scope="col">Period</th>
+                        <th scope="col">Transactions</th>
+                        <th scope="col">Fraud rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Earlier</td><td>Jan 2019 &ndash; Jun 2020</td><td>1,296,675</td><td>0.58%</td></tr>
+                    <tr><td>Later</td><td>Jun &ndash; Dec 2020</td><td>555,719</td><td>0.39%</td></tr>
+                    <tr class="highlight"><td>Both</td><td>24 months</td><td>1,852,394</td><td>0.52%</td></tr>
+                </tbody>
+            </table></div>
+            <p>
+                The
+                <span class="term-wrap"><a class="term" href="glossary.html#fraud-rate" aria-describedby="tip-fraud-rate">fraud rate</a><span class="term-tip" role="tooltip" id="tip-fraud-rate">The share of transactions that are fraud.</span></span>
+                is not the same in both periods, which is worth remembering: a rule tuned on one period should be checked
+                on another. From the combined data I built a cards table with one row per card: 999 cards, each with a
+                single gender, state, date of birth and job.
+            </p>
+        </section>
+
+        <section aria-labelledby="step-3">
+            <span class="step-label">Step 3</span>
+            <h2 id="step-3">Assembly: the method</h2>
+<pre><code># Stack the two files, then one row per card
+all_txns = pd.concat([fraud_data_train, fraud_data_test])
+cards = all_txns[["cc_num", "gender", "state", "dob", "job"]].drop_duplicates()
+
+# New cards: in the later file, never seen in the earlier one
+train_cards = fraud_data_train[["cc_num"]].drop_duplicates()
+test_cards = fraud_data_test[["cc_num"]].drop_duplicates()
+periods = train_cards.merge(test_cards, on="cc_num", how="outer", indicator=True)
+new_cards = periods[periods["_merge"] == "right_only"]
+
+is_new = fraud_data_test["cc_num"].isin(new_cards["cc_num"])
+print(fraud_data_test[is_new]["is_fraud"].mean())    # new cards
+print(fraud_data_test[~is_new]["is_fraud"].mean())   # existing cards
+
+# Age at the time of each purchase: join card details to the transactions
+txns = fraud_data_test[["trans_num", "cc_num", "trans_date_trans_time", "amt", "is_fraud"]]
+joined = txns.merge(cards, on="cc_num", how="left", validate="many_to_one")
+joined["age"] = (pd.to_datetime(joined["trans_date_trans_time"])
+                 - pd.to_datetime(joined["dob"])).dt.days / 365.25
+joined["age_band"] = pd.cut(joined["age"], bins=[0, 25, 35, 45, 55, 65, float("inf")],
+                            labels=["0-25", "25-35", "35-45", "45-55", "55-65", "65+"])</code></pre>
+            <p>
+                How the joins work, and the gotchas I hit along the way, are in my
+                <a href="pandas.html#merge-concat">Pandas guide</a>.
+            </p>
+            <div class="callout">
+                <strong>Bugs I hit:</strong> my first filter for new cards left out the table name and gave
+                <code>KeyError: False</code>. Then my "existing cards" line put the <code>~</code> in front of the whole
+                table instead of the condition, which failed on the text columns. Both fixes are in the code above.
+            </div>
+        </section>
+
+        <section aria-labelledby="step-4">
+            <span class="step-label">Step 4</span>
+            <h2 id="step-4">The picture: results and findings</h2>
+            <p>Comparing the card lists of the two periods: 908 cards appear in both, 75 only in the earlier file, and <strong>16 only in the later file</strong>. Those 16 are the new cards.</p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Cards (later period)</th>
+                        <th scope="col">Purchases</th>
+                        <th scope="col">Fraud rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="highlight"><td>New: 16 cards never seen before</td><td>163</td><td>100%</td></tr>
+                    <tr><td>Existing: 908 cards</td><td>555,556</td><td>0.36%</td></tr>
+                </tbody>
+            </table></div>
+            <p>For age and gender I used the later file, like Projects 1 to 3, joined to the cards table.</p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Age at purchase</th>
+                        <th scope="col">Purchases</th>
+                        <th scope="col">Fraud rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Up to 25</td><td>46,367</td><td>0.33%</td></tr>
+                    <tr><td>25&ndash;35</td><td>113,596</td><td>0.38%</td></tr>
+                    <tr><td>35&ndash;45</td><td>119,921</td><td>0.32%</td></tr>
+                    <tr><td>45&ndash;55</td><td>116,235</td><td>0.37%</td></tr>
+                    <tr class="highlight"><td>55&ndash;65</td><td>68,574</td><td>0.49%</td></tr>
+                    <tr class="highlight"><td>Over 65</td><td>91,026</td><td>0.46%</td></tr>
+                </tbody>
+            </table></div>
+            <ul>
+                <li><strong>New cards are the strongest signal.</strong> Every one of the 163 purchases on the 16 new cards was fraud, against 0.36% on existing cards.</li>
+                <li><strong>Older cardholders are modestly riskier.</strong> Over 55, the fraud rate is about 1.4 times the rate for younger cardholders.</li>
+                <li><strong>Gender makes no difference.</strong> 0.38% for women and 0.39% for men, on 304,886 and 250,833 purchases.</li>
+            </ul>
+            <div class="callout callout-insight">
+                <strong>Too clean to trust as-is:</strong> 100% fraud on new cards is not what real data looks like.
+                This is
+                <span class="term-wrap"><a class="term" href="glossary.html#simulated-data" aria-describedby="tip-simulated-data">simulated data</a><span class="term-tip" role="tooltip" id="tip-simulated-data">Data generated by a program to look like real activity, instead of being collected from real customers.</span></span>,
+                and the simulator seems to have created its new cards as fraud cards. It is also a small sample:
+                16 cards. The lesson I take is "new cards are risky", not "new cards are always fraud".
+            </div>
+        </section>
+
+        <section aria-labelledby="step-5">
+            <span class="step-label">Step 5</span>
+            <h2 id="step-5">Why it matters: business impact</h2>
+            <ul>
+                <li><strong>Use newness, in real time.</strong> A live system can't look ahead to know a card is new.
+                    It can know that this is the first time it has seen the card: the purchase-number column from my
+                    <a href="pandas.html#window-functions">window functions article</a>, where the first purchase is number 1.</li>
+                <li><strong>Don't decline on gender or age.</strong> Gender shows nothing here, and both are sensitive
+                    personal attributes. Age is better used to target protection, such as scam warnings and outreach,
+                    because older customers are frequent targets of scams like
+                    <span class="term-wrap"><a class="term" href="glossary.html#vishing" aria-describedby="tip-vishing">vishing</a><span class="term-tip" role="tooltip" id="tip-vishing">Phishing by phone call: the caller pretends to be a bank or an official to get information or money.</span></span>.</li>
+                <li><strong>Check rules across periods.</strong> The fraud rate fell from 0.58% to 0.39% between the two
+                    files, so a rule's precision and recall from one period may not hold in the next.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="next-build">
+            <span class="step-label">Next build</span>
+            <h2 id="next-build">What I'd do next</h2>
+            <ul>
+                <li>Test "first purchase on a card" as a real-time rule, and check whether a card's first few purchases are also riskier.</li>
+                <li>Build the Project 1 night rule on the earlier file and test it on the later one, to see whether it holds up over time.</li>
+                <li>Look at fraud by state, now that card details are joined in.</li>
+            </ul>
+        </section>
+
+        </div>
+        </div>
+        </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built by hand with HTML and CSS while learning to code.</span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
+    </body>
+</html>
