@@ -21,6 +21,7 @@ link is relative.
 | `project1.html` | Case study: Night-time fraud rule, finding the right amount threshold |
 | `project2.html` | Case study: adding merchant category to the night-time rule |
 | `project3.html` | Case study: velocity (time since the card's last purchase) as a priority signal |
+| `project4.html` | Case study: joining card details to transactions (gender, new cards, age) |
 | `pandas.html` | Pandas guide: one topic per article, mapped from SQL |
 | `practice.html` | SQL to Pandas practice questions, plus SQL questions solved live on YouTube |
 | `lessons.html` | Learning log: Python basics through fraud examples |

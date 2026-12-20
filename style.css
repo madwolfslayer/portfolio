@@ -330,7 +330,7 @@ a.card:active { transform: translateY(0); box-shadow: var(--shadow-brick); }
 
 /* Case study card: chart + problem / approach / result / tools */
 .project-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); align-items: start; }
-.project-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); align-items: stretch; }
+.project-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--sp-3); align-items: stretch; }
 .card-feature {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
