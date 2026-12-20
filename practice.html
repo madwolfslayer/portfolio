@@ -66,6 +66,7 @@
 <li><a href="#lc595">LeetCode 595: Big Countries</a></li>
 <li><a href="#lc596">LeetCode 596: Classes With at Least 5 Students</a></li>
 <li><a href="#lc511">LeetCode 511: Game Play Analysis I</a></li>
+<li><a href="#lc610">LeetCode 610: Triangle Judgement</a></li>
             <li><a href="#youtube">Solved live on YouTube (15 videos)</a></li>
         </ol>
 
@@ -457,6 +458,52 @@ GROUP BY player_id;</code></pre>
                 <strong>Why it matters in fraud:</strong> this is the same query as "the first date a card or account
                 was seen". Activity on a brand-new card or account is a classic fraud signal. This one ran correctly on
                 the first try, using the <code>reset_index()</code> lesson from LeetCode 596.
+            </div>
+        </article>
+
+        <article class="lesson" id="lc610">
+            <span class="card-label">LeetCode 610 &middot; Easy &middot; CASE WHEN</span>
+            <h2>Triangle Judgement</h2>
+            <p>
+                Each row has three line lengths. Add a column saying whether they can form a triangle:
+                they can only if each pair adds up to more than the third side.
+                (<a href="https://leetcode.com/problems/triangle-judgement/" target="_blank" rel="noopener noreferrer">Problem on LeetCode</a>)
+            </p>
+
+            <span class="code-label">SQL</span>
+<pre><code>SELECT x, y, z,
+       CASE WHEN x + y &gt; z AND x + z &gt; y AND y + z &gt; x
+            THEN 'Yes' ELSE 'No' END AS triangle
+FROM Triangle;</code></pre>
+
+            <span class="code-label">Pandas</span>
+<pre><code>def triangle_judgement(triangle: pd.DataFrame) -> pd.DataFrame:
+    # ELSE 'No': every row starts with the default
+    triangle["triangle"] = "No"
+    # WHEN all three conditions THEN 'Yes': only the matching rows change
+    condition = ((triangle["x"] + triangle["y"] &gt; triangle["z"])
+                 &amp; (triangle["y"] + triangle["z"] &gt; triangle["x"])
+                 &amp; (triangle["x"] + triangle["z"] &gt; triangle["y"]))
+    triangle.loc[condition, "triangle"] = "Yes"
+    return triangle</code></pre>
+
+            <div class="table-wrap"><table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>ELSE 'No'</code></td><td><code>df["triangle"] = "No"</code></td></tr>
+                    <tr><td><code>WHEN cond THEN 'Yes'</code></td><td><code>df.loc[cond, "triangle"] = "Yes"</code></td></tr>
+                    <tr><td><code>AND</code></td><td><code>&amp;</code>, with each condition in its own brackets</td></tr>
+                </tbody>
+            </table></div>
+
+            <div class="callout">
+                <strong>Bugs I hit:</strong> first I wrote a Python <code>if</code> on the whole column, which fails with
+                "the truth value of a Series is ambiguous": <code>if</code> needs one True or False, but the condition
+                gives one per row. <code>.loc</code> decides row by row, like CASE WHEN. Then I joined the conditions
+                with <code>|</code> (OR), and 13, 15, 30 came out as a triangle. Comparing with the expected output caught
+                it: the rule needs all three, so <code>&amp;</code>. In LeetCode 595 it was the other way round.
             </div>
         </article>
 
