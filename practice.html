@@ -62,6 +62,8 @@
             <li><a href="#lc181">LeetCode 181: Employees Earning More Than Their Managers</a></li>
             <li><a href="#lc182">LeetCode 182: Duplicate Emails</a></li>
             <li><a href="#lc183">LeetCode 183: Customers Who Never Order</a></li>
+<li><a href="#lc584">LeetCode 584: Find Customer Referee</a></li>
+<li><a href="#lc595">LeetCode 595: Big Countries</a></li>
             <li><a href="#youtube">Solved live on YouTube (15 videos)</a></li>
         </ol>
 
@@ -278,6 +280,97 @@ WHERE o.customerId IS NULL;</code></pre>
 
             <div class="callout">
                 <strong>Bug I hit:</strong> I left out <code>how="left"</code>, so Pandas did its default inner join. Customers with no orders were dropped before the <code>IS NULL</code> filter ran, and the result was empty. In Pandas, the join type always has to be written out.
+            </div>
+        </article>
+
+        <!-- ================= LC 584 ================= -->
+        <article class="lesson" id="lc584">
+            <span class="card-label">LeetCode 584 &middot; Easy &middot; NULL handling</span>
+            <h2>Find Customer Referee</h2>
+            <p>
+                A customers table where <code>referee_id</code> can be empty. Return the names of customers who were
+                not referred by customer 2, including customers with no referee at all.
+                (<a href="https://leetcode.com/problems/find-customer-referee/" target="_blank" rel="noopener noreferrer">Problem on LeetCode</a>)
+            </p>
+
+            <span class="code-label">SQL</span>
+<pre><code>SELECT name
+FROM Customer
+WHERE referee_id != 2 OR referee_id IS NULL;</code></pre>
+
+            <span class="code-label">Pandas</span>
+<pre><code>def find_customer_referee(customer: pd.DataFrame) -> pd.DataFrame:
+    # WHERE referee_id != 2 OR referee_id IS NULL
+    refer = customer[(customer["referee_id"] != 2) | (customer["referee_id"].isna())]
+    # SELECT name (double brackets keep it a DataFrame)
+    return refer[["name"]]</code></pre>
+
+            <div class="table-wrap"><table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>WHERE col != 2</code></td><td><code>df[df["col"] != 2]</code></td></tr>
+                    <tr><td><code>OR</code></td><td><code>|</code>, with each condition in its own brackets</td></tr>
+                    <tr><td><code>col IS NULL</code></td><td><code>df["col"].isna()</code></td></tr>
+                    <tr><td><code>SELECT name</code></td><td><code>df[["name"]]</code> (double brackets: a DataFrame)</td></tr>
+                </tbody>
+            </table></div>
+
+            <div class="callout">
+                <strong>The NULL trap works differently in each language:</strong> in SQL, <code>NULL != 2</code> is
+                <em>unknown</em>, so the row is dropped and <code>OR referee_id IS NULL</code> is required. In Pandas,
+                <code>NaN != 2</code> is <em>True</em>, so <code>!= 2</code> on its own already keeps the empty rows.
+                It doesn't work the other way round: <code>NaN == 2</code> is False in both. I kept the
+                <code>.isna()</code> anyway, because it tells a reader the empty rows are meant to be there.
+            </div>
+
+            <div class="callout">
+                <strong>Bugs I hit:</strong> I first wrote SQL's <code>IS NULL</code> inside Python, which is a
+                <code>SyntaxError</code>, so nothing ran. Then I used the True/False condition as if it were the
+                filtered table; it has to go inside <code>customer[ ... ]</code>. Last, <code>refer["name"]</code>
+                returned a Series, a plain list of values, where LeetCode expects a DataFrame:
+                <code>refer[["name"]]</code>.
+            </div>
+        </article>
+
+        <!-- ================= LC 595 ================= -->
+        <article class="lesson" id="lc595">
+            <span class="card-label">LeetCode 595 &middot; Easy &middot; Filtering with OR</span>
+            <h2>Big Countries</h2>
+            <p>
+                A country is "big" if its area is at least 3,000,000 km&sup2; or its population is at least
+                25,000,000. Return the name, population and area of every big country.
+                (<a href="https://leetcode.com/problems/big-countries/" target="_blank" rel="noopener noreferrer">Problem on LeetCode</a>)
+            </p>
+
+            <span class="code-label">SQL</span>
+<pre><code>SELECT name, population, area
+FROM World
+WHERE area &gt;= 3000000 OR population &gt;= 25000000;</code></pre>
+
+            <span class="code-label">Pandas</span>
+<pre><code>def big_countries(world: pd.DataFrame) -> pd.DataFrame:
+    # WHERE area >= 3000000 OR population >= 25000000
+    big = world[(world["area"] &gt;= 3_000_000) | (world["population"] &gt;= 25_000_000)]
+    # SELECT name, population, area: the list order sets the column order
+    return big[["name", "population", "area"]]</code></pre>
+
+            <div class="table-wrap"><table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>WHERE a OR b</code></td><td><code>df[(cond_a) | (cond_b)]</code></td></tr>
+                    <tr><td><code>SELECT name, population, area</code></td><td><code>df[["name", "population", "area"]]</code></td></tr>
+                    <tr><td><code>3000000</code></td><td><code>3_000_000</code> (same number, easier to read)</td></tr>
+                </tbody>
+            </table></div>
+
+            <div class="callout">
+                <strong>Why OR matters here:</strong> in the sample data, neither big country, Afghanistan or Algeria,
+                reaches 3,000,000 km&sup2;. Both qualify on population alone. With <code>AND</code> instead of
+                <code>OR</code>, the answer would have been empty. This one ran correctly on the first try.
             </div>
         </article>
 
