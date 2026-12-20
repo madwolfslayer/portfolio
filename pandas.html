@@ -62,6 +62,7 @@
             <li><a href="#case-when">CASE WHEN without NumPy: labeling night and day</a></li>
             <li><a href="#pivot-table">Pivot tables: does fraud really happen at night?</a></li>
 <li><a href="#amount-bands">Amount bands with pd.cut: are big purchases riskier?</a></li>
+<li><a href="#window-functions">Window functions: numbering and timing each card's purchases</a></li>
         </ol>
 
         <!-- ================= GROUPBY + AGG ================= -->
@@ -410,6 +411,80 @@ print(grp.sort_values(by="n_txns", ascending=False))</code></pre>
                 <strong>A caution:</strong> only six categories reach $750 at all, and a clean 0% is unusual.
                 Both are signs of a simulated dataset. On real card data I would expect messier numbers and
                 would check this again before building a rule on it.
+            </div>
+        </article>
+
+        <!-- ================= WINDOW FUNCTIONS ================= -->
+        <article class="lesson" id="window-functions">
+            <span class="card-label">Pandas &middot; Window functions</span>
+            <h2>Window functions: numbering and timing each card's purchases</h2>
+            <p>
+                Everything so far looked at one transaction at a time, or squashed many into one summary row.
+                To spot a card being used fast, I needed each purchase to know about the purchase <em>before</em> it
+                on the same card. In SQL that is a window function: <code>ROW_NUMBER()</code> or <code>LAG()</code>
+                with <code>OVER (PARTITION BY ...)</code>. Pandas does the same with a sort and a <code>groupby</code>
+                that keeps every row.
+            </p>
+
+            <span class="code-label">SQL</span>
+<pre><code>SELECT *,
+       ROW_NUMBER() OVER (PARTITION BY cc_num ORDER BY trans_date_trans_time) AS txn_number,
+       trans_date_trans_time
+         - LAG(trans_date_trans_time) OVER (PARTITION BY cc_num ORDER BY trans_date_trans_time)
+         AS gap
+FROM fraud_data;</code></pre>
+
+            <span class="code-label">Pandas</span>
+<pre><code># ORDER BY: each card's purchases in time order (save the result!)
+fraud_data = fraud_data.sort_values(["cc_num", "trans_date_trans_time"])
+
+# ROW_NUMBER(): cumcount counts 0, 1, 2... inside each card, so add 1
+fraud_data["txn_number"] = fraud_data.groupby("cc_num").cumcount() + 1
+
+# LAG(): diff() is "this row minus the row before", inside each card
+gap = fraud_data.groupby("cc_num")["trans_date_trans_time"].diff()
+fraud_data["mins_since_prev"] = gap.dt.total_seconds() / 60
+
+# Is fraud faster? Median gap for fraud vs normal purchases
+print(fraud_data.groupby("is_fraud")["mins_since_prev"].agg(median_mins="median"))</code></pre>
+
+            <div class="table-wrap"><table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>ORDER BY cc_num, ts</code></td><td><code>df.sort_values(["cc_num", "ts"])</code></td></tr>
+                    <tr><td><code>ROW_NUMBER() OVER (PARTITION BY cc_num ...)</code></td><td><code>df.groupby("cc_num").cumcount() + 1</code></td></tr>
+                    <tr><td><code>ts - LAG(ts) OVER (PARTITION BY cc_num ...)</code></td><td><code>df.groupby("cc_num")["ts"].diff()</code></td></tr>
+                    <tr><td><code>EXTRACT(EPOCH FROM gap) / 60</code></td><td><code>gap.dt.total_seconds() / 60</code></td></tr>
+                    <tr><td>first row's <code>LAG</code> is <code>NULL</code></td><td>first row's <code>diff()</code> is <code>NaT</code></td></tr>
+                </tbody>
+            </table></div>
+
+            <div class="callout">
+                <strong>The key difference from the first topic:</strong> <code>groupby().mean()</code> shrinks the
+                table to one row per group. <code>cumcount()</code> and <code>diff()</code> keep every row and add a
+                column. That is exactly what makes them window functions.
+            </div>
+
+            <div class="callout">
+                <strong>Gotcha 1:</strong> after sorting, the row labels on the left looked scrambled
+                (157, 741, 3047...). Sorting moves rows but keeps their original labels. Nothing was broken;
+                <code>.reset_index(drop=True)</code> gives clean 0, 1, 2... labels if I ever need them.
+            </div>
+
+            <div class="callout">
+                <strong>Gotcha 2:</strong> my first median came out <code>NaN</code> for both fraud and normal purchases.
+                I had used NumPy's <code>np.median</code>, which gives <code>NaN</code> if a group holds even one blank,
+                and every card's first purchase has a blank gap. Pandas' own <code>"median"</code> skips blanks.
+                It also meant I didn't need NumPy at all, which suits my rule of learning one library at a time.
+            </div>
+
+            <div class="callout">
+                <strong>What the data said:</strong> 924 cards over about six months, and the busiest card made
+                1,474 purchases, about 8 a day. My guess was 100&ndash;200. The median gap before a fraud purchase is
+                <strong>82 minutes</strong>, against <strong>231 minutes</strong> before a normal one: fraud comes
+                about 2.8 times faster. I turned that into a rule in <a href="project3.html">Project 3</a>.
             </div>
         </article>
         </div>
