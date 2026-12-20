@@ -219,7 +219,7 @@ recall = frauds["flag_new"].mean()</code></pre>
             <h2 id="next-build">What I'd do next</h2>
             <ul>
                 <li>Estimate the dollar value of the 70 frauds the new rule misses, and of the fraud each rule catches.</li>
-                <li>Check which categories sit above $750, to test the travel and hotels hypothesis from Project 1.</li>
+                <li>Check which categories sit above $750, to test the travel and hotels hypothesis from Project 1. Done in my <a href="pandas.html#amount-bands">Pandas guide</a>: travel over $750 had no fraud, while shopping_net and misc_net were close to half fraud.</li>
                 <li>Re-tune the amount threshold for the new rule. $300 was chosen for the old rule, and it may not be the best cutoff once category is added.</li>
                 <li>Test the category list itself: add or drop one category at a time and see how precision and recall move.</li>
             </ul>
