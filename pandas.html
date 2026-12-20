@@ -63,6 +63,7 @@
             <li><a href="#pivot-table">Pivot tables: does fraud really happen at night?</a></li>
 <li><a href="#amount-bands">Amount bands with pd.cut: are big purchases riskier?</a></li>
 <li><a href="#window-functions">Window functions: numbering and timing each card's purchases</a></li>
+<li><a href="#merge-concat">Merge and concat: joining cards to transactions</a></li>
         </ol>
 
         <!-- ================= GROUPBY + AGG ================= -->
@@ -485,6 +486,105 @@ print(fraud_data.groupby("is_fraud")["mins_since_prev"].agg(median_mins="median"
                 1,474 purchases, about 8 a day. My guess was 100&ndash;200. The median gap before a fraud purchase is
                 <strong>82 minutes</strong>, against <strong>231 minutes</strong> before a normal one: fraud comes
                 about 2.8 times faster. I turned that into a rule in <a href="project3.html">Project 3</a>.
+            </div>
+        </article>
+
+        <article class="lesson" id="merge-concat">
+            <span class="card-label">Pandas &middot; Combining tables</span>
+            <h2>Merge and concat: joining cards to transactions</h2>
+            <p>
+                At a bank, transactions and customer details live in separate tables, and almost every question starts
+                with a join. My dataset comes as one flat table, so I split it into a cards table and a transactions
+                table and joined them back. The download also has two files, an earlier one and a later one, so I
+                stacked them into one 24-month history. <code>merge</code> puts tables side by side (SQL's
+                <code>JOIN</code>); <code>concat</code> stacks them on top of each other (SQL's <code>UNION ALL</code>).
+            </p>
+
+            <span class="code-label">SQL</span>
+<pre><code>-- Stack the two files
+SELECT * FROM fraud_train
+UNION ALL
+SELECT * FROM fraud_test;
+
+-- One row per card, then join card details to every purchase
+WITH cards AS (SELECT DISTINCT cc_num, gender, state, dob, job FROM all_txns)
+SELECT t.*, c.gender, c.state, c.dob, c.job
+FROM txns t
+LEFT JOIN cards c ON t.cc_num = c.cc_num;</code></pre>
+
+            <span class="code-label">Pandas</span>
+<pre><code># UNION ALL: stack the earlier and later files
+all_txns = pd.concat([fraud_data_train, fraud_data_test])
+
+# SELECT DISTINCT: one row per card
+cards = all_txns[["cc_num", "gender", "state", "dob", "job"]].drop_duplicates()
+
+# LEFT JOIN, and stop with an error if a card appears twice in cards
+joined = txns.merge(cards, on="cc_num", how="left", validate="many_to_one")
+
+# Which cards appear in only one of the two periods?
+both_periods = train_cards.merge(test_cards, on="cc_num", how="outer", indicator=True)
+print(both_periods["_merge"].value_counts())</code></pre>
+
+            <div class="table-wrap"><table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>a JOIN b ON a.key = b.key</code></td><td><code>a.merge(b, on="key")</code></td></tr>
+                    <tr><td><code>INNER</code> / <code>LEFT</code> / <code>RIGHT</code> / <code>FULL OUTER JOIN</code></td><td><code>how="inner"</code> / <code>"left"</code> / <code>"right"</code> / <code>"outer"</code></td></tr>
+                    <tr><td><code>ON a.id = b.customer_id</code></td><td><code>left_on="id", right_on="customer_id"</code></td></tr>
+                    <tr><td><code>LEFT JOIN ... WHERE b.key IS NULL</code></td><td><code>indicator=True</code>, then keep <code>_merge == "left_only"</code></td></tr>
+                    <tr><td><code>UNION ALL</code></td><td><code>pd.concat([a, b])</code></td></tr>
+                    <tr><td><code>SELECT DISTINCT</code> / <code>UNION</code></td><td><code>.drop_duplicates()</code></td></tr>
+                    <tr><td><code>WHERE cc_num NOT IN (...)</code></td><td><code>df[~df["cc_num"].isin(...)]</code></td></tr>
+                </tbody>
+            </table></div>
+
+            <p>
+                To see what each join type does, I first joined two tiny tables: three cards, and four purchases.
+                One purchase was on a card missing from the cards table, and one card had no purchases.
+            </p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr><th scope="col">Join</th><th scope="col">Rows</th><th scope="col">What happened</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>inner</td><td>3</td><td>Only cards found in both tables survive</td></tr>
+                    <tr><td>left</td><td>4</td><td>Every purchase is kept; the unknown card gets a blank state</td></tr>
+                    <tr><td>outer</td><td>5</td><td>Everything from both sides, with blanks wherever a side is missing</td></tr>
+                </tbody>
+            </table></div>
+
+            <div class="callout">
+                <strong>Gotcha 1:</strong> after the outer join, my whole-number <code>txn_id</code> column turned into
+                1.0, 2.0, 3.0. A whole-number column can't hold a blank, so when the card with no purchases brought one
+                in, Pandas quietly switched the column to decimals. <code>.astype("Int64")</code> keeps whole numbers
+                with blanks.
+            </div>
+
+            <div class="callout">
+                <strong>Gotcha 2:</strong> if the cards table had listed a card twice, a join would quietly multiply
+                that card's purchases, a "join explosion", with no error. <code>validate="many_to_one"</code> turns that
+                into an error, and checking the row count after the join (555,719 in, 555,719 out) confirms nothing was
+                lost or doubled.
+            </div>
+
+            <div class="callout">
+                <strong>Bugs I hit:</strong> <code>df[["_merge"] == "right_only"]</code> gave <code>KeyError: False</code>.
+                Without the table name, Python compared a list with a word, got one <code>False</code>, and looked for
+                a column called False. Then <code>~df[condition]</code> failed because the <code>~</code> tried to flip
+                the whole table, text and all. It belongs on the condition: <code>df[~condition]</code>, like
+                <code>NOT</code> inside the <code>WHERE</code>. And for one overall fraud rate I first reached for a
+                <code>groupby</code>; with no GROUP BY in the question, it's just <code>df["is_fraud"].mean()</code>.
+            </div>
+
+            <div class="callout">
+                <strong>What the data said:</strong> the two files stack into 1,852,394 purchases on 999 cards over
+                24 months, with no repeated transaction IDs. The fraud rate is not the same in both periods: about
+                0.58% in the earlier file and 0.386% in the later one. Projects 1 to 3 used only the later file, so
+                their numbers describe one period, not the whole history. I used the joins in
+                <a href="project4.html">Project 4</a>.
             </div>
         </article>
         </div>
