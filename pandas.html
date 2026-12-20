@@ -61,6 +61,7 @@
             <li><a href="#groupby-agg">Group by and aggregate: which categories carry the most fraud?</a></li>
             <li><a href="#case-when">CASE WHEN without NumPy: labeling night and day</a></li>
             <li><a href="#pivot-table">Pivot tables: does fraud really happen at night?</a></li>
+<li><a href="#amount-bands">Amount bands with pd.cut: are big purchases riskier?</a></li>
         </ol>
 
         <!-- ================= GROUPBY + AGG ================= -->
@@ -305,6 +306,110 @@ print(frauds["time_of_day"].value_counts(normalize=True))</code></pre>
                 yet at night about <strong>1 in 25</strong> of its transactions is fraud. A big ratio tells me something is
                 <em>unusual</em>. The actual rate, together with the volume, tells me what is worth <em>flagging</em>.
                 That's the idea I take into the next version of my fraud rule: category plus time of day, not time alone.
+            </div>
+        </article>
+
+        <!-- ================= PD.CUT ================= -->
+        <article class="lesson" id="amount-bands">
+            <span class="card-label">Pandas &middot; Binning</span>
+            <h2>Amount bands with pd.cut: are big purchases riskier?</h2>
+            <p>
+                In my threshold project, precision stopped improving above $750, and I wrote down a hypothesis:
+                very large purchases may more often be legitimate, for example travel or hotels. To test it I
+                needed every transaction placed in an amount band. In SQL that is a long <code>CASE WHEN</code>
+                with one line per band. In Pandas, <code>pd.cut</code> does all the bands in one call.
+            </p>
+
+            <span class="code-label">SQL</span>
+<pre><code>SELECT *,
+       CASE WHEN amt &lt;= 100 THEN '0-100'
+            WHEN amt &lt;= 300 THEN '100-300'
+            WHEN amt &lt;= 750 THEN '300-750'
+            ELSE '750+'
+       END AS amt_band
+FROM fraud_data;</code></pre>
+
+            <span class="code-label">Pandas</span>
+<pre><code># 4 bands need 5 edges; float("inf") means "no upper limit"
+fraud_data["amt_band"] = pd.cut(
+    fraud_data["amt"],
+    bins=[0, 100, 300, 750, float("inf")],
+    labels=["0-100", "100-300", "300-750", "750+"],
+)
+
+# Fraud rate per band
+print(fraud_data.groupby("amt_band")["is_fraud"].mean())
+
+# Which categories sit above $750, and how risky are they?
+big = fraud_data[fraud_data["amt_band"] == "750+"]
+grp = big.groupby("category")["is_fraud"].agg(n_txns="count", fraud_rate="mean")
+print(grp.sort_values(by="n_txns", ascending=False))</code></pre>
+
+            <div class="table-wrap"><table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>CASE WHEN amt &lt;= 100 ... WHEN ...</code></td><td><code>pd.cut(df["amt"], bins=[...])</code></td></tr>
+                    <tr><td><code>THEN '0-100'</code></td><td><code>labels=["0-100", ...]</code> (one fewer label than edges)</td></tr>
+                    <tr><td><code>ELSE '750+'</code></td><td>last edge <code>float("inf")</code></td></tr>
+                    <tr><td><code>WHERE amt_band = '750+'</code></td><td><code>df[df["amt_band"] == "750+"]</code></td></tr>
+                </tbody>
+            </table></div>
+
+            <div class="callout">
+                <strong>Gotcha 1:</strong> I wrote the last edge as <code>inf</code> and got
+                <code>NameError: name 'inf' is not defined</code>. Python has no built-in word <code>inf</code>.
+                Then I tried <code>"infinity"</code> in quotes and got <code>bins must increase monotonically</code>:
+                in quotes it is text, and Pandas can't tell whether text is bigger than 750.
+                <code>float("inf")</code> turns the text into a real number bigger than any other.
+            </div>
+
+            <div class="callout">
+                <strong>Gotcha 2:</strong> each band includes its <em>right</em> edge, so <code>(100, 300]</code>
+                means over $100, up to and including $300. That also means an amount of exactly $0 would fall
+                outside every band and quietly become blank. This dataset has none, but I now check that the band
+                counts add up to the total: 455,734 + 87,839 + 9,163 + 2,983 = 555,719.
+            </div>
+
+            <div class="table-wrap"><table class="mapping">
+                <thead>
+                    <tr><th>Amount band</th><th>Transactions</th><th>Fraud rate</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>$0&ndash;100</td><td>455,734</td><td>0.11%</td></tr>
+                    <tr><td>$100&ndash;300</td><td>87,839</td><td>0.30%</td></tr>
+                    <tr><td>$300&ndash;750</td><td>9,163</td><td>5.6%</td></tr>
+                    <tr><td>Over $750</td><td>2,983</td><td>29.7%</td></tr>
+                </tbody>
+            </table></div>
+
+            <div class="table-wrap"><table class="mapping">
+                <thead>
+                    <tr><th>Category, over $750</th><th>Transactions</th><th>Fraud rate</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>shopping_net</td><td>1,112</td><td>45.4%</td></tr>
+                    <tr><td>shopping_pos</td><td>955</td><td>19.0%</td></tr>
+                    <tr><td>misc_net</td><td>423</td><td>45.6%</td></tr>
+                    <tr><td>travel</td><td>254</td><td>0%</td></tr>
+                    <tr><td>misc_pos</td><td>237</td><td>3.0%</td></tr>
+                    <tr><td>entertainment</td><td>2</td><td>0%</td></tr>
+                </tbody>
+            </table></div>
+
+            <div class="callout">
+                <strong>What the data said:</strong> the fraud rate climbs with the amount, and nearly
+                <strong>1 in 3</strong> purchases over $750 is fraud. But it depends heavily on the category:
+                travel over $750 has <strong>no fraud at all</strong>, while shopping_net and misc_net are close to
+                half fraud. So the travel part of my hypothesis held up, and a big-purchase rule should not treat
+                every category the same. This check covers all hours, not only night.
+            </div>
+
+            <div class="callout">
+                <strong>A caution:</strong> only six categories reach $750 at all, and a clean 0% is unusual.
+                Both are signs of a simulated dataset. On real card data I would expect messier numbers and
+                would check this again before building a rule on it.
             </div>
         </article>
         </div>
