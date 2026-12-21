@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Projects | Dhruv Sharma</title>
+        <meta name="description" content="Fraud case studies by Dhruv Sharma: night-time rules, category, velocity and card newness, each tested in Python and Pandas on simulated card transactions.">
+        <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/projects.html">
+
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Dhruv Sharma">
+        <meta property="og:title" content="Projects | Dhruv Sharma">
+        <meta property="og:description" content="Fraud questions worked through end to end in Python, from the first guess to a rule decision.">
+        <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/projects.html">
+        <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Projects | Dhruv Sharma">
+        <meta name="twitter:description" content="Fraud questions worked through end to end in Python, from the first guess to a rule decision.">
+        <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+
+        <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="style.css">
+        <script src="site.js" defer></script>
+    </head>
+    <body class="home">
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-nav">
+            <a class="brand" href="index.html">
+                <svg class="brand-mark" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><rect x="4" y="0" width="7" height="6" rx="1.5"/><rect x="15" y="0" width="7" height="6" rx="1.5"/><rect x="0" y="4" width="26" height="18" rx="3"/></svg>
+                Dhruv Sharma
+            </a>
+            <nav aria-label="Main">
+                <a href="projects.html" aria-current="page">Projects</a>
+                <a href="lessons.html">Learning Log</a>
+                <a href="pandas.html">Pandas</a>
+                <a href="practice.html">Practice</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <main id="main">
+
+        <!-- ================= HEADER ================= -->
+        <section class="band hero-band">
+            <div class="wrap hero">
+                <div>
+                    <p class="hero-eyebrow">Projects</p>
+                    <h1>Fraud questions I've worked through end to end in Python</h1>
+                    <p class="hero-sub">Each project starts with a guess, tests it on simulated card transactions from a public dataset, and ends with a rule decision, including the mistakes along the way.</p>
+                    <div class="actions">
+                        <a class="btn" href="project1.html">Start with Project 1</a>
+                        <a class="btn btn-ghost" href="#learning">How I'm learning</a>
+                    </div>
+                </div>
+
+                <div class="readout-slot">
+                    <div class="readout">
+                        <p class="readout-kicker">The piece that didn't fit</p>
+                        <h2>Night has 23% of the transactions but 84% of the fraud</h2>
+                        <div class="meter">
+                            <div class="meter-head">
+                                <span class="meter-label">Transactions, 10 pm&ndash;4 am</span>
+                                <span class="meter-value">23%</span>
+                            </div>
+                            <div class="track" aria-hidden="true"><div class="fill fill-23"></div></div>
+                        </div>
+                        <div class="meter meter-hot">
+                            <div class="meter-head">
+                                <span class="meter-label">Fraud, 10 pm&ndash;4 am</span>
+                                <span class="meter-value">84%</span>
+                            </div>
+                            <div class="track" aria-hidden="true"><div class="fill fill-84"></div></div>
+                        </div>
+                        <p class="readout-note">From 555,719 <span class="term-wrap"><a class="term" href="glossary.html#simulated-data" aria-describedby="tip-simulated-data">simulated</a><span class="term-tip" role="tooltip" id="tip-simulated-data">Data generated by a program to look like real activity, instead of being collected from real customers.</span></span> card transactions in a public dataset. How I found it: <a href="pandas.html#pivot-table">pivot tables in my Pandas guide</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CASE STUDIES ================= -->
+        <section class="band" id="case-studies">
+            <div class="wrap">
+                <div class="section-head studs brick-red">
+                    <h2>Case studies</h2>
+                    <p>Problem, approach, result and tools for each one. Every number comes from my own code.</p>
+                </div>
+                <div class="project-row">
+                    <a class="card card-feature brick-red" href="project1.html">
+                        <div class="card-media">
+                            <img src="precision_recall_tradeoff.png" alt="Precision and recall of the night-time rule across amount thresholds from $50 to $1,000." width="1036" height="703">
+                        </div>
+                        <div class="card-body">
+                            <span class="card-label">Project 1</span>
+                            <h3 class="card-title">Night-time Fraud Rule: Finding the Right Threshold</h3>
+                            <dl class="case-facts">
+                                <div><dt>Problem</dt><dd>Where should the amount cutoff sit in a "large purchases at night" rule? Too low blocks good customers; too high lets fraud through.</dd></div>
+                                <div><dt>Approach</dt><dd>Tested 20 thresholds from $50 to $1,000 on 555,719 simulated transactions, measuring precision and recall at each.</dd></div>
+                                <div><dt>Result</dt><dd>Chose $300, just before a recall cliff between $300 and $350. It catches 56% of fraud, and about 1 in 3 alerts is fraud.</dd></div>
+                                <div><dt>Tools</dt><dd class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Matplotlib</span></dd></div>
+                            </dl>
+                            <span class="card-link">Read the case study &rarr;</span>
+                        </div>
+                    </a>
+                    <div class="project-side">
+                    <a class="card brick-blue" href="project2.html">
+                        <span class="card-label">Project 2</span>
+                        <h3 class="card-title">Night + Category + Amount Rule</h3>
+                        <dl class="case-facts">
+                            <div><dt>Problem</dt><dd>My Project 1 rule uses only time and amount, and two in three of its alerts are good customers.</dd></div>
+                            <div><dt>Approach</dt><dd>Added the four riskiest night-time categories from my pivot table, then compared precision and recall with Project 1.</dd></div>
+                            <div><dt>Result</dt><dd>893 fewer false alerts for 70 more missed frauds; precision up from 33% to 43%.</dd></div>
+                            <div><dt>Tools</dt><dd class="chips"><span class="chip">Python</span><span class="chip">Pandas</span></dd></div>
+                        </dl>
+                        <span class="card-link">Read the case study &rarr;</span>
+                    </a>
+                    <a class="card brick-yellow" href="project3.html">
+                        <span class="card-label">Project 3</span>
+                        <h3 class="card-title">Velocity as a Priority Signal</h3>
+                        <dl class="case-facts">
+                            <div><dt>Problem</dt><dd>My rules judge each purchase alone and ignore how fast the same card was used before.</dd></div>
+                            <div><dt>Approach</dt><dd>Measured minutes since each card's previous purchase, tested a "fast + over $300" rule, and compared it with the night rule.</dd></div>
+                            <div><dt>Result</dt><dd>Almost no new fraud, but night alerts that also came fast were 65% fraud, double the night rule's 33%.</dd></div>
+                            <div><dt>Tools</dt><dd class="chips"><span class="chip">Python</span><span class="chip">Pandas</span></dd></div>
+                        </dl>
+                        <span class="card-link">Read the case study &rarr;</span>
+                    </a>
+                    <a class="card brick-red" href="project4.html">
+                        <span class="card-label">Project 4</span>
+                        <h3 class="card-title">Who Carries the Fraud?</h3>
+                        <dl class="case-facts">
+                            <div><dt>Problem</dt><dd>My rules judge the purchase, never the card or the person behind it.</dd></div>
+                            <div><dt>Approach</dt><dd>Stacked both data files into 24 months, joined card details to every purchase, and compared fraud by gender, card newness and age.</dd></div>
+                            <div><dt>Result</dt><dd>All 163 purchases on brand-new cards were fraud; over-55s about 1.4 times the rate; gender no difference.</dd></div>
+                            <div><dt>Tools</dt><dd class="chips"><span class="chip">Python</span><span class="chip">Pandas</span></dd></div>
+                        </dl>
+                        <span class="card-link">Read the case study &rarr;</span>
+                    </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= LEARNING IN PUBLIC ================= -->
+        <section class="band band-alt" id="learning">
+            <div class="wrap">
+                <div class="section-head studs brick-yellow">
+                    <h2>Learning in public</h2>
+                    <p>How I'm learning Python and Pandas, one topic at a time, with the mistakes left in.</p>
+                </div>
+                <div class="card-grid">
+                    <a class="card brick-yellow" href="lessons.html">
+                        <span class="card-label">Learning log</span>
+                        <h3 class="card-title">Python Basics for Fraud Analysts</h3>
+                        <span class="card-text">If statements, functions, loops and Pandas, each taught through a fraud example, with the mistakes I made along the way.</span>
+                        <span class="card-link">Open the log &rarr;</span>
+                    </a>
+                    <a class="card brick-blue" href="pandas.html">
+                        <span class="card-label">Pandas guide</span>
+                        <h3 class="card-title">Pandas for Fraud Analysts</h3>
+                        <span class="card-text">One Pandas topic at a time, mapped from SQL and applied to simulated card transactions, with the mistakes I made along the way.</span>
+                        <span class="card-link">Read the guide &rarr;</span>
+                    </a>
+                    <a class="card brick-red" href="practice.html">
+                        <span class="card-label">Practice</span>
+                        <h3 class="card-title">SQL to Pandas Practice</h3>
+                        <span class="card-text">Interview-style data questions, solved first in SQL and then in Pandas, side by side.</span>
+                        <span class="card-link">See the solutions &rarr;</span>
+                    </a>
+                    <a class="card brick-yellow" href="glossary.html">
+                        <span class="card-label">Glossary</span>
+                        <h3 class="card-title">Fraud and Data Terms</h3>
+                        <span class="card-text">Plain-English definitions of the fraud and data terms used on this site.</span>
+                        <span class="card-link">Open the glossary &rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built by hand with HTML and CSS while learning to code.</span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
+    </body>
+</html>
