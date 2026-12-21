@@ -17,7 +17,7 @@ link is relative.
 
 | File | What it is |
 |---|---|
-| `index.html` | Home: intro over a photo, resume at a glance, key figures, about, experience, skills, what I'm building now, contact |
+| `index.html` | Home: intro over a photo, resume at a glance, key figures, about, experience, skills (incl. AI tools), what I'm building now, contact |
 | `projects.html` | All case studies, the 23% / 84% readout, and links to the learning pages |
 | `project1.html` | Case study: Night-time fraud rule, finding the right amount threshold |
 | `project2.html` | Case study: adding merchant category to the night-time rule |
