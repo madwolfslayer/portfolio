@@ -29,7 +29,7 @@ link is relative.
 | `glossary.html` | Fraud glossary: terms in alphabetical order, with plain-English definitions |
 | `style.css` | The whole design system: color, type, spacing, radius and shadow tokens, then components |
 | `site.js` | Escape closes glossary definition pop-ups (optional extra) |
-| `Dhruv_Sharma_Resume.pdf` | Resume for the Connect download button (no address, phone or email) |
+| `Dhruv_Sharma_Resume.pdf` | Resume for the Connect download button (city and LinkedIn only; no street address, phone or email) |
 | `hero-beach.jpg` | Home page hero background photo (cropped, no location data) |
 | `precision_recall_tradeoff.png` | Project 1 chart, produced by `Project 1.py` (kept outside this repo) |
 | `og-image.png` | 1200x630 preview image used when a page is shared on LinkedIn and other sites |
