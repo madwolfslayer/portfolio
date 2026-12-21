@@ -17,7 +17,7 @@ link is relative.
 
 | File | What it is |
 |---|---|
-| `index.html` | Home: intro, photo, key figures, about, experience, skills, what I'm building now, contact |
+| `index.html` | Home: intro over a photo, resume at a glance, key figures, about, experience, skills, what I'm building now, contact |
 | `projects.html` | All case studies, the 23% / 84% readout, and links to the learning pages |
 | `project1.html` | Case study: Night-time fraud rule, finding the right amount threshold |
 | `project2.html` | Case study: adding merchant category to the night-time rule |
@@ -29,7 +29,7 @@ link is relative.
 | `glossary.html` | Fraud glossary: terms in alphabetical order, with plain-English definitions |
 | `style.css` | The whole design system: color, type, spacing, radius and shadow tokens, then components |
 | `site.js` | Escape closes glossary definition pop-ups (optional extra) |
-| `portrait.jpg` | Photo on the home page (cropped, no location data) |
+| `hero-beach.jpg` | Home page hero background photo (cropped, no location data) |
 | `precision_recall_tradeoff.png` | Project 1 chart, produced by `Project 1.py` (kept outside this repo) |
 | `og-image.png` | 1200x630 preview image used when a page is shared on LinkedIn and other sites |
 | `apple-touch-icon.png` | Icon used when the site is saved to a phone's home screen |

@@ -260,31 +260,42 @@ strong { font-weight: 650; }
 .fill-84 { width: 84%; }
 .readout-note { color: var(--muted); font-size: var(--fs-1); margin: 0; }
 
-/* Home: the photo is a brick lifted out of its slot, like the readout */
-.hero-intro { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
-.photo-slot { width: 100%; max-width: 380px; justify-self: center; }
-.photo-brick {
-    --accent: var(--red);
-    position: relative;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-top: 8px solid var(--accent);
-    border-radius: var(--r-lg);
-    padding: 10px;
-    box-shadow: var(--shadow-lift);
-    transform: translate(-14px, -14px) rotate(1.2deg);
+/* Home: the photo fills the hero; the resume is a brick lifted out of its slot */
+.hero-photo {
+    color: var(--on-navy);
+    background-color: var(--navy);
+    background-image:
+        linear-gradient(90deg, rgba(10, 17, 32, 0.82) 0%, rgba(10, 17, 32, 0.45) 45%, rgba(10, 17, 32, 0.3) 55%, rgba(10, 17, 32, 0.6) 100%),
+        url("hero-beach.jpg");
+    background-size: cover;
+    background-position: center 78%;
+    border-bottom: 0;
+    min-height: clamp(560px, 82vh, 820px);
+    display: flex;
+    align-items: center;
 }
-.photo-brick::before {   /* studs on top of the brick */
-    content: "";
-    position: absolute;
-    top: -19px;
-    left: 22px;
-    width: 96px;
-    height: 11px;
-    background: radial-gradient(ellipse 8px 11px at 50% 100%, var(--accent) 96%, transparent 100%) 0 0 / 24px 11px repeat-x;
+.hero-photo .wrap { width: 100%; }
+.hero-intro { grid-template-columns: minmax(0, 1fr) clamp(120px, 14vw, 220px) minmax(0, 0.9fr); gap: var(--sp-4); }
+.hero-photo .hero-eyebrow { color: var(--yellow); }
+.hero-photo h1 { color: #fff; margin-bottom: var(--sp-2); text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45); }
+.hero-lead { font-family: var(--font-head); font-weight: 600; font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.3; margin: 0 0 var(--sp-2); color: #fff; max-width: 30ch; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5); }
+.hero-photo .hero-sub { color: var(--on-navy); opacity: 0.92; }
+.hero-photo .btn-ghost { background: transparent; color: #fff; border-color: #fff; box-shadow: 0 3px 0 rgba(255, 255, 255, 0.55); }
+.hero-photo .btn-ghost:hover { box-shadow: 0 5px 0 rgba(255, 255, 255, 0.55); }
+.hero-photo .readout-slot::before { border-color: rgba(255, 255, 255, 0.45); }
+.resume-brick { color: var(--ink); }
+.resume-list { list-style: none; margin: 0 0 var(--sp-2); padding: 0; }
+.resume-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
 }
-.photo-brick img { width: 100%; border-radius: var(--r-md); }
-
+.resume-list li:last-child { border-bottom: 0; }
+.resume-role { font-family: var(--font-head); font-weight: 700; font-size: 1.02rem; }
+.resume-org { grid-column: 1; color: var(--muted); font-size: 0.92rem; }
+.resume-when { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--font-head); font-weight: 600; font-size: var(--fs-1); color: var(--red-ink); }
 /* ---------- Key figures: three bricks ---------- */
 
 .figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
@@ -672,6 +683,14 @@ a.term:hover { color: var(--blue); }
     .hero, .split, .project-row, .project-side, .connect, .case-layout { grid-template-columns: minmax(0, 1fr); }
     .glance { position: static; }
     .readout-slot { max-width: 560px; }
+    /* Tablets and phones: leave a window between the text and the resume, so the photo shows */
+    .hero-gap { display: block; height: 240px; }
+    .hero-photo {
+        background-image: linear-gradient(rgba(10, 17, 32, 0.7), rgba(10, 17, 32, 0.35) 38%, rgba(10, 17, 32, 0.2) 60%, var(--navy) 96%), url("hero-beach.jpg");
+        background-size: auto 880px, auto 880px;
+        background-repeat: no-repeat;
+        background-position: 50% 0, 50% 0;
+    }
 }
 
 @media (max-width: 860px) {
@@ -692,9 +711,7 @@ a.term:hover { color: var(--blue); }
     .readout-slot { padding: 10px 0 0 10px; }
     .readout-slot::before { inset: 10px 10px 0 0; }
     .readout { transform: translate(-10px, -10px) rotate(-0.8deg); }
-    .photo-brick { transform: translate(-10px, -10px) rotate(0.8deg); }
     .figures-4 { grid-template-columns: minmax(0, 1fr); }
-    .photo-slot { max-width: 300px; }
     .case-facts div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
     th, td { font-size: 0.85rem; padding: 8px 10px; }
     td code { background: none; border: 0; padding: 0; }
