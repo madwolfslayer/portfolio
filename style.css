@@ -260,6 +260,31 @@ strong { font-weight: 650; }
 .fill-84 { width: 84%; }
 .readout-note { color: var(--muted); font-size: var(--fs-1); margin: 0; }
 
+/* Home: the photo is a brick lifted out of its slot, like the readout */
+.hero-intro { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.photo-slot { width: 100%; max-width: 380px; justify-self: center; }
+.photo-brick {
+    --accent: var(--red);
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 8px solid var(--accent);
+    border-radius: var(--r-lg);
+    padding: 10px;
+    box-shadow: var(--shadow-lift);
+    transform: translate(-14px, -14px) rotate(1.2deg);
+}
+.photo-brick::before {   /* studs on top of the brick */
+    content: "";
+    position: absolute;
+    top: -19px;
+    left: 22px;
+    width: 96px;
+    height: 11px;
+    background: radial-gradient(ellipse 8px 11px at 50% 100%, var(--accent) 96%, transparent 100%) 0 0 / 24px 11px repeat-x;
+}
+.photo-brick img { width: 100%; border-radius: var(--r-md); }
+
 /* ---------- Key figures: three bricks ---------- */
 
 .figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
@@ -274,6 +299,30 @@ strong { font-weight: 650; }
 .figure-value { display: block; font-family: var(--font-head); font-weight: 700; font-size: var(--fs-5); line-height: 1; margin-bottom: var(--sp-1); }
 .figure-hot .figure-value { color: var(--red-ink); }
 .figure-label { color: var(--muted); font-size: 0.95rem; }
+.figures-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+
+/* ---------- Experience timeline: one brick per role ---------- */
+
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); }
+.job {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: var(--sp-1) var(--sp-4);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--accent);
+    border-radius: var(--r-md);
+    padding: var(--sp-3);
+    box-shadow: var(--shadow-brick);
+}
+.job-when { font-family: var(--font-head); font-weight: 600; font-size: var(--fs-1); color: var(--red-ink); padding-top: 3px; }
+.job h3 { font-size: var(--fs-3); }
+.job-org { display: block; margin-top: 4px; font-family: var(--font-body); font-weight: 500; font-size: 0.97rem; color: var(--muted); letter-spacing: 0; }
+.job ul { margin: var(--sp-2) 0 0; padding-left: 20px; }
+.job li { margin: 6px 0; font-size: 0.97rem; }
+
+.skill-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin: 0; }
+#building .actions { margin-top: var(--sp-1); }
 
 /* Brick colors */
 .brick-red    { --accent: var(--red); }
@@ -629,6 +678,8 @@ a.term:hover { color: var(--blue); }
     .card-feature { grid-template-columns: minmax(0, 1fr); }
     .card-media { border-right: 0; border-bottom: 1px solid var(--line); }
     .figures { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
+    .figures-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .job { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- Phone ---------- */
@@ -641,6 +692,9 @@ a.term:hover { color: var(--blue); }
     .readout-slot { padding: 10px 0 0 10px; }
     .readout-slot::before { inset: 10px 10px 0 0; }
     .readout { transform: translate(-10px, -10px) rotate(-0.8deg); }
+    .photo-brick { transform: translate(-10px, -10px) rotate(0.8deg); }
+    .figures-4 { grid-template-columns: minmax(0, 1fr); }
+    .photo-slot { max-width: 300px; }
     .case-facts div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
     th, td { font-size: 0.85rem; padding: 8px 10px; }
     td code { background: none; border: 0; padding: 0; }
