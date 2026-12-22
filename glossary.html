@@ -26,7 +26,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
-        <link rel="stylesheet" href="style.css?v=2026-12-21">
+        <link rel="stylesheet" href="style.css?v=2026-12-22">
     </head>
     <body>
         <a class="skip-link" href="#main">Skip to content</a>
@@ -123,7 +123,7 @@
                     <h3>Card-not-present <span class="term-expand">(CNP)</span></h3>
                     <p class="term-def">A payment where the card isn't physically shown to the merchant, such as an online, phone or in-app purchase.</p>
                     <p class="term-why"><strong>Why it matters in fraud:</strong> the merchant can't check the physical card or its chip, so stolen card details are enough to commit the fraud. CNP checks lean on other signals, such as the device, the address and how fast purchases arrive.</p>
-                    <p class="term-used"><strong>Used in:</strong> <a href="pandas.html#groupby-agg">Pandas guide: online categories</a>, <a href="pandas.html#pivot-table">pivot tables</a></p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="pandas.html#groupby-agg">Pandas guide: online categories</a>, <a href="pandas.html#pivot-table">pivot tables</a>, <a href="pandas.html#cleaning-data">cleaning data</a></p>
                 </article>
 
                 <article class="term-entry brick-red" id="card-testing">
@@ -131,6 +131,7 @@
                     <h3>Card testing</h3>
                     <p class="term-def">Running many small transactions with stolen or generated card numbers to find out which cards work, before using them for bigger purchases.</p>
                     <p class="term-why"><strong>Why it matters in fraud:</strong> a burst of small, often declined attempts at one merchant is a classic early warning. Stopping it protects cardholders before the real losses start.</p>
+<p class="term-used"><strong>Used in:</strong> <a href="pandas.html#cleaning-data">Pandas guide: cleaning data</a>, <a href="project5.html">Project 5</a></p>
                 </article>
 
                 <article class="term-entry brick-yellow" id="chargeback">
@@ -224,7 +225,7 @@
                     <h3>Missing values</h3>
                     <p class="term-def">Fields where no data was recorded, shown as NULL in SQL and NaN in Pandas.</p>
                     <p class="term-why"><strong>Why it matters in fraud:</strong> a blank field can itself be a risk signal, and quietly dropping rows with blanks can bias the results.</p>
-                    <p class="term-used"><strong>Used in:</strong> <a href="lessons.html#pandas">Learning Log, Lesson 4</a></p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="lessons.html#pandas">Learning Log, Lesson 4</a>, <a href="pandas.html#cleaning-data">Pandas guide: cleaning data</a>, <a href="project5.html#step-2">Project 5, Step 2</a></p>
                 </article>
             </div>
         </section>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Project 5: Do Fraudsters Test the Card First? | Dhruv Sharma</title>
+        <meta name="description" content="Case study: looking for card testing in 2,145 simulated frauds. A card's first fraud is more often small and the median amount nearly doubles after it, but most fraud runs start big.">
+        <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/project5.html">
+
+        <meta property="og:type" content="article">
+        <meta property="og:site_name" content="Dhruv Sharma">
+        <meta property="og:title" content="Project 5: Do Fraudsters Test the Card First? | Dhruv Sharma">
+        <meta property="og:description" content="Case study: looking for card testing in 2,145 simulated frauds. A card's first fraud is more often small and the median amount nearly doubles after it, but most fraud runs start big.">
+        <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/project5.html">
+        <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Project 5: Do Fraudsters Test the Card First? | Dhruv Sharma">
+        <meta name="twitter:description" content="Case study: looking for card testing in 2,145 simulated frauds. A card's first fraud is more often small and the median amount nearly doubles after it, but most fraud runs start big.">
+        <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+
+        <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="style.css?v=2026-12-22">
+        <script src="site.js?v=2026-12-22" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-nav">
+            <a class="brand" href="index.html">
+                <svg class="brand-mark" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><rect x="4" y="0" width="7" height="6" rx="1.5"/><rect x="15" y="0" width="7" height="6" rx="1.5"/><rect x="0" y="4" width="26" height="18" rx="3"/></svg>
+                Dhruv Sharma
+            </a>
+            <nav aria-label="Main">
+                <a href="projects.html" aria-current="page">Projects</a>
+                <a href="lessons.html">Learning Log</a>
+                <a href="pandas.html">Pandas</a>
+                <a href="practice.html">Practice</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <main id="main">
+        <section class="band page-head page-head-wide">
+            <div class="wrap studs">
+                <span class="card-label">Case study &middot; Project 5</span>
+                <h1>Project 5: Do Fraudsters Test the Card First?</h1>
+                <p class="tagline">A card's first fraud is smaller than the ones after it, but most fraud runs skip the test</p>
+            </div>
+        </section>
+
+        <div class="read read-wide">
+        <div class="case-layout">
+
+        <aside class="glance" aria-labelledby="glance-title">
+            <h2 id="glance-title">At a glance</h2>
+            <dl>
+                <div><dt>Question</dt><dd>Does a card's first fraud look like a small test purchase, before bigger ones follow?</dd></div>
+                <div><dt>Data</dt><dd>555,719 simulated card transactions, June to December 2020: 2,145 frauds on 218 cards</dd></div>
+                <div><dt>Method</dt><dd>Numbered each card's frauds in time order, then compared the first fraud with the later ones</dd></div>
+                <div><dt>Decision</dt><dd>Don't flag small purchases on their own; test a "small, then large on the same card" sequence rule next</dd></div>
+                <div><dt>Tools</dt><dd class="chips"><span class="chip">Python</span><span class="chip">Pandas</span></dd></div>
+            </dl>
+        </aside>
+
+        <div class="case-body">
+
+        <div class="stats">
+            <div class="stat stat-hot brick-red">
+                <span class="stat-value">$303 &rarr; $576</span>
+                <span class="stat-label">median fraud amount: a card's first fraud vs the ones after it</span>
+            </div>
+            <div class="stat brick-yellow">
+                <span class="stat-value">31% vs 20%</span>
+                <span class="stat-label">share of frauds under $50: first fraud vs later frauds</span>
+            </div>
+            <div class="stat brick-blue">
+                <span class="stat-value">53%</span>
+                <span class="stat-label">of first frauds were already $300 or more</span>
+            </div>
+        </div>
+
+        <section aria-labelledby="step-1">
+            <span class="step-label">Step 1</span>
+            <h2 id="step-1">The clue: the problem</h2>
+            <p>
+                While cleaning the data I sorted purchases into three amount bands. Purchases under $50 had a slightly
+                higher fraud rate than purchases between $50 and $300: 0.16% against 0.11%. Small purchases being riskier
+                than medium ones is unusual, and it fits a well-known pattern:
+                <span class="term-wrap"><a class="term" href="glossary.html#card-testing" aria-describedby="tip-card-testing">card testing</a><span class="term-tip" role="tooltip" id="tip-card-testing">Small purchases made to check a stolen card works, before bigger ones.</span></span>.
+                A fraudster makes a small purchase to check that a stolen card works, then spends big.
+            </p>
+            <p>
+                If that is happening here, the first fraud on each card should be smaller than the frauds that follow it.
+            </p>
+        </section>
+
+        <section aria-labelledby="step-2">
+            <span class="step-label">Step 2</span>
+            <h2 id="step-2">The pieces: the data</h2>
+            <p>
+                I used the later file of the public, simulated Kaggle dataset, like Projects 1 to 3: 555,719 purchases
+                on 924 cards, with 2,145 frauds on 218 cards. Before the main test I added three columns: the purchase
+                time as a real date, a channel (online, in person or other, from the category name), and an amount band,
+                built with <code>pd.cut</code> instead of <code>apply</code> because <code>apply</code> was about 46
+                times slower in my <a href="pandas.html#cleaning-data">speed test</a>.
+            </p>
+            <p>
+                I also measured the minutes since each card's previous purchase. That column had 924 blanks, one per
+                card, because a card's first purchase has nothing before it. Those first purchases looked risky at
+                first glance:
+            </p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">First purchase in the file</th>
+                        <th scope="col">Purchases</th>
+                        <th scope="col">Frauds</th>
+                        <th scope="col">Fraud rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>All cards</td><td>924</td><td>20</td><td>2.16%</td></tr>
+                    <tr><td>The 16 brand-new cards from <a href="project4.html">Project 4</a></td><td>16</td><td>16</td><td>100%</td></tr>
+                    <tr class="highlight"><td>The other 908 cards</td><td>908</td><td>4</td><td>0.44%</td></tr>
+                </tbody>
+            </table></div>
+            <div class="callout callout-insight">
+                <strong>A blank doesn't always mean "none":</strong> without the 16 brand-new cards, first purchases
+                are about as risky as any other purchase. And the other 908 cards aren't really new: they had months
+                of purchases in the earlier file. Here the blank means "we can't see the previous purchase, because the
+                file starts in June", not "there was no previous purchase". It's worth asking why a value is
+                <span class="term-wrap"><a class="term" href="glossary.html#missing-values" aria-describedby="tip-missing-values">missing</a><span class="term-tip" role="tooltip" id="tip-missing-values">Fields where no data was recorded, shown as NULL in SQL and NaN in Pandas.</span></span>
+                before treating the gap as a signal.
+            </div>
+        </section>
+
+        <section aria-labelledby="step-3">
+            <span class="step-label">Step 3</span>
+            <h2 id="step-3">Assembly: the method</h2>
+<pre><code># Amount bands without apply
+fraud_data["amt_band"] = pd.cut(fraud_data["amt"], bins=[0, 50, 300, float("inf")],
+                                labels=["0-50", "50-300", "300+"], right=False)
+
+# Each card's purchases in time order
+fraud_data = fraud_data.sort_values(["cc_num", "trans_date_trans_time"])
+
+# Keep the frauds, then number each card's frauds: 0 = its first fraud
+frauds = fraud_data[fraud_data["is_fraud"] == 1].copy()
+frauds["fraud_seq"] = frauds.groupby("cc_num").cumcount()
+
+first = frauds[frauds["fraud_seq"] == 0]
+later = frauds[frauds["fraud_seq"] &gt; 0]
+
+print(first["amt"].median(), later["amt"].median())
+print(first["amt_band"].value_counts(normalize=True))
+print(later["amt_band"].value_counts(normalize=True))</code></pre>
+            <div class="callout">
+                <strong>Bugs I hit:</strong> I first built the file path from the loaded table instead of the folder,
+                which Python refused. Then I saved the fraud numbering into the full table instead of the fraud-only
+                one; it happened to work, because the non-fraud rows got blanks, but it was fragile. And I asked for the
+                median of the amount band, which is text, instead of the amount itself.
+            </div>
+        </section>
+
+        <section aria-labelledby="step-4">
+            <span class="step-label">Step 4</span>
+            <h2 id="step-4">The picture: results and findings</h2>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col"></th>
+                        <th scope="col">First fraud on a card</th>
+                        <th scope="col">Later frauds</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Frauds</td><td>218</td><td>1,927</td></tr>
+                    <tr class="highlight"><td>Median amount</td><td>$303</td><td>$576</td></tr>
+                    <tr class="highlight"><td>Under $50</td><td>30.7%</td><td>20.5%</td></tr>
+                    <tr><td>$50 to $300</td><td>16.5%</td><td>12.9%</td></tr>
+                    <tr><td>$300 or more</td><td>52.8%</td><td>66.6%</td></tr>
+                </tbody>
+            </table></div>
+            <ul>
+                <li><strong>My guess held up.</strong> The first fraud on a card is smaller: its median is $303, and
+                    the frauds after it have a median of $576, nearly double.</li>
+                <li><strong>Small first frauds are more common.</strong> 30.7% of first frauds are under $50, against
+                    20.5% of later ones, about 1.5 times as often.</li>
+                <li><strong>But most fraud runs don't start with a test.</strong> More than half of first frauds,
+                    52.8%, are already $300 or more. Card testing is part of the picture, not most of it.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="step-5">
+            <span class="step-label">Step 5</span>
+            <h2 id="step-5">Why it matters: business impact</h2>
+            <ul>
+                <li><strong>Don't flag small purchases on their own.</strong> There are 288,883 purchases under $50,
+                    and only 0.16% are fraud. A rule on size alone would bury the team in alerts.</li>
+                <li><strong>The signal is in the sequence.</strong> A small purchase matters when a large one follows
+                    soon after on the same card. That is a different rule from anything in Projects 1 to 4, and the
+                    next thing to test.</li>
+                <li><strong>Stopping a test stops the run.</strong> For the roughly 3 in 10 fraud runs that do start
+                    small, catching the test purchase would protect the cardholder before the bigger losses.</li>
+            </ul>
+            <div class="callout">
+                <strong>Cautions:</strong> the data is simulated, and there are only 218 fraud cards. "First fraud"
+                means the first in this file, so a card whose fraud started before June would show its June fraud as
+                the first one.
+            </div>
+        </section>
+
+        <section aria-labelledby="next-build">
+            <span class="step-label">Next build</span>
+            <h2 id="next-build">What I'd do next</h2>
+            <ul>
+                <li>Test a sequence rule: a purchase under $50 followed by a large purchase on the same card within a
+                    short time. This needs each card's previous purchase next to the current one, which is the next
+                    Pandas topic (<code>groupby</code> with <code>shift</code>).</li>
+                <li>Repeat the first-fraud comparison on the earlier file, to see whether the pattern holds in another
+                    period.</li>
+            </ul>
+        </section>
+
+        </div>
+        </div>
+        </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built by hand with HTML and CSS while learning to code.</span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
+    </body>
+</html>

@@ -26,8 +26,8 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
-        <link rel="stylesheet" href="style.css?v=2026-12-21">
-        <script src="site.js?v=2026-12-21" defer></script>
+        <link rel="stylesheet" href="style.css?v=2026-12-22">
+        <script src="site.js?v=2026-12-22" defer></script>
     </head>
     <body class="home">
         <a class="skip-link" href="#main">Skip to content</a>
@@ -140,6 +140,17 @@
                             <div><dt>Problem</dt><dd>My rules judge the purchase, never the card or the person behind it.</dd></div>
                             <div><dt>Approach</dt><dd>Stacked both data files into 24 months, joined card details to every purchase, and compared fraud by gender, card newness and age.</dd></div>
                             <div><dt>Result</dt><dd>All 163 purchases on brand-new cards were fraud; over-55s about 1.4 times the rate; gender no difference.</dd></div>
+                            <div><dt>Tools</dt><dd class="chips"><span class="chip">Python</span><span class="chip">Pandas</span></dd></div>
+                        </dl>
+                        <span class="card-link">Read the case study &rarr;</span>
+                    </a>
+                    <a class="card brick-blue" href="project5.html">
+                        <span class="card-label">Project 5</span>
+                        <h3 class="card-title">Do Fraudsters Test the Card First?</h3>
+                        <dl class="case-facts">
+                            <div><dt>Problem</dt><dd>Small purchases were riskier than medium ones. Is that card testing: a small purchase to check a stolen card works?</dd></div>
+                            <div><dt>Approach</dt><dd>Numbered each card's frauds in time order and compared the first fraud with the ones after it.</dd></div>
+                            <div><dt>Result</dt><dd>Median $303 for first frauds vs $576 after; 31% of first frauds under $50 vs 20%; but 53% start at $300 or more.</dd></div>
                             <div><dt>Tools</dt><dd class="chips"><span class="chip">Python</span><span class="chip">Pandas</span></dd></div>
                         </dl>
                         <span class="card-link">Read the case study &rarr;</span>
