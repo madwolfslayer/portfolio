@@ -26,8 +26,8 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
-        <link rel="stylesheet" href="style.css?v=2026-12-21">
-        <script src="site.js?v=2026-12-21" defer></script>
+        <link rel="stylesheet" href="style.css?v=2026-12-22">
+        <script src="site.js?v=2026-12-22" defer></script>
     </head>
     <body>
         <a class="skip-link" href="#main">Skip to content</a>
@@ -64,6 +64,7 @@
 <li><a href="#amount-bands">Amount bands with pd.cut: are big purchases riskier?</a></li>
 <li><a href="#window-functions">Window functions: numbering and timing each card's purchases</a></li>
 <li><a href="#merge-concat">Merge and concat: joining cards to transactions</a></li>
+<li><a href="#cleaning-data">Cleaning data: blanks, messy text and your own logic</a></li>
         </ol>
 
         <!-- ================= GROUPBY + AGG ================= -->
@@ -585,6 +586,194 @@ print(both_periods["_merge"].value_counts())</code></pre>
                 0.58% in the earlier file and 0.386% in the later one. Projects 1 to 3 used only the later file, so
                 their numbers describe one period, not the whole history. I used the joins in
                 <a href="project4.html">Project 4</a>.
+            </div>
+        </article>
+
+        <!-- ================= CLEANING DATA ================= -->
+        <article class="lesson" id="cleaning-data">
+            <span class="card-label">Pandas &middot; Cleaning data</span>
+            <h2>Cleaning data: blanks, messy text and your own logic</h2>
+            <p>
+                My fraud dataset is unusually clean: no blanks, tidy text, numbers stored as numbers. Real bank data is
+                never like that, so I practiced on small messy tables first, then used the same tools on the fraud data.
+                This article covers three topics: missing values, data types and text, and running your own logic with
+                <code>map</code>, <code>apply</code> and <code>lambda</code>.
+            </p>
+
+            <h3>1. Missing values</h3>
+            <p>
+                SQL's <code>NULL</code> is
+                <code>NaN</code>
+                in Pandas. The first step is always to count the gaps, column by column.
+            </p>
+
+            <span class="code-label">SQL</span>
+<pre><code>SELECT COUNT(*) - COUNT(amt) AS missing_amt FROM txns;
+SELECT * FROM txns WHERE amt IS NOT NULL;
+SELECT COALESCE(category, 'unknown') AS category FROM txns;</code></pre>
+
+            <span class="code-label">Pandas</span>
+<pre><code>print(txns.isna().sum())     # missing values per column (True counts as 1)
+print(txns.isna().mean())    # the same as a share
+
+txns.dropna()                # drops a row with a blank in ANY column
+txns.dropna(subset=["amt"])  # drops only rows where amt is blank
+
+txns["category"] = txns["category"].fillna("unknown")
+
+# Flag the gap BEFORE filling it, so the information isn't lost
+txns["amt_missing"] = txns["amt"].isna()
+txns["amt"] = txns["amt"].fillna(txns["amt"].median())</code></pre>
+
+            <div class="table-wrap"><table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>WHERE col IS NULL</code></td><td><code>df[df["col"].isna()]</code></td></tr>
+                    <tr><td><code>WHERE col IS NOT NULL</code></td><td><code>df[df["col"].notna()]</code> or <code>df.dropna(subset=["col"])</code></td></tr>
+                    <tr><td><code>COUNT(*) - COUNT(col)</code></td><td><code>df["col"].isna().sum()</code></td></tr>
+                    <tr><td><code>COALESCE(col, 'unknown')</code></td><td><code>df["col"].fillna("unknown")</code></td></tr>
+                </tbody>
+            </table></div>
+
+            <div class="callout">
+                <strong>Gotcha:</strong> on a six-row practice table with two frauds, a plain <code>dropna()</code> kept
+                only 2 rows and threw away one of the two frauds. Its amount was fine; only the category was blank.
+                With fraud this rare, that's an expensive mistake. <code>dropna(subset=["amt"])</code> drops only rows
+                missing the column you actually need.
+            </div>
+            <div class="callout">
+                <strong>Filling hides the problem:</strong> I filled two missing amounts with the median, $167.75. My
+                $300 rule can never flag those rows now, and filling with 0 would do the same. A purchase with no amount
+                is itself unusual, so the <code>amt_missing</code> flag, made before filling, is what a fraud system
+                should act on.
+            </div>
+
+            <h3>2. Data types and text</h3>
+            <p>
+                Exports often bring numbers in as text, like <code>"$1,250.00"</code>, and the same value written
+                several ways, like <code>"ny"</code>, <code>" NY"</code> and <code>"Ny "</code>. Text methods need
+                <code>.str</code> in front of them.
+            </p>
+
+            <span class="code-label">Pandas</span>
+<pre><code># "$1,250.00" -> 1250.0: remove $ and commas, then convert
+raw["amt"] = raw["amt"].str.replace("[$,]", "", regex=True).astype("float64")
+
+# " ny", "Ny " -> "NY"
+raw["state"] = raw["state"].str.strip().str.upper()
+
+# Category names end in _net (online) or _pos (in person): turn that into a channel
+fraud_data["channel"] = "other"
+fraud_data.loc[fraud_data["category"].str.endswith("_net"), "channel"] = "online"
+fraud_data.loc[fraud_data["category"].str.endswith("_pos"), "channel"] = "in_person"</code></pre>
+
+            <div class="table-wrap"><table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>CAST(col AS DECIMAL)</code></td><td><code>df["col"].astype(float)</code></td></tr>
+                    <tr><td><code>UPPER(col)</code> / <code>TRIM(col)</code></td><td><code>.str.upper()</code> / <code>.str.strip()</code></td></tr>
+                    <tr><td><code>REPLACE(col, '$', '')</code></td><td><code>df["col"].str.replace("$", "")</code></td></tr>
+                    <tr><td><code>col LIKE '%_net'</code></td><td><code>df["col"].str.endswith("_net")</code></td></tr>
+                    <tr><td><code>col LIKE '%abc%'</code></td><td><code>df["col"].str.contains("abc")</code></td></tr>
+                </tbody>
+            </table></div>
+
+            <div class="callout">
+                <strong>Bugs I hit:</strong> I wrote <code>txns.fillna("category", "unknown")</code> and
+                <code>.str.replace("amt", "$", "")</code>, both the SQL way, with the column inside the brackets. In
+                Pandas the column comes first: <code>df["col"].method(...)</code>. Then
+                <code>category == "_net"</code> matched nothing, because <code>==</code> means exactly equal;
+                <code>.str.endswith</code> is the <code>LIKE</code>. A new column with only one value in it was the
+                clue.
+            </div>
+
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr><th scope="col">Channel</th><th scope="col">Purchases</th><th scope="col">Fraud rate</th><th scope="col">Frauds</th></tr>
+                </thead>
+                <tbody>
+                    <tr class="highlight"><td>Online (<code>_net</code>)</td><td>88,572</td><td>0.92%</td><td>814</td></tr>
+                    <tr><td>In person (<code>_pos</code>)</td><td>136,918</td><td>0.56%</td><td>770</td></tr>
+                    <tr><td>Other</td><td>330,229</td><td>0.17%</td><td>561</td></tr>
+                </tbody>
+            </table></div>
+            <p>
+                Online purchases have the highest fraud rate, about 2.4 times in-person, as you'd expect for
+                card-not-present
+                spending. But they hold only 38% of the frauds, not a majority. "Highest rate" and "most of the fraud"
+                are different claims. Two smaller checks: <code>cc_num</code> and <code>zip</code> are stored as numbers
+                but are really IDs, and every merchant name starts with <code>fraud_</code>, which is just a label the
+                simulator added, not a signal.
+            </p>
+
+            <h3>3. map, apply and lambda</h3>
+            <p>
+                For logic no built-in method covers. <code>.map</code> translates values through a lookup table,
+                <code>.apply</code> runs your own function, and <code>lambda</code> is a one-line function with no name.
+            </p>
+
+            <span class="code-label">Pandas</span>
+<pre><code># .map: a lookup table (SQL: CASE state WHEN 'NY' THEN 'New York' ... END)
+raw["state_name"] = raw["state"].map({"NY": "New York", "CA": "California"})
+
+# .apply with your own function
+def amt_band(a):
+    if a &lt; 50:
+        return "small"
+    elif a &lt; 300:
+        return "medium"
+    else:
+        return "large"
+fraud_data["amt_band"] = fraud_data["amt"].apply(amt_band)
+
+# The same idea as a lambda
+fraud_data["big"] = fraud_data["amt"].apply(lambda a: "large" if a &gt; 300 else "not_large")
+
+# A function that reads several columns of each row
+def is_risky(row):
+    return row["channel"] == "online" and row["amt"] &gt; 300
+fraud_data["risky"] = fraud_data.apply(is_risky, axis=1)</code></pre>
+
+            <div class="callout">
+                <strong>Gotcha 1: <code>.map</code> fills in blanks without warning.</strong> With a dict that only
+                had New York in it, every California row became NaN, like a SQL <code>CASE</code> with no matching
+                <code>WHEN</code> and no <code>ELSE</code>. Add your own ELSE with <code>.fillna("Unknown")</code>, or
+                use <code>.replace</code>, which leaves unmatched values as they were.
+            </div>
+            <div class="callout">
+                <strong>Gotcha 2: &gt; or &gt;=.</strong> My <code>def</code> counted 12,148 large purchases; my lambda
+                counted 12,146. Two purchases were exactly $300.00: the function's <code>else</code> included them, the
+                lambda's <code>&gt; 300</code> didn't. Both are valid rules, but they report different numbers, so the
+                choice has to be written down.
+            </div>
+
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr><th scope="col">Same rule (online and over $300), two ways</th><th scope="col">Time</th></tr>
+                </thead>
+                <tbody>
+                    <tr class="highlight"><td>Whole-column condition with <code>&amp;</code></td><td>0.09 seconds</td></tr>
+                    <tr><td><code>.apply(is_risky, axis=1)</code></td><td>4.10 seconds</td></tr>
+                </tbody>
+            </table></div>
+            <div class="callout callout-insight">
+                <strong>The speed test:</strong> both versions found the same 4,486 purchases, but <code>apply</code>
+                was about 46 times slower. I guessed the opposite. <code>apply(axis=1)</code> calls my Python function
+                once per row, 555,719 times, like a SQL cursor. A whole-column condition hands the work to fast compiled
+                code in one go, like a set-based <code>WHERE</code>. My rule of thumb now: whole-column operations first,
+                <code>.map</code> next, and <code>.apply</code> only when nothing else can express the logic.
+            </div>
+
+            <div class="callout">
+                <strong>What the data said:</strong> purchases of $300 or more are 2% of all purchases but about 65% of
+                the fraud, with an 11.5% fraud rate. Adding "online" raises that to 17.2%. And small purchases, under
+                $50, were slightly riskier than medium ones (0.16% vs 0.11%), which looked like it could be
+                <span class="term-wrap"><a class="term" href="glossary.html#card-testing" aria-describedby="tip-card-testing">card testing</a><span class="term-tip" role="tooltip" id="tip-card-testing">Small purchases made to check a stolen card works, before bigger ones.</span></span>.
+                I tested that in <a href="project5.html">Project 5</a>.
             </div>
         </article>
         </div>
