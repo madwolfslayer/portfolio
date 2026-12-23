@@ -65,6 +65,7 @@
 <li><a href="#window-functions">Window functions: numbering and timing each card's purchases</a></li>
 <li><a href="#merge-concat">Merge and concat: joining cards to transactions</a></li>
 <li><a href="#cleaning-data">Cleaning data: blanks, messy text and your own logic</a></li>
+<li><a href="#group-tricks">Comparing each card with itself: transform, shift, rank and qcut</a></li>
         </ol>
 
         <!-- ================= GROUPBY + AGG ================= -->
@@ -774,6 +775,191 @@ fraud_data["risky"] = fraud_data.apply(is_risky, axis=1)</code></pre>
                 $50, were slightly riskier than medium ones (0.16% vs 0.11%), which looked like it could be
                 <span class="term-wrap"><a class="term" href="glossary.html#card-testing" aria-describedby="tip-card-testing">card testing</a><span class="term-tip" role="tooltip" id="tip-card-testing">Small purchases made to check a stolen card works, before bigger ones.</span></span>.
                 I tested that in <a href="project5.html">Project 5</a>.
+            </div>
+        </article>
+
+        <!-- ================= GROUP TRICKS ================= -->
+        <article class="lesson" id="group-tricks">
+            <span class="card-label">Pandas &middot; Group-level tricks</span>
+            <h2>Comparing each card with itself: transform, shift, rank and qcut</h2>
+            <p>
+                Every rule I'd built so far used one cutoff for everybody, like "$300 or more". But a $500 purchase means
+                something different on a card that usually spends $40 than on one that usually spends $600. These tools
+                let each purchase be compared with its own card's history. In SQL they're all window functions.
+            </p>
+
+            <div class="table-wrap"><table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>AVG(amt) OVER (PARTITION BY cc_num)</code></td><td><code>df.groupby("cc_num")["amt"].transform("mean")</code></td></tr>
+                    <tr><td><code>LAG(amt) OVER (PARTITION BY cc_num ORDER BY t)</code></td><td><code>df.groupby("cc_num")["amt"].shift()</code></td></tr>
+                    <tr><td><code>LEAD(amt) OVER (...)</code></td><td><code>df.groupby("cc_num")["amt"].shift(-1)</code></td></tr>
+                    <tr><td><code>ROW_NUMBER() OVER (... ORDER BY amt DESC)</code></td><td><code>.rank(method="first", ascending=False)</code></td></tr>
+                    <tr><td><code>RANK()</code> / <code>DENSE_RANK()</code></td><td><code>.rank(method="min")</code> / <code>.rank(method="dense")</code></td></tr>
+                    <tr><td><code>ORDER BY amt DESC LIMIT 10</code></td><td><code>df.nlargest(10, "amt")</code></td></tr>
+                    <tr><td><code>NTILE(10) OVER (ORDER BY amt)</code></td><td><code>pd.qcut(df["amt"], 10, labels=False)</code></td></tr>
+                </tbody>
+            </table></div>
+
+            <h3>1. transform: the card's normal, on every row</h3>
+            <p>
+                <code>groupby</code> with <code>.agg</code> gives one row per card. <code>.transform</code> runs the same
+                calculation but copies each card's answer back onto every one of its rows, so each purchase can be divided
+                by its own card's typical amount.
+            </p>
+
+            <span class="code-label">Pandas</span>
+<pre><code>fraud_data["card_median"] = fraud_data.groupby("cc_num")["amt"].transform("median")
+fraud_data["ratio"] = fraud_data["amt"] / fraud_data["card_median"]
+
+fraud_data["ratio_band"] = pd.cut(fraud_data["ratio"], bins=[0, 1, 2, 5, 10, float("inf")],
+                                  labels=["under 1x", "1-2x", "2-5x", "5-10x", "10x+"], right=False)</code></pre>
+
+            <p>
+                I used the median rather than the mean. On a practice card with purchases of $40, $35 and $480, the mean
+                was $185 because of the one big purchase, while the median stayed at $40. Fraud is exactly that kind of
+                outlier, so it shouldn't be allowed to move the card's "normal".
+            </p>
+
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr><th scope="col">Purchase vs card's median</th><th scope="col">Purchases</th><th scope="col">Fraud rate</th><th scope="col">Frauds</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Under 1&times;</td><td>277,618</td><td>0.18%</td><td>500</td></tr>
+                    <tr><td>1&ndash;2&times;</td><td>152,191</td><td>0.07%</td><td>102</td></tr>
+                    <tr><td>2&ndash;5&times;</td><td>105,651</td><td>0.13%</td><td>138</td></tr>
+                    <tr><td>5&ndash;10&times;</td><td>13,814</td><td>3.1%</td><td>432</td></tr>
+                    <tr class="highlight"><td>10&times; or more</td><td>6,445</td><td>15.1%</td><td>973</td></tr>
+                </tbody>
+            </table></div>
+            <p>
+                Purchases at 10 times the card's median or more are 15.1% fraud, against 11.5% for the flat $300 rule,
+                with about half as many alerts (6,445 vs 12,148). But they catch fewer frauds: 973 against about 1,399.
+                It's a trade-off, not a clear win.
+            </p>
+
+            <div class="callout">
+                <strong>Bug I hit:</strong> I wrote <code>groupby("cc_num").transform("median")</code> without picking
+                the <code>["amt"]</code> column. It worked the first time only because my table then had just two
+                columns. Once I'd added more, it returned several columns and crashed. Always name the column:
+                <code>groupby(...)["amt"].transform(...)</code>.
+            </div>
+
+            <div class="callout callout-insight">
+                <strong>Could a live system know this?</strong> No. The median above uses each card's whole six months,
+                including the frauds and purchases that hadn't happened yet. That's called
+                <span class="term-wrap"><a class="term" href="glossary.html#lookahead" aria-describedby="tip-lookahead">lookahead</a><span class="term-tip" role="tooltip" id="tip-lookahead">Using information that wouldn't have been known at the moment of the decision.</span></span>.
+                Rebuilt with only each card's past purchases, the 10&times; band had 7,268 alerts at 13.6% fraud. The
+                signal survives, but the hit rate drops.
+            </div>
+
+            <h3>2. shift: the card's previous purchase</h3>
+            <p>
+                <code>shift</code> moves a column down one row inside each card, so every purchase can see the one before
+                it. From that come the previous amount and the minutes since the last purchase.
+            </p>
+
+            <span class="code-label">Pandas</span>
+<pre><code>fraud_data = fraud_data.sort_values(["cc_num", "trans_date_trans_time"])
+
+fraud_data["prev_amt"]  = fraud_data.groupby("cc_num")["amt"].shift()
+fraud_data["prev_time"] = fraud_data.groupby("cc_num")["trans_date_trans_time"].shift()
+fraud_data["mins_since_prev"] = (
+    fraud_data["trans_date_trans_time"] - fraud_data["prev_time"]
+).dt.total_seconds() / 60</code></pre>
+
+            <div class="callout">
+                <strong>Two traps SQL protects you from:</strong> <code>shift</code> has no <code>ORDER BY</code>, so it
+                uses whatever order the rows are in; sort first. And without <code>groupby</code>, a card's first
+                purchase quietly takes the previous card's last purchase as its "previous". Neither gives an error.
+            </div>
+            <div class="callout">
+                <strong>Bug I hit:</strong> <code>.dt.total_seconds()</code> on a time column fails. A date and time is a
+                moment, and only a gap between two moments has a length. Subtract first, then convert.
+            </div>
+
+            <p>
+                With <code>prev_amt</code> I tested the idea from <a href="project5.html">Project 5</a>: a small
+                purchase followed by a big one, as in card testing.
+            </p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr><th scope="col">Rule</th><th scope="col">Alerts</th><th scope="col">Precision</th><th scope="col">Recall</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>$300 or more</td><td>12,148</td><td>11.5%</td><td>65%</td></tr>
+                    <tr class="highlight"><td>Previous purchase under $50, then $300 or more</td><td>5,425</td><td>5.2%</td><td>13%</td></tr>
+                </tbody>
+            </table></div>
+            <p>
+                The sequence rule halved the precision. About half of all purchases are under $50, so "the previous
+                purchase was small" mostly describes ordinary card use. In fraud runs the frauds come back to back and are
+                mostly large, so the purchase before a big fraud is usually another big fraud. Card testing is real in this
+                data, but too rare to make a good rule on its own. I'm glad I tested it before calling it the next build.
+            </p>
+
+            <h3>3. rank, nlargest and qcut</h3>
+
+            <span class="code-label">Pandas</span>
+<pre><code># Each card's purchases ranked biggest = 1 (ROW_NUMBER)
+fraud_data["amt_rank"] = fraud_data.groupby("cc_num")["amt"].rank(method="first", ascending=False)
+
+# The 10 biggest purchases, and the biggest frauds
+fraud_data.nlargest(10, "amt")
+fraud_data[fraud_data["is_fraud"] == 1].nlargest(10, "amt")
+
+# 10 bands with the same number of purchases in each, summarized from two columns
+fraud_data["decile"] = pd.qcut(fraud_data["amt"], 10, labels=False)
+fraud_data.groupby("decile").agg(
+    lowest=("amt", "min"),
+    highest=("amt", "max"),
+    purchases=("is_fraud", "count"),
+    fraud_rate=("is_fraud", "mean"),
+    frauds=("is_fraud", "sum"),
+)</code></pre>
+
+            <div class="callout">
+                <strong>Ranking surprises:</strong> <code>rank()</code> calls the smallest value 1 unless you add
+                <code>ascending=False</code>. Its default method gives two tied values 1.5 each, which is neither
+                <code>RANK</code> nor <code>ROW_NUMBER</code>, so pick <code>"first"</code>, <code>"min"</code> or
+                <code>"dense"</code> on purpose.
+            </div>
+
+            <p>
+                <code>nlargest</code> turned up the most surprising result of the session. The 10 biggest purchases in
+                the file, from $12,882 to $22,768, are all legitimate travel. The biggest fraud is $1,320.92. In this
+                simulated data, "bigger is riskier" holds up to about $1,321 and then flips: every purchase above that is
+                legitimate. That's probably how the simulator generated fraud rather than how real fraudsters behave, but
+                it shows why a rule's top end needs checking too.
+            </p>
+
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr><th scope="col">Decile</th><th scope="col">Amount range</th><th scope="col">Fraud rate</th><th scope="col">Frauds</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>0&ndash;1</td><td>$1.00 &ndash; $7.72</td><td>0.04%</td><td>42</td></tr>
+                    <tr class="highlight"><td>2&ndash;3</td><td>$7.73 &ndash; $31.95</td><td>0.37%</td><td>406</td></tr>
+                    <tr><td>4&ndash;7</td><td>$31.96 &ndash; $94.40</td><td>0.01%</td><td>30</td></tr>
+                    <tr><td>8</td><td>$94.41 &ndash; $135.55</td><td>0.07%</td><td>41</td></tr>
+                    <tr class="highlight"><td>9</td><td>$135.56 &ndash; $22,768.11</td><td>2.9%</td><td>1,626</td></tr>
+                </tbody>
+            </table></div>
+            <p>
+                The top 10% of purchases hold 76% of the frauds. There's also a small pocket between about $8 and $32,
+                with almost nothing between $32 and $95. My earlier fixed bands from <code>pd.cut</code> lumped everything
+                under $50 together and hid that pocket. Fixed edges suit a business rule; <code>qcut</code>'s equal-sized
+                groups suit exploring, because the data picks the edges.
+            </p>
+
+            <div class="callout callout-insight">
+                <strong>Lookahead again:</strong> each card's own top 3 purchases were 12.7% fraud, about 40 times the
+                rest. But "one of the card's 3 biggest over six months" needs the future. The live version, "bigger than
+                anything the card has bought so far", was 5.1% fraud, or 7.5% once the card had 30 or more earlier
+                purchases. Most of the 12.7% came from seeing the future.
             </div>
         </article>
         </div>
