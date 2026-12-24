@@ -224,7 +224,9 @@ print(later["amt_band"].value_counts(normalize=True))</code></pre>
             <ul>
                 <li>Test a sequence rule: a purchase under $50 followed by a large purchase on the same card within a
                     short time. This needs each card's previous purchase next to the current one, which is the next
-                    Pandas topic (<code>groupby</code> with <code>shift</code>).</li>
+                    Pandas topic (<code>groupby</code> with <code>shift</code>).
+                    <strong>Tested in Session 3: it didn't work.</strong> It halved precision, from 11.5% to 5.2%
+                    (<a href="pandas.html#group-tricks">details in the Pandas guide</a>).</li>
                 <li>Repeat the first-fraud comparison on the earlier file, to see whether the pattern holds in another
                     period.</li>
             </ul>
