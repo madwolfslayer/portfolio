@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Project 6: Is 30 Minutes the Right Speed Limit? | Dhruv Sharma</title>
+        <meta name="description" content="Case study: tuning a velocity rule on 555,719 simulated card transactions. Measuring speed against each card's own normal pace raised precision from 28% to 34% with 388 fewer alerts.">
+        <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/project6.html">
+
+        <meta property="og:type" content="article">
+        <meta property="og:site_name" content="Dhruv Sharma">
+        <meta property="og:title" content="Project 6: Is 30 Minutes the Right Speed Limit? | Dhruv Sharma">
+        <meta property="og:description" content="Case study: tuning a velocity rule on 555,719 simulated card transactions. Measuring speed against each card's own normal pace raised precision from 28% to 34% with 388 fewer alerts.">
+        <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/project6.html">
+        <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Project 6: Is 30 Minutes the Right Speed Limit? | Dhruv Sharma">
+        <meta name="twitter:description" content="Case study: tuning a velocity rule on 555,719 simulated card transactions. Measuring speed against each card's own normal pace raised precision from 28% to 34% with 388 fewer alerts.">
+        <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+
+        <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="style.css?v=2026-12-22">
+        <script src="site.js?v=2026-12-22" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-nav">
+            <a class="brand" href="index.html">
+                <svg class="brand-mark" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><rect x="4" y="0" width="7" height="6" rx="1.5"/><rect x="15" y="0" width="7" height="6" rx="1.5"/><rect x="0" y="4" width="26" height="18" rx="3"/></svg>
+                Dhruv Sharma
+            </a>
+            <nav aria-label="Main">
+                <a href="projects.html" aria-current="page">Projects</a>
+                <a href="lessons.html">Learning Log</a>
+                <a href="pandas.html">Pandas</a>
+                <a href="practice.html">Practice</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <main id="main">
+        <section class="band page-head page-head-wide">
+            <div class="wrap studs">
+                <span class="card-label">Case study &middot; Project 6</span>
+                <h1>Project 6: Is 30 Minutes the Right Speed Limit?</h1>
+                <p class="tagline">Tuning a velocity rule: the time window is a trade-off, and "fast for this card" beats any single cutoff</p>
+            </div>
+        </section>
+
+        <div class="read read-wide">
+        <div class="case-layout">
+
+        <aside class="glance" aria-labelledby="glance-title">
+            <h2 id="glance-title">At a glance</h2>
+            <dl>
+                <div><dt>Question</dt><dd>Was 30 minutes the right window for Project 3's velocity rule, and should "fast" depend on the card?</dd></div>
+                <div><dt>Data</dt><dd>555,719 simulated card transactions, June to December 2020, on 924 cards, with 2,145 frauds</dd></div>
+                <div><dt>Method</dt><dd>Fraud rate by time-gap decile, four windows compared, then speed measured against each card's own median gap</dd></div>
+                <div><dt>Decision</dt><dd>Measure speed against the card's own normal pace instead of one window for every card</dd></div>
+                <div><dt>Tools</dt><dd class="chips"><span class="chip">Python</span><span class="chip">Pandas</span></dd></div>
+            </dl>
+        </aside>
+
+        <div class="case-body">
+
+        <div class="stats">
+            <div class="stat stat-hot brick-red">
+                <span class="stat-value">28% &rarr; 34%</span>
+                <span class="stat-label">precision: one 30-minute window vs speed measured against each card's normal</span>
+            </div>
+            <div class="stat brick-yellow">
+                <span class="stat-value">388</span>
+                <span class="stat-label">fewer alerts, for 34 fewer frauds caught</span>
+            </div>
+            <div class="stat brick-blue">
+                <span class="stat-value">10%</span>
+                <span class="stat-label">hit rate of the extra alerts when the window grows from 60 to 120 minutes</span>
+            </div>
+        </div>
+
+        <section aria-labelledby="step-1">
+            <span class="step-label">Step 1</span>
+            <h2 id="step-1">The clue: the problem</h2>
+            <p>
+                In <a href="project3.html">Project 3</a> I tested a
+                <span class="term-wrap"><a class="term" href="glossary.html#velocity-check" aria-describedby="tip-velocity-check">velocity rule</a><span class="term-tip" role="tooltip" id="tip-velocity-check">A rule on how often or how fast something happens, such as purchases per card per hour.</span></span>:
+                a purchase of $300 or more within 30 minutes of the card's previous purchase. It flagged 1,596 purchases
+                at 28.2% precision. But I picked 30 minutes as a guess, and it was the same 30 minutes for every card.
+            </p>
+            <p>
+                Two questions followed. Where does the time since the last purchase actually start to matter? And
+                should "fast" mean fast for this particular card? A card used every two hours and a card used every
+                two days have very different normal paces.
+            </p>
+        </section>
+
+        <section aria-labelledby="step-2">
+            <span class="step-label">Step 2</span>
+            <h2 id="step-2">The pieces: the data</h2>
+            <p>
+                I used the later file of the public, simulated Kaggle dataset: 555,719 purchases on 924 cards, with
+                2,145 frauds. For each purchase I measured the minutes since the same card's previous purchase. The
+                924 first purchases have no gap. I then split the gaps into ten groups of equal size with
+                <code>pd.qcut</code>, so the data, not my guess, would show where the risk sits.
+            </p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Gap decile</th>
+                        <th scope="col">Time since the previous purchase</th>
+                        <th scope="col">Fraud rate</th>
+                        <th scope="col">Frauds</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="highlight"><td>0 (fastest)</td><td>0 to 29 minutes</td><td>1.10%</td><td>611</td></tr>
+                    <tr><td>1</td><td>29 to 64 minutes</td><td>0.63%</td><td>347</td></tr>
+                    <tr><td>2</td><td>64 to 107 minutes</td><td>0.39%</td><td>218</td></tr>
+                    <tr><td>3 to 6</td><td>1.8 to 7.7 hours</td><td>0.15% to 0.23%</td><td>423</td></tr>
+                    <tr><td>7</td><td>7.7 to 11.4 hours</td><td>0.20%</td><td>111</td></tr>
+                    <tr><td>8</td><td>11.4 to 18.4 hours</td><td>0.32%</td><td>178</td></tr>
+                    <tr class="highlight"><td>9 (slowest)</td><td>18.4 hours to 13 days</td><td>0.43%</td><td>237</td></tr>
+                </tbody>
+            </table></div>
+            <ul>
+                <li><strong>The fastest tenth is the riskiest</strong>, at about three times the overall fraud rate. Its
+                    upper edge is 28.75 minutes, so the 30 minutes I'd guessed in Project 3 sits almost exactly on the
+                    data's own boundary.</li>
+                <li><strong>The risk comes back at the slow end.</strong> Cards that had been quiet for 18 hours or more
+                    are the second-riskiest group, which looks like a dormant card being used again. A speed limit only
+                    looks at one end of this pattern.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="step-3">
+            <span class="step-label">Step 3</span>
+            <h2 id="step-3">Assembly: the method</h2>
+<pre><code># Minutes since the same card's previous purchase
+fraud_data = fraud_data.sort_values(["cc_num", "trans_date_trans_time"])
+fraud_data["prev_time"] = fraud_data.groupby("cc_num")["trans_date_trans_time"].shift()
+fraud_data["mins_since_prev"] = (
+    fraud_data["trans_date_trans_time"] - fraud_data["prev_time"]
+).dt.total_seconds() / 60
+
+# One rule, four windows
+for w in [10, 30, 60, 120]:
+    rule = (fraud_data["amt"] &gt;= 300) &amp; (fraud_data["mins_since_prev"] &lt;= w)
+    ...  # alerts, precision, recall
+
+# Fast for THIS card: compare the gap with the card's own median gap
+fraud_data["card_gap_median"] = fraud_data.groupby("cc_num")["mins_since_prev"].transform("median")
+fraud_data["gap_ratio"] = fraud_data["mins_since_prev"] / fraud_data["card_gap_median"]
+rule = (fraud_data["amt"] &gt;= 300) &amp; (fraud_data["gap_ratio"] &lt; 0.1)</code></pre>
+            <div class="callout">
+                <strong>Bug I hit:</strong> my first loop used <code>&gt;= w</code> instead of <code>&lt;= w</code>,
+                so it flagged big purchases after a long pause, the opposite of a speed limit. Two things gave it away:
+                the 30-minute line didn't match Project 3's 1,596 alerts, and the alerts went down as the window grew,
+                which a "within" rule can never do.
+            </div>
+        </section>
+
+        <section aria-labelledby="step-4">
+            <span class="step-label">Step 4</span>
+            <h2 id="step-4">The picture: results and findings</h2>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">$300 or more, and&hellip;</th>
+                        <th scope="col">Alerts</th>
+                        <th scope="col">Frauds caught</th>
+                        <th scope="col">Precision</th>
+                        <th scope="col">Recall</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>within 10 minutes</td><td>582</td><td>192</td><td>33.0%</td><td>9.0%</td></tr>
+                    <tr><td>within 30 minutes (Project 3)</td><td>1,596</td><td>450</td><td>28.2%</td><td>21.0%</td></tr>
+                    <tr><td>within 60 minutes</td><td>2,796</td><td>657</td><td>23.5%</td><td>30.6%</td></tr>
+                    <tr><td>within 120 minutes</td><td>4,489</td><td>830</td><td>18.5%</td><td>38.7%</td></tr>
+                    <tr class="highlight"><td>10&times; faster than the card's own median gap</td><td>1,208</td><td>416</td><td>34.4%</td><td>19.4%</td></tr>
+                </tbody>
+            </table></div>
+            <ul>
+                <li><strong>A wider window is a trade-off.</strong> Every step out catches more fraud at a lower hit
+                    rate.</li>
+                <li><strong>The extra alerts tell you where to stop.</strong> Going from 10 to 30 minutes adds alerts
+                    that are 25% fraud; 30 to 60 minutes adds alerts at 17%; 60 to 120 minutes adds alerts at only 10%,
+                    below the plain $300 rule's 11.5%. The total precision at 120 minutes still looks fine, because the
+                    good early alerts hide the weak new ones.</li>
+                <li><strong>"Fast for this card" wins.</strong> Compared with the 30-minute window it raises precision
+                    from 28.2% to 34.4%, with 388 fewer alerts and only 34 fewer frauds. The alerts it drops were only 9%
+                    fraud, mostly busy cards for which 30 minutes is a normal pace. It also beats the strict 10-minute
+                    window on precision while catching more than twice the fraud.</li>
+            </ul>
+            <div class="callout callout-insight">
+                <strong>Could a live system use this?</strong> The time since the last purchase, yes: that purchase has
+                already happened. But the card's median gap above uses its whole six months, which is
+                <span class="term-wrap"><a class="term" href="glossary.html#lookahead" aria-describedby="tip-lookahead">lookahead</a><span class="term-tip" role="tooltip" id="tip-lookahead">Using information that wouldn't have been known at the moment of the decision.</span></span>.
+                Rebuilt from each card's earlier gaps only, the rule had 1,297 alerts, 452 frauds caught, 34.8%
+                precision and 21.1% recall. The result holds, because a card's normal pace settles quickly.
+            </div>
+        </section>
+
+        <section aria-labelledby="step-5">
+            <span class="step-label">Step 5</span>
+            <h2 id="step-5">Why it matters: business impact</h2>
+            <ul>
+                <li><strong>Judge a wider window by its extra alerts, not its total.</strong> For a single window,
+                    30 to 60 minutes is the sensible range here. Past 60 minutes the new alerts are weaker than a plain
+                    amount rule. The exact choice depends on how many alerts the team can review.</li>
+                <li><strong>Compare each card with itself.</strong> The same idea worked for amounts in the
+                    <a href="pandas.html#group-tricks">Pandas guide</a>, and it works for speed: fewer alerts and a
+                    better hit rate than one cutoff for everybody.</li>
+            </ul>
+            <div class="callout">
+                <strong>Cautions:</strong> the data is simulated and covers six months. The 0.1 ratio was picked, not
+                tuned, and the results haven't been checked on the earlier file yet.
+            </div>
+        </section>
+
+        <section aria-labelledby="next-build">
+            <span class="step-label">Next build</span>
+            <h2 id="next-build">What I'd do next</h2>
+            <ul>
+                <li>Try ratios other than 0.1, and check the result on the earlier file.</li>
+                <li>Count purchases per card in the last hour instead of looking only at the previous one. That's the
+                    next Pandas topic: time series and rolling windows.</li>
+                <li>Look at the dormant-card end of the pattern: a large purchase after a long quiet spell.</li>
+            </ul>
+        </section>
+
+        </div>
+        </div>
+        </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built by hand with HTML and CSS while learning to code.</span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
+    </body>
+</html>
