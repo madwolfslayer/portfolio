@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Project 7: How Much Has This Card Spent in the Last 24 Hours? | Dhruv Sharma</title>
+        <meta name="description" content="Case study: adding a 24-hour spend window to a night-time fraud rule on 555,719 simulated card transactions. Precision rose from 33% to 57% while still catching half of all fraud, and the result held on a second file.">
+        <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/project7.html">
+
+        <meta property="og:type" content="article">
+        <meta property="og:site_name" content="Dhruv Sharma">
+        <meta property="og:title" content="Project 7: How Much Has This Card Spent in the Last 24 Hours? | Dhruv Sharma">
+        <meta property="og:description" content="Case study: adding a 24-hour spend window to a night-time fraud rule on 555,719 simulated card transactions. Precision rose from 33% to 57% while still catching half of all fraud, and the result held on a second file.">
+        <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/project7.html">
+        <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Project 7: How Much Has This Card Spent in the Last 24 Hours? | Dhruv Sharma">
+        <meta name="twitter:description" content="Case study: adding a 24-hour spend window to a night-time fraud rule on 555,719 simulated card transactions. Precision rose from 33% to 57% while still catching half of all fraud, and the result held on a second file.">
+        <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+
+        <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="style.css?v=2026-12-22">
+        <script src="site.js?v=2026-12-22" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-nav">
+            <a class="brand" href="index.html">
+                <svg class="brand-mark" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><rect x="4" y="0" width="7" height="6" rx="1.5"/><rect x="15" y="0" width="7" height="6" rx="1.5"/><rect x="0" y="4" width="26" height="18" rx="3"/></svg>
+                Dhruv Sharma
+            </a>
+            <nav aria-label="Main">
+                <a href="projects.html" aria-current="page">Projects</a>
+                <a href="lessons.html">Learning Log</a>
+                <a href="pandas.html">Pandas</a>
+                <a href="practice.html">Practice</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <main id="main">
+        <section class="band page-head page-head-wide">
+            <div class="wrap studs">
+                <span class="card-label">Case study &middot; Project 7</span>
+                <h1>Project 7: How Much Has This Card Spent in the Last 24 Hours?</h1>
+                <p class="tagline">Adding a 24-hour spend window to my night-time rule: much sharper alerts, half of all fraud still caught</p>
+            </div>
+        </section>
+
+        <div class="read read-wide">
+        <div class="case-layout">
+
+        <aside class="glance" aria-labelledby="glance-title">
+            <h2 id="glance-title">At a glance</h2>
+            <dl>
+                <div><dt>Question</dt><dd>Can a card's total spend over the last 24 hours make my earlier fraud rules sharper?</dd></div>
+                <div><dt>Data</dt><dd>555,719 simulated card transactions, June to December 2020, on 924 cards, with 2,145 frauds; checked again on an earlier file of 1,296,675</dd></div>
+                <div><dt>Method</dt><dd>A rolling 24-hour spend per card, a threshold sweep, and every rule from Projects 1 to 7 rebuilt and compared on the same data</dd></div>
+                <div><dt>Decision</dt><dd>Add "24-hour spend of $1,000 or more" to the night-time rule</dd></div>
+                <div><dt>Tools</dt><dd class="chips"><span class="chip">Python</span><span class="chip">Pandas</span></dd></div>
+            </dl>
+        </aside>
+
+        <div class="case-body">
+
+        <div class="stats">
+            <div class="stat stat-hot brick-red">
+                <span class="stat-value">33% &rarr; 57%</span>
+                <span class="stat-label">precision: the night-time rule before and after adding 24-hour spend</span>
+            </div>
+            <div class="stat brick-yellow">
+                <span class="stat-value">761</span>
+                <span class="stat-label">fewer alerts than my best earlier rule, for 65 fewer frauds caught</span>
+            </div>
+            <div class="stat brick-blue">
+                <span class="stat-value">69%</span>
+                <span class="stat-label">precision on an earlier file the thresholds were never chosen on</span>
+            </div>
+        </div>
+
+        <section aria-labelledby="step-1">
+            <span class="step-label">Step 1</span>
+            <h2 id="step-1">The clue: the problem</h2>
+            <p>
+                <a href="project6.html">Project 6</a> looked only at the gap since a card's previous purchase. Its next
+                build was a real
+                <span class="term-wrap"><a class="term" href="glossary.html#velocity-check" aria-describedby="tip-velocity-check">velocity count</a><span class="term-tip" role="tooltip" id="tip-velocity-check">A rule on how often or how fast something happens, such as purchases per card per hour.</span></span>:
+                everything the card did in a recent window.
+            </p>
+            <p>
+                While learning rolling windows in my <a href="pandas.html#time-series">Pandas guide</a>, I found the
+                strongest single signal so far: cards that had spent more than $2,000 in the last 24 hours were 20.9%
+                fraud, and held 59% of all the fraud in 1.1% of the purchases. The question was whether that signal
+                could make my earlier rules better, or only look good on its own.
+            </p>
+        </section>
+
+        <section aria-labelledby="step-2">
+            <span class="step-label">Step 2</span>
+            <h2 id="step-2">The pieces: the data</h2>
+            <p>
+                I used the later file of the public, simulated Kaggle dataset: 555,719 purchases on 924 cards, with 2,145
+                frauds. For every purchase I added up the amounts the same card had spent in the 24 hours up to and
+                including that purchase.
+            </p>
+            <ul>
+                <li><strong>A live system could compute it.</strong> The window only looks back at the card's own recent
+                    purchases, so nothing from the future leaks in.</li>
+                <li><strong>It isn't just one big purchase.</strong> Counting only the 24 hours before each purchase gave
+                    almost the same result (20.5% fraud above $2,000), and no fraud in this file is above $1,321. These
+                    are runs of purchases adding up.</li>
+                <li><strong>The last nine days have no fraud labels.</strong> The last fraud in the file is on
+                    22 December, which I checked separately in Step 5.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="step-3">
+            <span class="step-label">Step 3</span>
+            <h2 id="step-3">Assembly: the method</h2>
+<pre><code># 24-hour spend per card (sort first: .values pastes numbers in by position)
+fraud_data = fraud_data.sort_values(["cc_num", "trans_date_trans_time"])
+g = fraud_data.set_index("trans_date_trans_time").groupby("cc_num")["amt"]
+fraud_data["spend_24h"] = g.rolling("24h").sum().values
+
+# Every rule as a True/False column, then one loop builds the leaderboard
+night = fraud_data["trans_date_trans_time"].dt.hour.isin([22, 23, 0, 1, 2, 3])
+rules = {
+    "P1: night + amt &gt; 300": night &amp; (fraud_data["amt"] &gt; 300),
+    "P7: night + amt &gt; 300 + 24h &gt;= 1000": night &amp; (fraud_data["amt"] &gt; 300) &amp; (fraud_data["spend_24h"] &gt;= 1000),
+    ...  # seven rules in all
+}
+all_frauds = fraud_data["is_fraud"].sum()
+rows = []
+for name, flag in rules.items():
+    caught = (flag &amp; (fraud_data["is_fraud"] == 1)).sum()
+    rows.append({"rule": name, "alerts": flag.sum(), "frauds": caught,
+                 "precision": caught / flag.sum(), "recall": caught / all_frauds})
+board = pd.DataFrame(rows).sort_values("precision", ascending=False)</code></pre>
+            <div class="callout">
+                <strong>Bug I hit:</strong> my first version sorted the table after the rolling step, so each card's
+                spend landed on other cards' rows. The maximum still matched what I expected, because the largest number
+                was still in the column. A check on one card gave it away: its first purchase of $124.66 showed a 24-hour
+                spend of $90.90, which is impossible when the window includes the purchase itself.
+            </div>
+        </section>
+
+        <section aria-labelledby="step-4">
+            <span class="step-label">Step 4</span>
+            <h2 id="step-4">The picture: results and findings</h2>
+            <p>
+                On its own, the 24-hour spend wasn't a good rule. Above $2,000 it had 20.9% precision and 59.0% recall:
+                at similar recall, less precise than the night-time rule from <a href="project1.html">Project 1</a>,
+                with almost twice the alerts. Combined with the size of the purchase, it changed completely.
+            </p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">24-hour spend at least</th>
+                        <th scope="col">Spend alone: precision / recall</th>
+                        <th scope="col">And this purchase is $300+: precision / recall</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>$1,500</td><td>11.8% / 69.7%</td><td>41.8% / 50.2%</td></tr>
+                    <tr class="highlight"><td>$2,000</td><td>20.9% / 59.0%</td><td>56.6% / 42.8%</td></tr>
+                    <tr><td>$2,500</td><td>29.3% / 46.2%</td><td>65.2% / 34.0%</td></tr>
+                </tbody>
+            </table></div>
+            <p>
+                Then I rebuilt every rule from my earlier projects in the same file, on the same data, and ranked them.
+                All of them matched their published numbers.
+            </p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Rule</th>
+                        <th scope="col">Alerts</th>
+                        <th scope="col">Frauds caught</th>
+                        <th scope="col">Precision</th>
+                        <th scope="col">Recall</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><a href="project3.html">P3</a>: night + over $300 + within 30 minutes</td><td>689</td><td>447</td><td>64.9%</td><td>20.8%</td></tr>
+                    <tr class="highlight"><td>P7: night + over $300 + 24-hour spend $1,000+</td><td>1,876</td><td>1,065</td><td>56.8%</td><td>49.7%</td></tr>
+                    <tr><td>P7: 24-hour spend $2,000+ and $300+</td><td>1,620</td><td>917</td><td>56.6%</td><td>42.8%</td></tr>
+                    <tr><td><a href="project2.html">P2</a>: night + over $300 + four categories</td><td>2,637</td><td>1,130</td><td>42.9%</td><td>52.7%</td></tr>
+                    <tr><td><a href="project6.html">P6</a>: $300+ and 10&times; faster than the card's normal</td><td>1,208</td><td>416</td><td>34.4%</td><td>19.4%</td></tr>
+                    <tr><td><a href="project1.html">P1</a>: night + over $300</td><td>3,600</td><td>1,200</td><td>33.3%</td><td>55.9%</td></tr>
+                    <tr><td>Baseline: $300 or more</td><td>12,148</td><td>1,399</td><td>11.5%</td><td>65.2%</td></tr>
+                </tbody>
+            </table></div>
+            <ul>
+                <li><strong>No single column picks the winner.</strong> Sorted by precision, Project 3 wins but misses
+                    four in five frauds. Sorted by recall, the baseline wins but nine in ten of its alerts are good
+                    customers.</li>
+                <li><strong>The new rule is the best balance.</strong> Against Project 2, my best rule before this one, it
+                    has 761 fewer alerts, catches only 65 fewer frauds, and raises precision by 14 points.</li>
+                <li><strong>The alerts it drops were weak.</strong> Compared with Project 1, it removes 1,724 alerts that
+                    were only 7.8% fraud, worse than the plain $300 rule.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="step-5">
+            <span class="step-label">Step 5</span>
+            <h2 id="step-5">Why it matters: business impact</h2>
+            <ul>
+                <li><strong>Add 24-hour spend to the night-time rule.</strong> About four in seven alerts are fraud, and
+                    it still catches half of all fraud. Project 3's speed rule can sit on top of it as a priority queue
+                    for the analysts, as Project 3 suggested. The final threshold depends on how many alerts the team can
+                    review each day.</li>
+                <li><strong>Combining signals beats tuning one.</strong> Spend alone and size alone each flag plenty of
+                    good customers. Together they describe a card being drained quickly.</li>
+            </ul>
+            <p>Two checks before trusting it:</p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Rule</th>
+                        <th scope="col">This file</th>
+                        <th scope="col">Purchases up to 22 Dec only</th>
+                        <th scope="col">Earlier file, never used to pick thresholds</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>P1: night + over $300</td><td>33.3% / 55.9%</td><td>34.9% / 55.9%</td><td>42.3% / 55.2%</td></tr>
+                    <tr><td>P2: + four categories</td><td>42.9% / 52.7%</td><td>44.5% / 52.7%</td><td>52.9% / 51.7%</td></tr>
+                    <tr class="highlight"><td>P7: + 24-hour spend $1,000+</td><td>56.8% / 49.7%</td><td>58.7% / 49.7%</td><td>69.0% / 48.1%</td></tr>
+                </tbody>
+            </table></div>
+            <ul>
+                <li><strong>Label delay:</strong> purchases after 22 December have no
+                    <span class="term-wrap"><a class="term" href="glossary.html#label-delay" aria-describedby="tip-label-delay">fraud labels yet</a><span class="term-tip" role="tooltip" id="tip-label-delay">Fraud is usually confirmed days or weeks after the purchase, so recent data looks cleaner than it is.</span></span>,
+                    so any alert there counts as false. Leaving them out raised every rule by 1 to 2 points and didn't
+                    change the order.</li>
+                <li><strong>Data the rule had never seen:</strong> I picked the thresholds by looking at this file, which
+                    flatters them. On the earlier file (January 2019 to June 2020, 1,296,675 purchases), with nothing
+                    changed, every rule scores higher because that file has more fraud (0.58% of purchases against
+                    0.39%), but the order is the same and the new rule still leads Project 2 by about 16 points.
+                    Testing on
+                    <span class="term-wrap"><a class="term" href="glossary.html#held-out-data" aria-describedby="tip-held-out-data">held-out data</a><span class="term-tip" role="tooltip" id="tip-held-out-data">Data kept aside and never used to build or tune a rule, so it can test the rule fairly.</span></span>
+                    is the fair test.</li>
+            </ul>
+            <div class="callout">
+                <strong>Cautions:</strong> the data is simulated. The $1,000 and $2,000 cutoffs were picked by hand, not
+                tuned, and real fraud labels arrive late, so a new rule should be judged only once its labels have had
+                time to arrive.
+            </div>
+        </section>
+
+        <section aria-labelledby="next-build">
+            <span class="step-label">Next build</span>
+            <h2 id="next-build">What I'd do next</h2>
+            <ul>
+                <li>Try other windows, such as 1 hour and 7 days, and combine spend with the purchase count.</li>
+                <li>Look at the 24-hour rule's alerts by day, to see how many an analyst team would face on a busy day.</li>
+                <li>Later in my learning plan: combine night, amount, speed and 24-hour spend into one model score
+                    instead of hand-picked cutoffs.</li>
+            </ul>
+        </section>
+
+        </div>
+        </div>
+        </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built by hand with HTML and CSS while learning to code.</span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
+    </body>
+</html>
