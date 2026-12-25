@@ -180,6 +180,20 @@
             </div>
         </section>
 
+        <!-- ================= H ================= -->
+        <section class="letter-group">
+            <h2>H</h2>
+            <div class="term-list">
+                <article class="term-entry brick-blue" id="held-out-data">
+                    <span class="card-label">Data</span>
+                    <h3>Held-out data <span class="term-expand">&ndash; also called a test set</span></h3>
+                    <p class="term-def">Data kept aside and never used to build or tune a rule or model, so it can give a fair test of how well it works.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> a threshold picked by looking at the same data it is measured on will look better than it really is. Checking it on data it has never seen shows whether it will hold up in production.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="project7.html#step-5">Project 7, Step 5</a></p>
+                </article>
+            </div>
+        </section>
+
         <!-- ================= I ================= -->
         <section class="letter-group">
             <h2>I</h2>
@@ -198,6 +212,14 @@
         <section class="letter-group">
             <h2>L</h2>
             <div class="term-list">
+                <article class="term-entry brick-yellow" id="label-delay">
+                    <span class="card-label">Data</span>
+                    <h3>Label delay <span class="term-expand">&ndash; also called label maturity</span></h3>
+                    <p class="term-def">The time between a purchase and the moment it is confirmed as fraud, often days or weeks later, when the customer disputes the charge.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> the most recent purchases always look cleaner than they are, so a rule measured too soon looks worse, and a period with missing labels looks safer. Teams wait for labels to arrive before judging a rule.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="pandas.html#time-series">Pandas guide: time series</a>, <a href="project7.html#step-5">Project 7, Step 5</a></p>
+                </article>
+
                 <article class="term-entry brick-blue" id="logistic-regression">
                     <span class="card-label">Models</span>
                     <h3>Logistic regression</h3>
@@ -356,7 +378,7 @@
                     <h3>Velocity check</h3>
                     <p class="term-def">A rule that counts how often something happens in a short time, such as purchases per card per hour or new accounts per device per day.</p>
                     <p class="term-why"><strong>Why it matters in fraud:</strong> fraud often comes in bursts, as in card testing, and velocity checks catch patterns that a rule looking at one transaction at a time would miss.</p>
-                    <p class="term-used"><strong>Used in:</strong> <a href="project3.html#step-1">Project 3, Step 1</a>, <a href="pandas.html#window-functions">Pandas guide: window functions</a>, <a href="project6.html">Project 6</a></p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="project3.html#step-1">Project 3, Step 1</a>, <a href="pandas.html#window-functions">Pandas guide: window functions</a>, <a href="project6.html">Project 6</a>, <a href="project7.html#step-1">Project 7, Step 1</a></p>
                 </article>
 
                 <article class="term-entry brick-red" id="vishing">

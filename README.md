@@ -25,6 +25,7 @@ link is relative.
 | `project4.html` | Case study: joining card details to transactions (gender, new cards, age) |
 | `project5.html` | Case study: card testing, comparing each card's first fraud with the ones after it |
 | `project6.html` | Case study: tuning a velocity rule, one time window vs each card's own pace |
+| `project7.html` | Case study: a 24-hour spend window per card, and a leaderboard of every rule |
 | `pandas.html` | Pandas guide: one topic per article, mapped from SQL |
 | `practice.html` | SQL to Pandas practice questions, plus SQL questions solved live on YouTube |
 | `lessons.html` | Learning log: Python basics through fraud examples |
@@ -34,6 +35,7 @@ link is relative.
 | `Dhruv_Sharma_Resume.pdf` | Resume for the Connect download button (city and LinkedIn only; no street address, phone or email) |
 | `hero-beach.jpg` | Home page hero background photo (cropped, no location data) |
 | `precision_recall_tradeoff.png` | Project 1 chart, produced by `Project 1.py` (kept outside this repo) |
+| `daily_frauds.png` | Pandas guide chart: frauds per day with a 7-day average, made with Matplotlib from Session 4's daily table |
 | `og-image.png` | 1200x630 preview image used when a page is shared on LinkedIn and other sites |
 | `apple-touch-icon.png` | Icon used when the site is saved to a phone's home screen |
 

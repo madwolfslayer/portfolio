@@ -66,6 +66,7 @@
 <li><a href="#merge-concat">Merge and concat: joining cards to transactions</a></li>
 <li><a href="#cleaning-data">Cleaning data: blanks, messy text and your own logic</a></li>
 <li><a href="#group-tricks">Comparing each card with itself: transform, shift, rank and qcut</a></li>
+<li><a href="#time-series">Time series: dates, daily trends and rolling windows</a></li>
         </ol>
 
         <!-- ================= GROUPBY + AGG ================= -->
@@ -960,6 +961,161 @@ fraud_data.groupby("decile").agg(
                 rest. But "one of the card's 3 biggest over six months" needs the future. The live version, "bigger than
                 anything the card has bought so far", was 5.1% fraud, or 7.5% once the card had 30 or more earlier
                 purchases. Most of the 12.7% came from seeing the future.
+            </div>
+        </article>
+
+        <!-- ================= TIME SERIES ================= -->
+        <article class="lesson" id="time-series">
+            <span class="card-label">Pandas &middot; Time series</span>
+            <h2>Time series: dates, daily trends and rolling windows</h2>
+            <p>
+                Fraud happens in time: at certain hours, on certain days, in bursts. This session covered three tools for
+                that: pulling parts out of a date, summarizing by day or week, and windows that move along a card's
+                history. The last one produced the strongest signal I've found so far.
+            </p>
+
+            <div class="table-wrap"><table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>EXTRACT(DOW FROM t)</code></td><td><code>df["t"].dt.day_of_week</code> (Monday = 0)</td></tr>
+                    <tr><td><code>EXTRACT(MONTH FROM t)</code></td><td><code>df["t"].dt.month</code></td></tr>
+                    <tr><td><code>GROUP BY DATE_TRUNC('day', t)</code></td><td><code>df.set_index("t").resample("D")</code></td></tr>
+                    <tr><td><code>AVG(x) OVER (ORDER BY day ROWS 6 PRECEDING)</code></td><td><code>s.rolling(7).mean()</code></td></tr>
+                    <tr><td><code>SUM(amt) OVER (PARTITION BY cc_num ORDER BY t RANGE INTERVAL '24' HOUR PRECEDING)</code></td><td><code>df.set_index("t").groupby("cc_num")["amt"].rolling("24h").sum()</code></td></tr>
+                </tbody>
+            </table></div>
+
+            <h3>1. .dt: weekday, month and age</h3>
+            <span class="code-label">Pandas</span>
+<pre><code>fraud_data["weekday"]    = fraud_data["trans_date_trans_time"].dt.day_name()
+fraud_data["is_weekend"] = fraud_data["trans_date_trans_time"].dt.day_of_week.isin([5, 6])
+fraud_data["age"] = (fraud_data["trans_date_trans_time"] - fraud_data["dob"]).dt.days / 365.25
+
+fraud_data.groupby(fraud_data["trans_date_trans_time"].dt.month).agg(
+    purchases=("is_fraud", "count"),
+    fraud_rate=("is_fraud", "mean"),
+    frauds=("is_fraud", "sum"),
+)</code></pre>
+
+            <div class="callout">
+                <strong>A trap if you think in SQL:</strong> many databases number the days from Sunday = 0. Pandas starts
+                at Monday = 0, so Saturday and Sunday are 5 and 6.
+            </div>
+
+            <p>
+                Weekends turned out no riskier than weekdays (0.41% against 0.38%). Monday had the lowest fraud rate
+                (0.26%) and Thursday the highest (0.52%), but the number of frauds was similar every day, between 266 and
+                374. What changed was the amount of genuine shopping: Monday had more than twice Thursday's purchases.
+            </p>
+
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr><th scope="col">Month</th><th scope="col">Purchases</th><th scope="col">Fraud rate</th><th scope="col">Frauds</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>July</td><td>85,848</td><td>0.37%</td><td>321</td></tr>
+                    <tr><td>August</td><td>88,759</td><td>0.47%</td><td>415</td></tr>
+                    <tr><td>September</td><td>69,533</td><td>0.49%</td><td>340</td></tr>
+                    <tr><td>October</td><td>69,348</td><td>0.55%</td><td>384</td></tr>
+                    <tr><td>November</td><td>72,635</td><td>0.40%</td><td>294</td></tr>
+                    <tr class="highlight"><td>December</td><td>139,538</td><td>0.18%</td><td>258</td></tr>
+                </tbody>
+            </table></div>
+            <p>
+                December had twice the usual purchases but no more fraud, so its fraud rate looked like it had halved.
+                The holiday shopping diluted the fraud rather than reducing it. A dashboard showing only the rate would
+                suggest the fraud rules suddenly worked better. Showing counts next to rates prevents that. (Part of
+                December's drop has a second cause, which the next tool uncovered.)
+            </p>
+
+            <h3>2. resample: one row per day</h3>
+            <span class="code-label">Pandas</span>
+<pre><code>daily = fraud_data.set_index("trans_date_trans_time").resample("D").agg(
+    purchases=("is_fraud", "count"),
+    frauds=("is_fraud", "sum"),
+)
+daily["frauds_7d"] = daily["frauds"].rolling(7).mean()   # 7-day average
+daily.nlargest(5, "frauds")</code></pre>
+
+            <p>
+                <code>resample</code> is <code>groupby</code> for time, with one difference that matters for trends: it
+                creates every day, even empty ones. On a practice table with no purchases on 2 June,
+                <code>groupby</code> returned 3 days and quietly dropped 2 June, while <code>resample</code> returned 4,
+                with 2 June at zero. In SQL that takes a calendar table and a <code>LEFT JOIN</code>.
+            </p>
+
+            <figure>
+                <img src="daily_frauds.png" alt="Line chart of frauds per day from June to December 2020, with a 7-day average. Most days have 5 to 20 frauds, with spikes up to 40 on 4 October. From 23 December the line drops to zero, in a shaded area marked no fraud labels after 22 December." width="1036" height="460" loading="lazy">
+            </figure>
+
+            <ul>
+                <li><strong>Fraud comes in spikes.</strong> The busiest fraud day, 4 October, had 40 frauds against a
+                    median day of 10, yet only 2,788 purchases. None of the five worst fraud days was in December's
+                    busy shopping weeks. Busy shopping days aren't busy fraud days.</li>
+                <li><strong>Edge periods are partial.</strong> Weekly bins are labelled by their Sunday, so the last week
+                    (28 to 31 December) carries the label 3 January 2021, a date that isn't in the data. The first and
+                    last weeks looked like the quietest weeks only because they were incomplete.</li>
+            </ul>
+
+            <div class="callout callout-insight">
+                <strong>What the chart showed that the table didn't:</strong> the last fraud in the file is on
+                22 December. From 23 to 31 December there are 37,912 purchases and no frauds at all. Fraudsters didn't
+                stop for Christmas. In real life a bank learns about most fraud days or weeks later, when the customer
+                disputes a charge, so the newest purchases always look clean. That's
+                <span class="term-wrap"><a class="term" href="glossary.html#label-delay" aria-describedby="tip-label-delay">label delay</a><span class="term-tip" role="tooltip" id="tip-label-delay">Fraud is usually confirmed days or weeks after the purchase, so recent data looks cleaner than it is.</span></span>.
+                Splitting December, 1 to 22 December had a fraud rate of 0.25%, against 0.45% for July to November.
+                So the dilution was real, but about a quarter of the drop to 0.18% came from missing labels.
+            </div>
+
+            <h3>3. rolling: each card's last hour and last 24 hours</h3>
+            <span class="code-label">Pandas</span>
+<pre><code>fraud_data = fraud_data.sort_values(["cc_num", "trans_date_trans_time"])   # first!
+g = fraud_data.set_index("trans_date_trans_time").groupby("cc_num")["amt"]
+
+fraud_data["count_1h"]  = g.rolling("1h").count().values    # purchases in the last hour
+fraud_data["spend_24h"] = g.rolling("24h").sum().values     # amount spent in the last 24 hours</code></pre>
+
+            <p>
+                <code>rolling(7)</code> looks back 7 rows, which suits a daily table. <code>rolling("24h")</code> looks
+                back 24 hours of time, which suits purchases, because they don't arrive at regular times. Both windows end
+                at the current purchase and include it.
+            </p>
+
+            <div class="callout">
+                <strong>Bug I hit:</strong> I stored the sorted table under a different name, so the real table was never
+                sorted. <code>.values</code> pastes numbers in by position, so every card's counts landed on other cards'
+                rows. My check, "450,205 purchases have no other purchase in their hour", still passed, because shuffling
+                doesn't change a total. But the signal vanished: every group came out between 0.32% and 0.41%. A total
+                or a maximum can't catch rows in the wrong place. Only looking at specific rows can, and I now
+                spot-check one card by hand.
+            </div>
+
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr><th scope="col">Spend on the card in the last 24 hours</th><th scope="col">Purchases</th><th scope="col">Fraud rate</th><th scope="col">Frauds</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Up to $500</td><td>423,382</td><td>0.05%</td><td>222</td></tr>
+                    <tr><td>$500 &ndash; $1,000</td><td>97,655</td><td>0.22%</td><td>210</td></tr>
+                    <tr><td>$1,000 &ndash; $2,000</td><td>28,628</td><td>1.6%</td><td>448</td></tr>
+                    <tr class="highlight"><td>Over $2,000</td><td>6,054</td><td>20.9%</td><td>1,265</td></tr>
+                </tbody>
+            </table></div>
+            <p>
+                Cards that spent more than $2,000 in 24 hours hold 59% of all the fraud in 1.1% of the purchases.
+                Counting purchases was weaker: four or more in an hour was only 4.3% fraud, because genuine customers
+                often make several small purchases close together. Adding up the money is what separates them.
+            </p>
+
+            <div class="callout callout-insight">
+                <strong>Is it real, and could a live system use it?</strong> Because the window includes the current
+                purchase, one huge purchase could land in "over $2,000" on its own. Counting only the 24 hours before
+                each purchase gave almost the same result, 20.5%, and no fraud in this file is above $1,321, so these
+                are runs of purchases adding up. And unlike the whole-file medians in the previous article, the window
+                only looks back, so a live system could compute it at the moment of purchase. I turned it into a rule in
+                <a href="project7.html">Project 7</a>.
             </div>
         </article>
         </div>
