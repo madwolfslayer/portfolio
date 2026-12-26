@@ -724,3 +724,11 @@ a.term:hover { color: var(--blue); }
     .site-nav nav a { font-size: 0.85rem; }
 }
 .page-head-wide .wrap { max-width: 1180px; }
+
+/* Feedback line at the end of each case study */
+.feedback-note {
+    margin-top: var(--sp-2);
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+}
