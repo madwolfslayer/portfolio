@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Project 8: Where Does Each Fraud Rule Fail? | Dhruv Sharma</title>
+        <meta name="description" content="Case study: checking six fraud rules category by category on 555,719 simulated card transactions. Switching them off in two dead categories raised precision by 6 to 9 points for 1 to 2% of the fraud caught, and it held on a second file.">
+        <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/project8.html">
+
+        <meta property="og:type" content="article">
+        <meta property="og:site_name" content="Dhruv Sharma">
+        <meta property="og:title" content="Project 8: Where Does Each Fraud Rule Fail? | Dhruv Sharma">
+        <meta property="og:description" content="Case study: checking six fraud rules category by category on 555,719 simulated card transactions. Switching them off in two dead categories raised precision by 6 to 9 points for 1 to 2% of the fraud caught, and it held on a second file.">
+        <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/project8.html">
+        <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Project 8: Where Does Each Fraud Rule Fail? | Dhruv Sharma">
+        <meta name="twitter:description" content="Case study: checking six fraud rules category by category on 555,719 simulated card transactions. Switching them off in two dead categories raised precision by 6 to 9 points for 1 to 2% of the fraud caught, and it held on a second file.">
+        <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+
+        <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="style.css?v=2026-12-22">
+        <script src="site.js?v=2026-12-22" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-nav">
+            <a class="brand" href="index.html">
+                <svg class="brand-mark" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><rect x="4" y="0" width="7" height="6" rx="1.5"/><rect x="15" y="0" width="7" height="6" rx="1.5"/><rect x="0" y="4" width="26" height="18" rx="3"/></svg>
+                Dhruv Sharma
+            </a>
+            <nav aria-label="Main">
+                <a href="projects.html" aria-current="page">Projects</a>
+                <a href="lessons.html">Learning Log</a>
+                <a href="pandas.html">Pandas</a>
+                <a href="practice.html">Practice</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <main id="main">
+        <section class="band page-head page-head-wide">
+            <div class="wrap studs">
+                <span class="card-label">Case study &middot; Project 8</span>
+                <h1>Project 8: Where Does Each Fraud Rule Fail?</h1>
+                <p class="tagline">Checking every rule category by category, and switching it off where it never works</p>
+            </div>
+        </section>
+
+        <div class="read read-wide">
+        <div class="case-layout">
+
+        <aside class="glance" aria-labelledby="glance-title">
+            <h2 id="glance-title">At a glance</h2>
+            <dl>
+                <div><dt>Question</dt><dd>Do my fraud rules have categories where they fire a lot and catch almost nothing, and does switching them off there help?</dd></div>
+                <div><dt>Data</dt><dd>555,719 simulated card transactions with 2,145 frauds; checked again on an earlier file of 1,296,675</dd></div>
+                <div><dt>Method</dt><dd>Six rules plus a baseline, scored in each of 14 merchant categories; an exclusion list chosen on one file and tested on the other</dd></div>
+                <div><dt>Decision</dt><dd>Switch every rule off in two categories: travel and misc_pos</dd></div>
+                <div><dt>Tools</dt><dd class="chips"><span class="chip">Python</span><span class="chip">Pandas</span></dd></div>
+            </dl>
+        </aside>
+
+        <div class="case-body">
+
+        <div class="stats">
+            <div class="stat stat-hot brick-red">
+                <span class="stat-value">0</span>
+                <span class="stat-label">frauds caught in travel by any rule, against 2,214 alerts from the plain $300 rule alone</span>
+            </div>
+            <div class="stat brick-yellow">
+                <span class="stat-value">+6 to 9 pts</span>
+                <span class="stat-label">precision for every rule once travel and misc_pos are switched off</span>
+            </div>
+            <div class="stat brick-blue">
+                <span class="stat-value">64%</span>
+                <span class="stat-label">precision for my best rule with the exclusion, while still catching 49% of all fraud</span>
+            </div>
+        </div>
+
+        <section aria-labelledby="step-1">
+            <span class="step-label">Step 1</span>
+            <h2 id="step-1">The clue: the problem</h2>
+            <p>
+                While learning method chaining in my <a href="pandas.html#reshaping">Pandas guide</a>, I split the
+                night-time rule from <a href="project1.html">Project 1</a> by merchant category. Two categories stood out:
+                in travel it fired 349 times and caught nothing, and in misc_pos it fired 395 times for 15 frauds.
+                Switching the rule off in just those two raised its precision from 33.3% to 41.5% and lost only 15 frauds.
+            </p>
+            <p>
+                That raised a bigger question: is this true of every rule I've built, and does it still hold on data
+                the list was never chosen on?
+            </p>
+        </section>
+
+        <section aria-labelledby="step-2">
+            <span class="step-label">Step 2</span>
+            <h2 id="step-2">The pieces: the data</h2>
+            <p>
+                I used both files of the public, simulated Kaggle dataset. I built every column once, on each file, and
+                saved the results, so each later step starts in about a second instead of rebuilding 1.85 million rows.
+            </p>
+            <ul>
+                <li><strong>Choosing file:</strong> June to December 2020, 555,719 purchases, 2,145 frauds. The exclusion
+                    list was picked here.</li>
+                <li><strong>Checking file:</strong> January 2019 to June 2020, 1,296,675 purchases, 7,506 frauds. Nothing
+                    was re-chosen on it.</li>
+                <li><strong>The rules:</strong> the six from my
+                    <a href="project7.html#step-4">Project 7 leaderboard</a>, plus the plain "$300 or more" baseline.
+                    All of them matched their published numbers before I went on.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="step-3">
+            <span class="step-label">Step 3</span>
+            <h2 id="step-3">Assembly: the method</h2>
+<pre><code># One long table: one row per (rule, category), 7 x 14 = 98 rows
+pieces = []
+for name, flag in make_rules(test).items():
+    pieces.append(pd.DataFrame({"rule": name, "category": test["category"],
+                                "flag": flag, "hit": flag &amp; (test["is_fraud"] == 1)}))
+by_rule_cat = (
+    pd.concat(pieces)
+    .groupby(["rule", "category"])
+    .agg(alerts=("flag", "sum"), caught=("hit", "sum"))
+    .assign(precision=lambda d: d["caught"] / d["alerts"])
+)
+
+# The same numbers as a 14 x 7 grid, one column per rule, for reading
+precision_grid = by_rule_cat["precision"].unstack("rule")
+
+# A "dead" cell: at least 50 alerts and under 5% precision
+dead = by_rule_cat.query("alerts &gt;= 50 and precision &lt; 0.05")</code></pre>
+            <p>
+                The long table is the one to filter; the grid is the one to read. Both, and the two scoreboards below,
+                are built by functions, so the exact same code runs on both files.
+            </p>
+        </section>
+
+        <section aria-labelledby="step-4">
+            <span class="step-label">Step 4</span>
+            <h2 id="step-4">The picture: results and findings</h2>
+            <p>Precision by category, for the categories where the rules fire most (choosing file):</p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Category</th>
+                        <th scope="col">$300+</th>
+                        <th scope="col">P1</th>
+                        <th scope="col">P3</th>
+                        <th scope="col">P6</th>
+                        <th scope="col">P7a</th>
+                        <th scope="col">P7b</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="highlight"><td>travel</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td></tr>
+                    <tr class="highlight"><td>misc_pos</td><td>1.1%</td><td>3.8%</td><td>15.6%</td><td>5.5%</td><td>21.8%</td><td>13.2%</td></tr>
+                    <tr><td>shopping_net</td><td>18.4%</td><td>45.3%</td><td>72.0%</td><td>46.0%</td><td>66.0%</td><td>67.2%</td></tr>
+                    <tr><td>shopping_pos</td><td>8.0%</td><td>24.9%</td><td>58.2%</td><td>24.0%</td><td>38.5%</td><td>41.4%</td></tr>
+                    <tr><td>misc_net</td><td>15.4%</td><td>34.3%</td><td>72.5%</td><td>50.3%</td><td>80.1%</td><td>63.1%</td></tr>
+                    <tr><td>grocery_pos</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr>
+                    <tr><td>entertainment</td><td>13.5%</td><td>37.4%</td><td>70.3%</td><td>37.7%</td><td>85.7%</td><td>87.8%</td></tr>
+                </tbody>
+            </table></div>
+            <ul>
+                <li><strong>Travel is dead for every rule.</strong> All 40 travel frauds are between $1.78 and $11.83, so
+                    no rule with a $300 condition can ever catch one, while 2,214 travel purchases are $300 or more and
+                    none of them is fraud.</li>
+                <li><strong>misc_pos is weak for every rule.</strong> It is under 5% for the plain $300 rule and for
+                    Project 1, and under 22% for all of them.</li>
+                <li><strong>A second signal cleans up most categories, but not these two.</strong> In entertainment,
+                    Project 1 is 37% and the 24-hour spend rules are 86 to 88%. In travel, nothing helps.</li>
+            </ul>
+            <p>Every rule as it is, and with travel and misc_pos switched off (choosing file):</p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Rule</th>
+                        <th scope="col">Alerts</th>
+                        <th scope="col">Precision</th>
+                        <th scope="col">Recall</th>
+                        <th scope="col">Frauds lost</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><a href="project1.html">P1</a>: night + over $300</td><td>3,600 &rarr; 2,856</td><td>33.3% &rarr; 41.5%</td><td>55.9% &rarr; 55.2%</td><td>15</td></tr>
+                    <tr><td><a href="project3.html">P3</a>: + within 30 minutes</td><td>689 &rarr; 621</td><td>64.9% &rarr; 70.9%</td><td>20.8% &rarr; 20.5%</td><td>7</td></tr>
+                    <tr><td><a href="project6.html">P6</a>: $300+ and 10&times; faster than normal</td><td>1,208 &rarr; 950</td><td>34.4% &rarr; 43.2%</td><td>19.4% &rarr; 19.1%</td><td>6</td></tr>
+                    <tr><td><a href="project7.html">P7a</a>: 24-hour spend $2,000+ and $300+</td><td>1,620 &rarr; 1,393</td><td>56.6% &rarr; 65.0%</td><td>42.8% &rarr; 42.2%</td><td>12</td></tr>
+                    <tr class="highlight"><td><a href="project7.html">P7b</a>: night + over $300 + 24-hour spend $1,000+</td><td>1,876 &rarr; 1,636</td><td>56.8% &rarr; 64.2%</td><td>49.7% &rarr; 49.0%</td><td>15</td></tr>
+                </tbody>
+            </table></div>
+            <p>
+                <a href="project2.html">Project 2</a> doesn't change: it only ever fires in its own four categories.
+            </p>
+        </section>
+
+        <section aria-labelledby="step-5">
+            <span class="step-label">Step 5</span>
+            <h2 id="step-5">Why it matters: business impact</h2>
+            <p>The honest test: the same two categories, applied unchanged to the earlier file.</p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Rule</th>
+                        <th scope="col">Precision as is</th>
+                        <th scope="col">With the exclusion</th>
+                        <th scope="col">Recall as is &rarr; with it</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>P1</td><td>42.3%</td><td>51.5%</td><td>55.2% &rarr; 54.5%</td></tr>
+                    <tr><td>P3</td><td>76.3%</td><td>82.0%</td><td>20.1% &rarr; 19.9%</td></tr>
+                    <tr><td>P6</td><td>45.1%</td><td>55.3%</td><td>21.7% &rarr; 21.5%</td></tr>
+                    <tr><td>P7a</td><td>69.8%</td><td>76.9%</td><td>41.2% &rarr; 40.7%</td></tr>
+                    <tr class="highlight"><td>P7b</td><td>69.0%</td><td>75.8%</td><td>48.1% &rarr; 47.6%</td></tr>
+                </tbody>
+            </table></div>
+            <ul>
+                <li><strong>The list holds.</strong> Every rule gains 6 to 10 points of precision again (5.7 for P3), for
+                    1 to 1.5% of its frauds. Travel is again dead for every rule that fires there; its 116 frauds in that file are all $13.11 or less.</li>
+                <li><strong>The rule I'd take forward:</strong> Project 7's night + 24-hour spend rule, with travel and
+                    misc_pos excluded. About two in three alerts are fraud, and it still catches about half of all
+                    fraud.</li>
+                <li><strong>Exclusion list or inclusion list?</strong> Project 2 turned the rule on only in four
+                    categories. An exclusion list turns it off only where it fails, so a new category is covered by
+                    default instead of being ignored until someone adds it. The trade-off is that excluded categories
+                    need regular review, in case fraud moves into them.</li>
+            </ul>
+            <div class="callout">
+                <strong>Cautions:</strong> the data is simulated, and real travel fraud is not all under $13. Before
+                switching a rule off for a whole category in production, I'd check the fraud there in dollars as well as
+                counts, and whether another rule already covers it.
+            </div>
+        </section>
+
+        <section aria-labelledby="next-build">
+            <span class="step-label">Next build</span>
+            <h2 id="next-build">What I'd do next</h2>
+            <ul>
+                <li>Build a separate small-amount rule for travel, where all the fraud in this data sits.</li>
+                <li>Repeat the check by time of day as well as category, since grocery_pos fraud is also high in the
+                    evening, which a night-only rule misses.</li>
+                <li>Measure the dollars of fraud each exclusion gives up, not only the count.</li>
+            </ul>
+        </section>
+
+        </div>
+        </div>
+        </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built by hand with HTML and CSS while learning to code.</span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
+    </body>
+</html>

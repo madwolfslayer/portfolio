@@ -26,6 +26,7 @@ link is relative.
 | `project5.html` | Case study: card testing, comparing each card's first fraud with the ones after it |
 | `project6.html` | Case study: tuning a velocity rule, one time window vs each card's own pace |
 | `project7.html` | Case study: a 24-hour spend window per card, and a leaderboard of every rule |
+| `project8.html` | Case study: every rule scored by merchant category, and an exclusion list tested on a second file |
 | `pandas.html` | Pandas guide: one topic per article, mapped from SQL |
 | `practice.html` | SQL to Pandas practice questions, plus SQL questions solved live on YouTube |
 | `lessons.html` | Learning log: Python basics through fraud examples |

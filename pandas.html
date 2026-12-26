@@ -67,6 +67,7 @@
 <li><a href="#cleaning-data">Cleaning data: blanks, messy text and your own logic</a></li>
 <li><a href="#group-tricks">Comparing each card with itself: transform, shift, rank and qcut</a></li>
 <li><a href="#time-series">Time series: dates, daily trends and rolling windows</a></li>
+<li><a href="#reshaping">Reshaping, chaining and saving: long vs wide, one readable pipeline, files that remember</a></li>
         </ol>
 
         <!-- ================= GROUPBY + AGG ================= -->
@@ -1116,6 +1117,109 @@ fraud_data["spend_24h"] = g.rolling("24h").sum().values     # amount spent in th
                 are runs of purchases adding up. And unlike the whole-file medians in the previous article, the window
                 only looks back, so a live system could compute it at the moment of purchase. I turned it into a rule in
                 <a href="project7.html">Project 7</a>.
+            </div>
+        </article>
+
+        <!-- ================= RESHAPING, CHAINING, SAVING ================= -->
+        <article class="lesson" id="reshaping">
+            <span class="card-label">Pandas &middot; Reshaping</span>
+            <h2>Reshaping, chaining and saving: long vs wide, one readable pipeline, files that remember</h2>
+            <p>
+                The last Pandas session. Three skills that don't find fraud by themselves, but make every analysis
+                easier to read, to check and to reuse: changing a table's shape, writing an analysis top to bottom like
+                a SQL query, and saving results so the next script doesn't start from scratch.
+            </p>
+
+            <div class="table-wrap"><table class="mapping">
+                <thead>
+                    <tr><th>SQL</th><th>Pandas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>GROUP BY category, time_of_day</code></td><td><code>df.groupby(["category", "time_of_day"])</code>: a two-level index</td></tr>
+                    <tr><td><code>SUM(CASE WHEN time_of_day = 'night' THEN ... END)</code>, one column each</td><td><code>.unstack()</code> or <code>pivot_table()</code>: long to wide</td></tr>
+                    <tr><td><code>UNPIVOT</code></td><td><code>.melt()</code> or <code>.stack()</code>: wide to long</td></tr>
+                    <tr><td><code>WHERE amt &gt; 300 AND category = 'travel'</code></td><td><code>.query("amt &gt; 300 and category == 'travel'")</code></td></tr>
+                    <tr><td><code>CREATE TABLE result AS SELECT ...</code></td><td><code>df.to_parquet(path)</code> or <code>df.to_csv(path)</code></td></tr>
+                </tbody>
+            </table></div>
+
+            <h3>1. Long vs wide: the same numbers, two jobs</h3>
+            <span class="code-label">Pandas</span>
+<pre><code>cat_tod = fraud_data.groupby(["category", "time_of_day"], observed=True)["is_fraud"].mean()   # long: 49 rows
+cat_wide = cat_tod.unstack()                                                                   # wide: 14 x 4
+cat_tod.xs("night", level="time_of_day").sort_values(ascending=False).head(3)                  # top 3 at night</code></pre>
+            <p>
+                Splitting the day into four parts and every category into its own row put the whole story on one
+                screen: night is the riskiest part of the day for all 14 categories. The top four at night,
+                shopping_net (4.1%), misc_net, grocery_pos and shopping_pos, are exactly the four categories
+                <a href="project2.html">Project 2</a> found another way. A rule of thumb I took away: filter and group
+                long, present wide.
+            </p>
+            <div class="callout">
+                <strong>NaN is not 0:</strong> 14 categories &times; 4 parts of the day should be 56 cells, but only 49
+                exist. Seven pairs have no purchases at all, such as gas_transport in the evening, and come back as NaN.
+                For a rate that's the honest answer. Filling it with 0 would claim the pair was checked and was clean,
+                which is different from grocery_net in the afternoon: 3,269 purchases and genuinely no fraud. The
+                missing pairs also say something about the data: real customers do buy fuel in the evening, so this is
+                how the simulator assigns shopping hours.
+            </div>
+
+            <h3>2. query, assign and method chaining</h3>
+            <span class="code-label">Pandas</span>
+<pre><code>p1_by_cat = (
+    fraud_data
+    .assign(flag=lambda d: (d["time_of_day"] == "night") &amp; (d["amt"] &gt; 300),
+            caught=lambda d: d["flag"] &amp; (d["is_fraud"] == 1))
+    .groupby("category")
+    .agg(alerts=("flag", "sum"), caught=("caught", "sum"), frauds=("is_fraud", "sum"))
+    .assign(precision=lambda d: d["caught"] / d["alerts"],
+            recall=lambda d: d["caught"] / d["frauds"])
+    .sort_values("alerts", ascending=False)
+)</code></pre>
+            <p>
+                One expression, read top to bottom like SQL, with no in-between names. Most of my bugs in earlier
+                sessions were exactly those names: a copied line that kept an old variable, or a table saved under the
+                wrong one. Splitting <a href="project1.html">Project 1</a>'s night-time rule by category this way showed
+                two surprises: in grocery_pos every alert was fraud, and in travel the rule fired 349 times and caught
+                nothing. That became <a href="project8.html">Project 8</a>.
+            </p>
+            <div class="callout">
+                <strong>Mistake I made:</strong> inside a <code>lambda</code> I wrote <code>caught / alerts</code>.
+                Those are columns of the table at that step, not Python variables, so it has to be
+                <code>d["caught"] / d["alerts"]</code>. And once I wrapped a whole chain in <code>print(...)</code>
+                and then added <code>.sort_values()</code> after the bracket: <code>print</code> returns nothing, so
+                Python tried to sort nothing.
+            </div>
+
+            <h3>3. Saving results: CSV or parquet</h3>
+            <span class="code-label">Pandas</span>
+<pre><code>path = os.path.join(data_dir, "p8_test_night22-4.parquet")   # the rule's definition in the file name
+table.to_parquet(path)
+table = pd.read_parquet(path)                                 # dates and categories come back ready</code></pre>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Saving the built fraud table</th>
+                        <th scope="col">CSV</th>
+                        <th scope="col">Parquet</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>File size</td><td>151 MB</td><td>44 MB</td></tr>
+                    <tr><td>Load time, with dates usable</td><td>about 0.8 seconds</td><td>about 0.16 seconds</td></tr>
+                    <tr><td>Dates and categories</td><td>come back as text</td><td>come back as they were</td></tr>
+                    <tr><td>Opens in Excel</td><td>yes</td><td>no</td></tr>
+                </tbody>
+            </table></div>
+            <p>
+                CSV for a small summary someone else will open; parquet for my own next script. A CSV also has two
+                traps that print perfectly and only show up in <code>.dtypes</code>: the index comes back as an extra
+                "Unnamed: 0" column, and every date comes back as text.
+            </p>
+            <div class="callout callout-insight">
+                <strong>The risk of saving:</strong> a saved file doesn't know when the code that built it changes. If
+                I later moved the night window, an old file would still load without any error and quietly give the old
+                numbers. So the definition goes in the file name, and the file is rebuilt whenever the build changes.
             </div>
         </article>
         </div>
