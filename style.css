@@ -358,6 +358,8 @@ strong { font-weight: 650; }
     gap: var(--sp-3);
     margin: var(--sp-3) 0;
 }
+/* Fewer, wider cards per row: wraps to a new row instead of squeezing */
+.card-grid-roomy { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 
 .card {
     display: flex;

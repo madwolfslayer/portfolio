@@ -4,13 +4,13 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Learning Log | Dhruv Sharma</title>
-        <meta name="description" content="Python basics taught through fraud examples: if statements, functions, loops, Pandas and NumPy, with the mistakes I made along the way.">
+        <meta name="description" content="Python basics taught through fraud examples: if statements, functions, loops, Pandas, NumPy and Matplotlib, with the mistakes I made along the way.">
         <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/lessons.html">
 
         <meta property="og:type" content="article">
         <meta property="og:site_name" content="Dhruv Sharma">
         <meta property="og:title" content="Learning Log | Dhruv Sharma">
-        <meta property="og:description" content="Python basics taught through fraud examples: if statements, functions, loops, Pandas and NumPy, with the mistakes I made along the way.">
+        <meta property="og:description" content="Python basics taught through fraud examples: if statements, functions, loops, Pandas, NumPy and Matplotlib, with the mistakes I made along the way.">
         <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/lessons.html">
         <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
         <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
         <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Learning Log | Dhruv Sharma">
-        <meta name="twitter:description" content="Python basics taught through fraud examples: if statements, functions, loops, Pandas and NumPy, with the mistakes I made along the way.">
+        <meta name="twitter:description" content="Python basics taught through fraud examples: if statements, functions, loops, Pandas, NumPy and Matplotlib, with the mistakes I made along the way.">
         <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
 
         <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
@@ -26,7 +26,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
-        <link rel="stylesheet" href="style.css?v=2026-12-26">
+        <link rel="stylesheet" href="style.css?v=2026-12-28">
         <script src="site.js?v=2026-12-22" defer></script>
     </head>
     <body>
@@ -42,6 +42,7 @@
                 <a href="lessons.html" aria-current="page">Learning Log</a>
                 <a href="pandas.html">Pandas</a>
                 <a href="numpy.html">NumPy</a>
+                <a href="matplotlib.html">Matplotlib</a>
                 <a href="practice.html">Practice</a>
                 <a href="glossary.html">Glossary</a>
                 <a href="index.html#connect">Connect</a>
@@ -64,6 +65,7 @@
             <li><a href="#loops">Lists and loops: scoring many transactions</a></li>
             <li><a href="#pandas">Pandas: finding hidden bias in missing data</a></li>
             <li><a href="#numpy">NumPy: how much a fraud rate moves by chance</a></li>
+            <li><a href="#matplotlib">Matplotlib: fraud comes in bursts</a></li>
         </ol>
 
         <article class="lesson" id="if-statements">
@@ -198,6 +200,28 @@ print(sample_rates.min())
 print(sample_rates.max())
 print(np.percentile(sample_rates, [2.5,97.5]))
 print((sample_rates==0).sum())</code></pre>
+        </article>
+
+        <article class="lesson" id="matplotlib">
+            <span class="card-label">Lesson 6 &middot; Matplotlib</span>
+            <h2>Matplotlib: fraud comes in bursts</h2>
+            <p>I counted frauds per day across the test file and drew them as a line, with a 7-day average on top. The normal is about 12 frauds a day, but the worst day, 4 October 2020, had 40, and the day after it 31. The worst week, to 8 August, averaged 22 a day. From 23 December there's no fraud at all: that's where this simulated file ends, not a real drop.</p>
+            <div class="callout callout-insight">
+                <strong>Fraud takeaway:</strong> fraud arrives in waves, so a daily alert limit set for the average day overflows on the bad ones. And always check the edges of a chart: a file that just stops looks exactly like fraud going away. More in my <a href="matplotlib.html#time-annotate">Matplotlib guide</a>.
+            </div>
+<pre><code>daily = fraud_data_test.set_index("trans_date_trans_time")["is_fraud"].resample("D").sum()
+rolling7 = daily.rolling(7).mean()
+worst_day = daily.idxmax()
+worst_count = daily.max()
+
+fig, ax = plt.subplots(figsize=(11, 4))
+ax.plot(daily.index, daily, color = "tab:gray", linewidth = 1, label = "Frauds per day")
+ax.plot(rolling7.index, rolling7, color = "tab:red", linewidth = 2, label = "7-Day Average")
+ax.legend()
+ax.annotate(f"Worst day: {worst_count} frauds", xy = (worst_day, worst_count), xytext= (worst_day + pd.Timedelta(days = 20), 35), arrowprops=dict(arrowstyle = "-&gt;"))
+ax.set_title("Frauds per day")
+ax.set_ylim(0,None)
+fig.savefig("charts/daily_frauds_annotated.png", dpi = 150, bbox_inches = "tight")</code></pre>
         </article>
         </div>
         </main>

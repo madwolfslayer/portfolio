@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Matplotlib for Fraud Analysts | Dhruv Sharma</title>
+        <meta name="description" content="A Matplotlib guide for fraud analysts: figures and axes, bar charts, histograms, time series with annotations, and styling charts for the web, each applied to 555,719 simulated card transactions, with the mistakes I made.">
+        <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/matplotlib.html">
+
+        <meta property="og:type" content="article">
+        <meta property="og:site_name" content="Dhruv Sharma">
+        <meta property="og:title" content="Matplotlib for Fraud Analysts | Dhruv Sharma">
+        <meta property="og:description" content="A Matplotlib guide for fraud analysts: figures and axes, bar charts, histograms, time series with annotations, and styling charts for the web, each applied to 555,719 simulated card transactions, with the mistakes I made.">
+        <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/matplotlib.html">
+        <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Matplotlib for Fraud Analysts | Dhruv Sharma">
+        <meta name="twitter:description" content="A Matplotlib guide for fraud analysts: figures and axes, bar charts, histograms, time series with annotations, and styling charts for the web, each applied to 555,719 simulated card transactions, with the mistakes I made.">
+        <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+
+        <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="style.css?v=2026-12-28">
+        <script src="site.js?v=2026-12-22" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-nav">
+            <a class="brand" href="index.html">
+                <svg class="brand-mark" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><rect x="4" y="0" width="7" height="6" rx="1.5"/><rect x="15" y="0" width="7" height="6" rx="1.5"/><rect x="0" y="4" width="26" height="18" rx="3"/></svg>
+                Dhruv Sharma
+            </a>
+            <nav aria-label="Main">
+                <a href="projects.html">Projects</a>
+                <a href="lessons.html">Learning Log</a>
+                <a href="pandas.html">Pandas</a>
+                <a href="numpy.html">NumPy</a>
+                <a href="matplotlib.html" aria-current="page">Matplotlib</a>
+                <a href="practice.html">Practice</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <main id="main">
+        <section class="band page-head">
+            <div class="wrap studs">
+                <h1>Matplotlib for Fraud Analysts</h1>
+                <p class="hero-sub">After <a href="numpy.html">NumPy</a>, I learned to draw what I'd been printing. A table makes a manager read row by row; a good chart says the finding before they've read a number. Each topic uses the same public, simulated dataset of 555,719 card transactions, and ends with the mistake I actually made.</p>
+            </div>
+        </section>
+
+        <div class="read">
+
+        <ol class="toc">
+            <li><a href="#figure-axes">The figure and the axes: one chart in five lines</a></li>
+            <li><a href="#bars-colour">Bars and colour: where the fraud is</a></li>
+            <li><a href="#histograms">Histograms: where fraud amounts bunch</a></li>
+            <li><a href="#time-annotate">Lines over time: pointing at the worst day</a></li>
+            <li><a href="#styling">Styling for the web: a title that says the finding</a></li>
+        </ol>
+
+        <!-- ================= FIGURE AND AXES ================= -->
+        <article class="lesson" id="figure-axes">
+            <span class="card-label">Matplotlib &middot; Basics</span>
+            <h2>The figure and the axes: one chart in five lines</h2>
+            <p>
+                Matplotlib has two layers. The <strong>figure</strong> is the whole image, the thing that gets saved. An
+                <strong>axes</strong> is one chart inside it, with its own bars, labels and title. Asking for both at once,
+                and then always drawing on <code>ax</code>, keeps it clear which chart every line changes.
+            </p>
+            <span class="code-label">Matplotlib</span>
+<pre><code>import matplotlib.pyplot as plt
+
+grp = fraud_data_test.groupby("hour")["is_fraud"].mean() * 100   # fraud rate (%) per hour
+
+fig, ax = plt.subplots(figsize=(9, 4))    # one image, one chart in it
+ax.bar(grp.index, grp)                    # 24 bars: x = the hours, height = the rate
+ax.set_ylim(0, None)                      # bars start at zero, always
+ax.set_title("Fraud rate by hour")
+fig.savefig("charts/fraud_rate_bar.png", dpi=150, bbox_inches="tight")
+plt.close(fig)                            # free the memory; the next chart starts clean</code></pre>
+            <p>
+                The y-axis starting at zero matters more than it looks. A bar's length <em>is</em> its value; cut the axis
+                at 0.04% and a 2% bar looks fifty times taller instead of fifty times bigger. Line charts can zoom, bars can't.
+            </p>
+            <div class="callout">
+                <strong>Mistakes I made:</strong> I created a second chart with <code>plt.subplots()</code> but didn't store
+                it in <code>fig, ax</code>, so my next lines went on drawing on the <em>previous</em> chart, and I saved a copy of
+                it under the new name. No error, just the wrong picture. I also forgot <code>fig.savefig</code> once and got an
+                empty charts folder, and wrote a stray <code>fig.savefig()</code> with no file name.
+            </div>
+        </article>
+
+        <!-- ================= BARS AND COLOUR ================= -->
+        <article class="lesson" id="bars-colour">
+            <span class="card-label">Matplotlib &middot; Bar charts</span>
+            <h2>Bars and colour: where the fraud is</h2>
+            <p>
+                Colour can be a list, one per bar, built with the same list comprehension as any other list. One strong colour
+                for the bars the chart is about, and gray for the rest:
+            </p>
+            <span class="code-label">Matplotlib</span>
+<pre><code>NIGHT = [22, 23, 0, 1, 2, 3]
+colors = ["tab:red" if h in NIGHT else "tab:gray" for h in grp.index]
+ax.bar(grp.index, grp, color=colors)
+
+cat = fraud_data_test.groupby("category")["is_fraud"].sum().sort_values()  # small first
+ax.barh(cat.index, cat)    # first row at the BOTTOM, so the biggest ends on top</code></pre>
+            <figure>
+                <img src="mpl_before_after.png" width="2577" height="879" loading="lazy" alt="Two bar charts of fraud rate by hour of day. On the left, the first version: bright red and gray bars, a box around the chart, a y-axis reading 0.00 to 2.00 and the title Hourly Fraud Rate. On the right, the cleaned-up version: muted red night bars at about 0.9% to 1.9%, beige day bars near 0.1%, a percentage axis, no box, and the title Fraud rates are 10-30x higher in night hours.">
+                <figcaption>The same 24 bars before and after styling. Night hours (10 pm to 4 am) run 0.9% to 1.9%; day hours 0.05% to 0.13%.</figcaption>
+            </figure>
+            <div class="callout callout-insight">
+                <strong>What the data said:</strong> four of the 14 categories, shopping_net, grocery_pos, misc_net and
+                shopping_pos, carry 1,471 of the 2,145 frauds: 69%. That's the same four-category list Project 2 used, now
+                visible in one glance instead of a sorted table.
+            </div>
+            <div class="callout">
+                <strong>Mistakes I made:</strong> after a <code>groupby</code>, the hour isn't a column any more, it's the
+                index, so <code>grp["hour"]</code> failed and <code>grp.index</code> worked. I passed all 555,719 hours as the x
+                values against 24 bar heights. I wrote <code>then</code> inside the list comprehension (Python has no
+                <code>then</code>), spelled a colour <code>"tab_grey"</code>, and sorted with <code>sort_values()</code> without
+                saving the result, so nothing changed. And I counted frauds with <code>count</code>, which counts every row; the
+                0s and 1s need <code>sum</code>.
+            </div>
+        </article>
+
+        <!-- ================= HISTOGRAMS ================= -->
+        <article class="lesson" id="histograms">
+            <span class="card-label">Matplotlib &middot; Distributions</span>
+            <h2>Histograms: where fraud amounts bunch</h2>
+            <p>
+                A histogram cuts amounts into bins and counts each bin. My first try put fraud and normal purchases on one
+                chart and the fraud disappeared: 553,574 normal purchases against 2,145 frauds. Two fixes. <code>density=True</code>
+                rescales each group to the same total area, so their <em>shapes</em> can be compared. And a log scale spreads out
+                amounts that run from $1 to $22,768, where a plain axis squashes everything into the first bar.
+            </p>
+            <span class="code-label">Matplotlib</span>
+<pre><code>fraud_amt  = fraud_data_test.loc[fraud_data_test["is_fraud"] == 1, "amt"]
+
+ax.hist(fraud_amt, bins=50, range=(0, 1500))
+ax.axvline(300, linestyle="--")   # the $300 rule, as a line
+
+bins = np.logspace(0, 4.5, 60)    # 60 bins, $1 to ~$31,600, even on a log scale
+ax.hist(normal_amt, bins=bins)
+ax.set_xscale("log")</code></pre>
+            <figure>
+                <img src="mpl_amounts.png" width="1777" height="879" loading="lazy" alt="Histogram of fraud amounts from $0 to $1,500 with a dashed line at $300. There is a tall spike under $30, a cluster around $250 to $400 that straddles the line, and a wide hump from about $700 to $1,150. Title: A $300 rule misses 746 frauds, 35% of all fraud.">
+                <figcaption>Fraud amounts come in three bunches: under $30 (448 frauds), around $300, and $700 to $1,150.</figcaption>
+            </figure>
+            <figure>
+                <img src="mpl_amounts_log.png" width="942" height="704" style="max-width: 560px; width: 100%; height: auto;" loading="lazy" alt="Histogram of normal purchase amounts on a log scale from $1 to over $10,000. Two humps: one peaking just under $10 and a taller one peaking near $70 to $100, falling away sharply after about $250.">
+                <figcaption>Normal purchases on a log scale: two humps, both far below where most fraud sits.</figcaption>
+            </figure>
+            <div class="callout callout-insight">
+                <strong>What the data said:</strong> the $300 rule cuts straight through a bunch of fraud: 183 frauds sit
+                between $250 and $300, and 340 between $300 and $400. That's why Project 1's recall dropped so sharply just
+                above $300. And above $1,000 the picture flips: only 276 frauds against 1,307 normal purchases, so fraud is just
+                17% of the very large purchases.
+            </div>
+            <div class="callout">
+                <strong>Mistakes I made:</strong> I wrote <code>np.linspace(0, 4, 5, 60)</code> when I meant
+                <code>np.logspace(0, 4.5, 60)</code>: linspace spaces bins evenly in dollars, logspace evenly in powers of ten.
+                My side-by-side version forgot to draw the second histogram at all, called <code>legend()</code> with no
+                labels set, which draws an empty box, and printed the "over $1,000" mask without <code>.sum()</code>, which
+                gives a column of True/False instead of a count.
+            </div>
+        </article>
+
+        <!-- ================= TIME AND ANNOTATE ================= -->
+        <article class="lesson" id="time-annotate">
+            <span class="card-label">Matplotlib &middot; Time series</span>
+            <h2>Lines over time: pointing at the worst day</h2>
+            <p>
+                Pandas does the counting, Matplotlib the drawing. <code>resample("D")</code> turns timestamps into one row per
+                day, and <code>rolling(7).mean()</code> smooths it into a 7-day average. <code>annotate</code> then puts a note on
+                one point, with an arrow. It takes two positions, each an (x, y) pair in the chart's own units: <code>xy</code>
+                is where the arrow points, <code>xytext</code> where the text sits. On a date axis, x is a date, so moving the
+                text 12 days right means adding <code>pd.Timedelta(days=12)</code>.
+            </p>
+            <span class="code-label">Matplotlib</span>
+<pre><code>daily    = fraud_data_test.set_index("trans_date_trans_time")["is_fraud"].resample("D").sum()
+rolling7 = daily.rolling(7).mean()
+
+ax.plot(daily.index, daily, color="tab:gray", linewidth=1)
+ax.plot(rolling7.index, rolling7, color="tab:red", linewidth=2.5)
+ax.annotate(f"Worst day: {daily.max()} frauds",
+            xy=(daily.idxmax(), daily.max()),                              # arrow tip: the point
+            xytext=(daily.idxmax() + pd.Timedelta(days=12), 37),           # text: 12 days right
+            arrowprops=dict(arrowstyle="-&gt;"))</code></pre>
+            <figure>
+                <img src="mpl_daily.png" width="2178" height="879" loading="lazy" alt="Line chart of frauds per day from late June to December 2020. A thin beige daily line swings between 0 and 40, with a thicker red 7-day average mostly between 7 and 22. An arrow points to the worst day, 40 frauds in early October. A note on the right says the data tails off where the simulated set ends.">
+                <figcaption>About 12 frauds a day, in bursts. Worst day: 4 October 2020, 40 frauds.</figcaption>
+            </figure>
+            <div class="callout callout-insight">
+                <strong>What the data said:</strong> fraud comes in bursts. The worst day had 40 frauds and the next day 31,
+                against a normal of about 12. The worst stretch was the week to 8 August, at 22 a day. And from 23 December
+                there's no fraud at all, which is where this simulated file ends, not a real drop. A chart that hides that
+                would show a fake trend, so I labelled it.
+            </div>
+            <div class="callout">
+                <strong>Mistakes I made:</strong> I swapped the x and y inside <code>xy</code>, wrote
+                <code>xytext=(daily)</code> (the whole series instead of one position) and added a Timedelta to the whole
+                series rather than to the one date.
+            </div>
+        </article>
+
+        <!-- ================= STYLING ================= -->
+        <article class="lesson" id="styling">
+            <span class="card-label">Matplotlib &middot; Styling</span>
+            <h2>Styling for the web: a title that says the finding</h2>
+            <p>
+                Matplotlib's defaults are built for looking at data, not showing it to someone. Five changes made my charts
+                ready for this site: remove the top and right borders, keep a faint grid behind the bars, one colour for the
+                point and gray for the rest, numbers written on the bars, and a title that states the finding with a small
+                gray line under it saying what's plotted.
+            </p>
+            <span class="code-label">Matplotlib</span>
+<pre><code>from matplotlib.ticker import PercentFormatter, StrMethodFormatter
+
+plt.rcParams.update({"font.family": "Segoe UI", "savefig.dpi": 200,
+                     "text.parse_math": False})          # settings for every chart after this line
+
+def tidy(ax, grid_axis="y"):                             # the steps every chart repeats
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis=grid_axis, alpha=0.3)
+    ax.set_axisbelow(True)
+
+bars = ax.barh(cat.index, cat, color=colors)
+ax.bar_label(bars, padding=3, fmt="{:,.0f}")              # the number at the end of each bar
+ax.xaxis.set_visible(False)                              # ...so the axis isn't needed
+share = cat.tail(4).sum() / cat.sum() * 100
+ax.set_title(f"Four categories carry {share:.0f}% of all frauds", loc="left", fontweight="bold", pad=18)
+ax.text(0, 1.02, "Number of frauds by merchant category", transform=ax.transAxes, color="gray")
+
+ax.yaxis.set_major_formatter(PercentFormatter(xmax=100, decimals=1))   # 1.9 -&gt; 1.9%
+ax.xaxis.set_major_formatter(StrMethodFormatter("${x:,.0f}"))          # 1500 -&gt; $1,500</code></pre>
+            <figure>
+                <img src="mpl_category.png" width="1581" height="1179" loading="lazy" alt="Horizontal bar chart of frauds by merchant category, biggest at the top. The top four bars are red: shopping_net 506, grocery_pos 485, misc_net 267, shopping_pos 213. The other ten are beige, from gas_transport 154 down to travel 40. Title: Four categories carry 69% of all frauds.">
+                <figcaption>The number in the title is worked out in code, so it can't drift from the data.</figcaption>
+            </figure>
+            <p>
+                The last step was to turn each chart into a function that draws on an axes it's given:
+                <code>plot_hour(ax, data)</code>. The same function then fills one slot of a 2&times;2 panel or a chart of its
+                own, and a style change happens in one place. Every chart on my <a href="project10.html">Project 10</a> page
+                was built that way. For the web I save PNG at 200 dpi, sharp on phones; SVG (drawing instructions instead of
+                pixels) came out smaller for these simple charts, 56 KB against 208 KB for the daily line, but it would
+                balloon on a chart with thousands of dots.
+            </p>
+            <div class="callout callout-insight">
+                <strong>The risk of a finding in the title:</strong> the title is often the only thing anyone reads, so it
+                has to be exactly as strong as the chart. "10-30x higher at night" can be checked against the bars. My first
+                draft said "significantly higher", which claims a statistical test I hadn't run.
+            </div>
+            <div class="callout">
+                <strong>Mistakes I made:</strong> I multiplied the whole <code>groupby</code> table by 100, turning the
+                transaction counts into millions along with the rates, then multiplied the rate by 100 again in the chart,
+                which showed 200%. A formatter with one decimal labelled a tick at 1.75 as "1.8%": formatters change the
+                labels, not where the ticks sit, so I put the ticks on round numbers with <code>set_yticks</code>. And a
+                gotcha: two <code>$</code> signs in one piece of text make Matplotlib read everything between them as a maths
+                formula. "$30 bins (a few above $1,500)" came out in italics with the spaces gone.
+                <code>"text.parse_math": False</code> turns that off.
+            </div>
+        </article>
+
+        <div class="callout">
+            <strong>Next:</strong> statistics, in depth, with Seaborn for the charts, then A/B testing. The bootstrap
+            ranges in <a href="project9.html">Project 9</a> and <a href="project10.html">Project 10</a> were a first taste.
+        </div>
+        </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built by hand with HTML and CSS while learning to code.</span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
+    </body>
+</html>

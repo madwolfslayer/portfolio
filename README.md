@@ -1,8 +1,8 @@
 # Dhruv Sharma: fraud strategy portfolio
 
 My portfolio site. I'm a fraud strategy leader (9+ years in fraud across banking,
-fintech and retail, including JPMorgan Chase and Navan) learning Python, Pandas and NumPy
-in public. The site holds my fraud case studies, my Pandas and NumPy guides, my
+fintech and retail, including JPMorgan Chase and Navan) learning Python, Pandas, NumPy and Matplotlib
+in public. The site holds my fraud case studies, my Pandas, NumPy and Matplotlib guides, my
 SQL-to-Pandas practice and my learning log.
 
 Live site: https://madwolfslayer.github.io/portfolio/
@@ -28,8 +28,10 @@ link is relative.
 | `project7.html` | Case study: a 24-hour spend window per card, and a leaderboard of every rule |
 | `project8.html` | Case study: every rule scored by merchant category, and an exclusion list tested on a second file |
 | `project9.html` | Case study: bootstrap ranges around every rule's precision, and which gaps between rules are real |
+| `project10.html` | Case study: the rule scorecard as three charts, with card-level ranges and what the chosen rule misses |
 | `pandas.html` | Pandas guide: one topic per article, mapped from SQL |
 | `numpy.html` | NumPy guide: arrays, broadcasting, random sampling, sorting and dot products |
+| `matplotlib.html` | Matplotlib guide: figures and axes, bar charts, histograms, time series, styling for the web |
 | `practice.html` | SQL to Pandas practice questions, plus SQL questions solved live on YouTube |
 | `lessons.html` | Learning log: Python basics through fraud examples |
 | `glossary.html` | Fraud glossary: terms in alphabetical order, with plain-English definitions |
@@ -39,6 +41,8 @@ link is relative.
 | `hero-beach.jpg` | Home page hero background photo (cropped, no location data) |
 | `precision_recall_tradeoff.png` | Project 1 chart, produced by `Project 1.py` (kept outside this repo) |
 | `daily_frauds.png` | Pandas guide chart: frauds per day with a 7-day average, made with Matplotlib from Session 4's daily table |
+| `project10_*.png` | Project 10 charts (trade-off, gaps, misses), made with Matplotlib by `Project 10.py` (kept outside this repo) |
+| `mpl_*.png` | Matplotlib guide charts, from my Matplotlib sessions |
 | `og-image.png` | 1200x630 preview image used when a page is shared on LinkedIn and other sites |
 | `apple-touch-icon.png` | Icon used when the site is saved to a phone's home screen |
 

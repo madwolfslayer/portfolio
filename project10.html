@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Project 10: The Rule Scorecard in Three Charts | Dhruv Sharma</title>
+        <meta name="description" content="Case study: turning seven fraud rules, their card-level bootstrap ranges and their misses into three charts a manager can read in ten seconds, on 555,719 simulated card transactions.">
+        <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/project10.html">
+
+        <meta property="og:type" content="article">
+        <meta property="og:site_name" content="Dhruv Sharma">
+        <meta property="og:title" content="Project 10: The Rule Scorecard in Three Charts | Dhruv Sharma">
+        <meta property="og:description" content="Case study: turning seven fraud rules, their card-level bootstrap ranges and their misses into three charts a manager can read in ten seconds, on 555,719 simulated card transactions.">
+        <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/project10.html">
+        <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Project 10: The Rule Scorecard in Three Charts | Dhruv Sharma">
+        <meta name="twitter:description" content="Case study: turning seven fraud rules, their card-level bootstrap ranges and their misses into three charts a manager can read in ten seconds, on 555,719 simulated card transactions.">
+        <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+
+        <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="style.css?v=2026-12-28">
+        <script src="site.js?v=2026-12-22" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-nav">
+            <a class="brand" href="index.html">
+                <svg class="brand-mark" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><rect x="4" y="0" width="7" height="6" rx="1.5"/><rect x="15" y="0" width="7" height="6" rx="1.5"/><rect x="0" y="4" width="26" height="18" rx="3"/></svg>
+                Dhruv Sharma
+            </a>
+            <nav aria-label="Main">
+                <a href="projects.html" aria-current="page">Projects</a>
+                <a href="lessons.html">Learning Log</a>
+                <a href="pandas.html">Pandas</a>
+                <a href="numpy.html">NumPy</a>
+                <a href="matplotlib.html">Matplotlib</a>
+                <a href="practice.html">Practice</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <main id="main">
+        <section class="band page-head page-head-wide">
+            <div class="wrap studs">
+                <span class="card-label">Case study &middot; Project 10</span>
+                <h1>Project 10: The Rule Scorecard in Three Charts</h1>
+                <p class="tagline">Which rule to run, how sure we are, and what it still misses, readable in ten seconds</p>
+            </div>
+        </section>
+
+        <div class="read read-wide">
+        <div class="case-layout">
+
+        <aside class="glance" aria-labelledby="glance-title">
+            <h2 id="glance-title">At a glance</h2>
+            <dl>
+                <div><dt>Question</dt><dd>Projects 7 to 9 left the answer in tables. Can three charts carry the whole decision to someone who won't read a table?</dd></div>
+                <div><dt>Data</dt><dd>555,719 simulated card transactions with 2,145 frauds on 924 cards, and seven rules from Projects 1 to 7</dd></div>
+                <div><dt>Method</dt><dd>A card-level bootstrap (2,000 resamples of whole cards) for precision and recall, drawn as error bars</dd></div>
+                <div><dt>Decision</dt><dd>Keep the night + 24-hour spend rule; build the next rule for frauds of $300 or less</dd></div>
+                <div><dt>Tools</dt><dd class="chips"><span class="chip">Python</span><span class="chip">Matplotlib</span><span class="chip">NumPy</span><span class="chip">Pandas</span></dd></div>
+            </dl>
+        </aside>
+
+        <div class="case-body">
+
+        <div class="stats">
+            <div class="stat stat-hot brick-red">
+                <span class="stat-value">1,080</span>
+                <span class="stat-label">frauds the chosen rule still misses, out of 2,145; 746 of them are $300 or less</span>
+            </div>
+            <div class="stat brick-yellow">
+                <span class="stat-value">7</span>
+                <span class="stat-label">merchant categories where the chosen rule catches no fraud at all</span>
+            </div>
+            <div class="stat brick-blue">
+                <span class="stat-value">+6.9 pts</span>
+                <span class="stat-label">recall lead over the runner-up, still real with the wider card-level ranges</span>
+            </div>
+        </div>
+
+        <section aria-labelledby="step-1">
+            <span class="step-label">Step 1</span>
+            <h2 id="step-1">The clue: the problem</h2>
+            <p>
+                <a href="project9.html">Project 9</a> ended with two tables: seven rules with their 95% ranges, and the gaps
+                between rules that were real. They're right, but a manager deciding which rule to run shouldn't have to read
+                fourteen numbers to find out. Having just learned <a href="matplotlib.html">Matplotlib</a>, I wanted three
+                charts that each answer one question: which rule, how sure, and what it misses.
+            </p>
+            <p>
+                Project 9 also left a to-do: its honest ranges come from resampling whole cards, because one card's frauds
+                arrive in bursts. So every range here is card-level, and wider than Project 9's main table.
+            </p>
+        </section>
+
+        <section aria-labelledby="step-2">
+            <span class="step-label">Step 2</span>
+            <h2 id="step-2">The pieces: the data</h2>
+            <p>
+                The same saved table from <a href="project8.html">Project 8</a>, and the same seven rules as Project 9. All
+                matched their published counts before going on (P7b: 1,876 alerts, 1,065 caught).
+            </p>
+            <ul>
+                <li><strong>P7b</strong>, the rule I kept: night (10 pm to 4 am) + over $300 + the card spent $1,000+ in the last 24 hours.</li>
+                <li><strong>P7a</strong>, its runner-up: $300+ and 24-hour spend of $2,000+.</li>
+                <li><strong>P3</strong>, the most precise: the night rule within 30 minutes of the card's last purchase.</li>
+                <li>P1, P2, P6 and the $300 baseline as context.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="step-3">
+            <span class="step-label">Step 3</span>
+            <h2 id="step-3">Assembly: the method</h2>
+            <p>
+                Resampling cards, not rows, turned into a neat piece of maths. For each card I counted its alerts and caught
+                frauds under every rule: a 924 &times; 7 table. One fake month draws 924 cards with replacement, so a card can
+                appear twice or not at all. That month's totals are just how many times each card was drawn, multiplied into
+                the table: a dot product. 2,000 fake months took a few seconds.
+            </p>
+<pre><code>cards, card_id = np.unique(df["cc_num"], return_inverse=True)   # 924 cards
+
+# per card, per rule: alerts and caught frauds (924 x 7 tables)
+A = np.column_stack([np.bincount(card_id, weights=rules[r]) for r in names])
+C = np.column_stack([np.bincount(card_id, weights=rules[r] &amp; (fraud == 1))
+                     for r in names])
+
+# 2,000 fake months: how many times each card was drawn
+rng = np.random.default_rng(42)
+W = np.array([np.bincount(rng.integers(0, 924, 924), minlength=924)
+              for _ in range(2000)])
+
+precision = (W @ C) / (W @ A)                      # 2,000 x 7
+low, high = np.percentile(precision, [2.5, 97.5], axis=0)</code></pre>
+            <p>
+                Then each answer got its own chart. An error bar (<code>ax.errorbar</code>) draws a dot with its 95% range as a
+                line through it, so every number carries its uncertainty with it. Each chart is a function that draws on an
+                axes it's given, which let the same code make the charts below and a one-page summary panel.
+            </p>
+        </section>
+
+        <section aria-labelledby="step-4">
+            <span class="step-label">Step 4</span>
+            <h2 id="step-4">The picture: results and findings</h2>
+            <figure>
+                <img src="project10_tradeoff.png" width="1579" height="1179" loading="lazy" alt="Scatter chart of seven fraud rules, recall on the x-axis and precision on the y-axis, each with horizontal and vertical error bars. P3 sits top-left at about 21% recall and 65% precision. P7a and P7b sit near 43% and 50% recall at about 57% precision, highlighted P7b to the right. P2 and P1 sit lower right, around 53 to 56% recall and 33 to 43% precision, P6 at 19% recall and 34% precision, and the baseline bottom-right at 65% recall and 11.5% precision.">
+                <figcaption><strong>Which rule.</strong> More recall costs precision. P7b is the rule closest to the top-right corner.</figcaption>
+            </figure>
+            <ul>
+                <li><strong>P7b is the balance point:</strong> 56.8% precision (95% range 52.5% to 60.9%) at 49.7% recall
+                    (47.2% to 52.0%). P3 is more precise, 64.9%, but catches only 21% of fraud.</li>
+                <li><strong>The error bars show what the tables hid:</strong> P7a's and P7b's precision ranges overlap almost
+                    completely, but their recall ranges don't overlap at all.</li>
+            </ul>
+            <figure>
+                <img src="project10_gaps.png" width="1780" height="779" loading="lazy" alt="Chart of four gaps between rules, each a dot with a horizontal 95% range, against a vertical line at zero. P7b vs P2 on precision: +13.9 points, real. P7b vs P7a on precision: +0.2 points, the range crosses zero, a tie, the other rule won 45% of months. P3 vs P7b on precision: +8.1 points, real. P7b vs P7a on recall: +6.9 points, real.">
+                <figcaption><strong>How sure.</strong> A gap whose range crosses the zero line can't be told apart from luck.</figcaption>
+            </figure>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Gap</th>
+                        <th scope="col">Average</th>
+                        <th scope="col">95% range (cards)</th>
+                        <th scope="col">Months the other rule won</th>
+                        <th scope="col">Verdict</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>P7b over P2, precision</td><td>+13.9 pts</td><td>+12.1 to +15.7</td><td>0%</td><td>Real</td></tr>
+                    <tr class="highlight"><td>P7b over P7a, precision</td><td>+0.2 pts</td><td>&minus;2.6 to +2.9</td><td>45%</td><td>A tie</td></tr>
+                    <tr><td>P3 over P7b, precision</td><td>+8.1 pts</td><td>+4.6 to +11.5</td><td>0%</td><td>Real</td></tr>
+                    <tr><td>P7b over P7a, recall</td><td>+6.9 pts</td><td>+5.4 to +8.6</td><td>0%</td><td>Real</td></tr>
+                </tbody>
+            </table></div>
+            <figure>
+                <img src="project10_misses.png" width="1776" height="1179" loading="lazy" alt="Stacked horizontal bar chart of frauds per merchant category, red for caught by P7b and beige for missed. shopping_net 82% caught, misc_net and shopping_pos 79%, entertainment 73%, grocery_pos 42%, misc_pos 21%, home 9%. Seven categories, gas_transport, personal_care, kids_pets, food_dining, health_fitness, grocery_net and travel, have 0% caught.">
+                <figcaption><strong>What it misses.</strong> P7b is strong where it looks, and blind everywhere else.</figcaption>
+            </figure>
+            <ul>
+                <li><strong>1,080 of 2,145 frauds get through.</strong> 746 are $300 or less, which the rule can't see by
+                    design; 199 are over $300 but in the daytime; 135 are at night and over $300 but on a card that hadn't spent
+                    $1,000 that day.</li>
+                <li><strong>Seven categories get nothing caught.</strong> gas_transport is the biggest blind spot, with 154
+                    frauds, all of them $300 or less.</li>
+                <li><strong>grocery_pos is the biggest single leak:</strong> 280 of its 485 frauds are missed. 154 of those
+                    misses are $300 or less.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="step-5">
+            <span class="step-label">Step 5</span>
+            <h2 id="step-5">Why it matters: business impact</h2>
+            <ul>
+                <li><strong>The decision, on one slide.</strong> Keep P7b. Its precision ties the runner-up, but it catches
+                    about 150 more frauds, and that lead held in every one of the 2,000 fake months.</li>
+                <li><strong>The next rule to build.</strong> Small-amount fraud: 746 frauds the current rule can't see, with
+                    gas_transport and grocery_pos holding 154 each. A second rule aimed there adds recall without touching
+                    P7b's precision.</li>
+                <li><strong>Showing uncertainty changes the conversation.</strong> With the ranges drawn, nobody argues over a
+                    0.2-point "win". The chart makes the tie obvious, and the discussion moves to recall, where the difference
+                    is real.</li>
+            </ul>
+            <div class="callout">
+                <strong>Cautions:</strong> the data is simulated, and so is every "month" here: the bootstrap reuses one
+                period's cards, so a real change in fraud patterns next month isn't in these ranges. The miss counts are for
+                this one file.
+            </div>
+        </section>
+
+        <section aria-labelledby="next-build">
+            <span class="step-label">Next build</span>
+            <h2 id="next-build">What I'd do next</h2>
+            <ul>
+                <li>Design a small-amount rule for gas_transport and grocery_pos, and plot it on the same trade-off chart.</li>
+                <li>Add the dollars caught to the scorecard, not only the count.</li>
+                <li>Test P7b against a challenger properly, with an A/B test, once I've covered statistics.</li>
+            </ul>
+            <p class="feedback-note">Spotted something I missed, or would have built this rule differently? <a href="https://www.linkedin.com/in/dhruv-sharmaokstate" target="_blank" rel="noopener noreferrer">Tell me on LinkedIn</a>.</p>
+        </section>
+
+        </div>
+        </div>
+        </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built by hand with HTML and CSS while learning to code.</span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
+    </body>
+</html>

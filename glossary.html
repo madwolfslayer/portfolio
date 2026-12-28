@@ -26,7 +26,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
-        <link rel="stylesheet" href="style.css?v=2026-12-26">
+        <link rel="stylesheet" href="style.css?v=2026-12-28">
     </head>
     <body>
         <a class="skip-link" href="#main">Skip to content</a>
@@ -41,6 +41,7 @@
                 <a href="lessons.html">Learning Log</a>
                 <a href="pandas.html">Pandas</a>
                 <a href="numpy.html">NumPy</a>
+                <a href="matplotlib.html">Matplotlib</a>
                 <a href="practice.html">Practice</a>
                 <a href="glossary.html" aria-current="page">Glossary</a>
                 <a href="index.html#connect">Connect</a>
@@ -110,7 +111,7 @@
                     <h3>Bootstrap</h3>
                     <p class="term-def">A way to measure how much a result could move by luck, by recomputing it many times on data resampled from your own. Each resample picks rows at random, with replacement, so it acts like a slightly different month of data.</p>
                     <p class="term-why"><strong>Why it matters in fraud:</strong> a rule's precision comes from one month of alerts. The bootstrap shows how far it could swing, and whether one rule really beats another or only looks better by chance.</p>
-                    <p class="term-used"><strong>Used in:</strong> <a href="project9.html#step-3">Project 9, Step 3</a></p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="project9.html#step-3">Project 9, Step 3</a>, <a href="project10.html#step-3">Project 10, Step 3</a></p>
                 </article>
             </div>
         </section>
@@ -156,6 +157,20 @@
                     <p class="term-def">A range that the true value very likely sits in, worked out from a sample. A 95% confidence interval is built so that it captures the true value 95 times out of 100.</p>
                     <p class="term-why"><strong>Why it matters in fraud:</strong> "56.8% precision, likely between 52.5% and 61%" is more honest than "56.8%", and a rule with few alerts has a much wider range than one with many.</p>
                     <p class="term-used"><strong>Used in:</strong> <a href="project9.html#step-4">Project 9, Step 4</a></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= E ================= -->
+        <section class="letter-group">
+            <h2>E</h2>
+            <div class="term-list">
+                <article class="term-entry brick-yellow" id="error-bar">
+                    <span class="card-label">Charts</span>
+                    <h3>Error bar</h3>
+                    <p class="term-def">A line drawn through a point on a chart to show the range the true value probably sits in, such as a 95% confidence interval.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> two rules whose error bars overlap may not really differ, however different their single numbers look. The bars stop a 0.2-point "win" from being read as real.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="project10.html#step-4">Project 10, Step 4</a></p>
                 </article>
             </div>
         </section>
