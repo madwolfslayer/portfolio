@@ -41,6 +41,7 @@
                 <a href="projects.html" aria-current="page">Projects</a>
                 <a href="lessons.html">Learning Log</a>
                 <a href="pandas.html">Pandas</a>
+                <a href="numpy.html">NumPy</a>
                 <a href="practice.html">Practice</a>
                 <a href="glossary.html">Glossary</a>
                 <a href="index.html#connect">Connect</a>
@@ -204,7 +205,10 @@ board = pd.DataFrame(rows).sort_values("precision", ascending=False)</code></pre
                     four in five frauds. Sorted by recall, the baseline wins but nine in ten of its alerts are good
                     customers.</li>
                 <li><strong>The new rule is the best balance.</strong> Against Project 2, my best rule before this one, it
-                    has 761 fewer alerts, catches only 65 fewer frauds, and raises precision by 14 points.</li>
+                    has 761 fewer alerts, catches only 65 fewer frauds, and raises precision by 14 points.
+                    <strong>Checked later in <a href="project9.html">Project 9</a>:</strong> that 14-point gain held in
+                    all 1,000 resampled months. Its 0.2-point precision lead over the $2,000 rule did not, so recall is
+                    what separates those two.</li>
                 <li><strong>The alerts it drops were weak.</strong> Compared with Project 1, it removes 1,724 alerts that
                     were only 7.8% fraud, worse than the plain $300 rule.</li>
             </ul>

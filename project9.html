@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Project 9: Is the Better Rule Really Better? | Dhruv Sharma</title>
+        <meta name="description" content="Case study: putting a 95% range around the precision of seven fraud rules with the bootstrap, on 555,719 simulated card transactions. Two gaps were real; Project 7's 0.2-point win was a tie.">
+        <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/project9.html">
+
+        <meta property="og:type" content="article">
+        <meta property="og:site_name" content="Dhruv Sharma">
+        <meta property="og:title" content="Project 9: Is the Better Rule Really Better? | Dhruv Sharma">
+        <meta property="og:description" content="Case study: putting a 95% range around the precision of seven fraud rules with the bootstrap, on 555,719 simulated card transactions. Two gaps were real; Project 7's 0.2-point win was a tie.">
+        <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/project9.html">
+        <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Project 9: Is the Better Rule Really Better? | Dhruv Sharma">
+        <meta name="twitter:description" content="Case study: putting a 95% range around the precision of seven fraud rules with the bootstrap, on 555,719 simulated card transactions. Two gaps were real; Project 7's 0.2-point win was a tie.">
+        <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+
+        <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="style.css?v=2026-12-26">
+        <script src="site.js?v=2026-12-22" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-nav">
+            <a class="brand" href="index.html">
+                <svg class="brand-mark" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><rect x="4" y="0" width="7" height="6" rx="1.5"/><rect x="15" y="0" width="7" height="6" rx="1.5"/><rect x="0" y="4" width="26" height="18" rx="3"/></svg>
+                Dhruv Sharma
+            </a>
+            <nav aria-label="Main">
+                <a href="projects.html" aria-current="page">Projects</a>
+                <a href="lessons.html">Learning Log</a>
+                <a href="pandas.html">Pandas</a>
+                <a href="numpy.html">NumPy</a>
+                <a href="practice.html">Practice</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <main id="main">
+        <section class="band page-head page-head-wide">
+            <div class="wrap studs">
+                <span class="card-label">Case study &middot; Project 9</span>
+                <h1>Project 9: Is the Better Rule Really Better?</h1>
+                <p class="tagline">Putting a range around every rule's precision, and checking which wins were luck</p>
+            </div>
+        </section>
+
+        <div class="read read-wide">
+        <div class="case-layout">
+
+        <aside class="glance" aria-labelledby="glance-title">
+            <h2 id="glance-title">At a glance</h2>
+            <dl>
+                <div><dt>Question</dt><dd>Each rule's precision is one number from one month of data. How much could it move by luck, and are the gaps between rules real?</dd></div>
+                <div><dt>Data</dt><dd>555,719 simulated card transactions with 2,145 frauds, and seven rules from Projects 1 to 7</dd></div>
+                <div><dt>Method</dt><dd>The bootstrap: 1,000 resampled months, a 95% range for each rule, and the gap between rules compared month by month</dd></div>
+                <div><dt>Decision</dt><dd>Keep Project 7's night + 24-hour spend rule, but for its recall: its precision "win" was a tie</dd></div>
+                <div><dt>Tools</dt><dd class="chips"><span class="chip">Python</span><span class="chip">NumPy</span><span class="chip">Pandas</span></dd></div>
+            </dl>
+        </aside>
+
+        <div class="case-body">
+
+        <div class="stats">
+            <div class="stat stat-hot brick-red">
+                <span class="stat-value">44%</span>
+                <span class="stat-label">of resampled months where the "losing" rule won: Project 7's 0.2-point lead was a tie</span>
+            </div>
+            <div class="stat brick-yellow">
+                <span class="stat-value">7.2 pts</span>
+                <span class="stat-label">width of the 95% range for my most precise rule, built on only 689 alerts</span>
+            </div>
+            <div class="stat brick-blue">
+                <span class="stat-value">+6.9 pts</span>
+                <span class="stat-label">recall lead for the rule I kept, real in all 1,000 resampled months</span>
+            </div>
+        </div>
+
+        <section aria-labelledby="step-1">
+            <span class="step-label">Step 1</span>
+            <h2 id="step-1">The clue: the problem</h2>
+            <p>
+                Every project so far reports one number per rule. In <a href="project7.html#step-4">Project 7</a>, two
+                rules finished at 56.8% and 56.6% precision. Then, learning random sampling in my
+                <a href="numpy.html#random-sampling">NumPy guide</a>, I watched the fraud rate of 1,000 random
+                transactions swing from 0% to 1.2% while the true rate stayed at 0.39%.
+            </p>
+            <p>
+                My test file is one sample too: one month of what could have happened. Another month, the same rules
+                would score a little differently. So how much of each precision is luck, and which of my "better"
+                rules are really better?
+            </p>
+        </section>
+
+        <section aria-labelledby="step-2">
+            <span class="step-label">Step 2</span>
+            <h2 id="step-2">The pieces: the data</h2>
+            <p>
+                I loaded the table <a href="project8.html">Project 8</a> had already built and saved, which has the
+                24-hour spend, the minutes since each card's last purchase and the night flag. Then I rebuilt seven
+                rules as plain NumPy True/False arrays. All of them matched their published numbers before I went on.
+            </p>
+            <ul>
+                <li><strong>P1, P2, P3:</strong> the night rule, the night rule in four risky categories, and the night
+                    rule within 30 minutes of the card's last purchase.</li>
+                <li><strong>P6:</strong> $300 or more and 10 times faster than the card's normal pace.</li>
+                <li><strong>P7a and P7b:</strong> the two 24-hour spend rules from Project 7.</li>
+                <li><strong>Baseline:</strong> any purchase of $300 or more.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="step-3">
+            <span class="step-label">Step 3</span>
+            <h2 id="step-3">Assembly: the method</h2>
+            <p>
+                I can't get another month of data, so the
+                <span class="term-wrap"><a class="term" href="glossary.html#bootstrap" aria-describedby="tip-bootstrap">bootstrap</a><span class="term-tip" role="tooltip" id="tip-bootstrap">A way to measure how much a result could move by luck, by recomputing it many times on data resampled from your own.</span></span>
+                makes fake ones from the month I have: pick 555,719 rows at random, with replacement, and score every
+                rule on them. Some rows get picked twice and some not at all; a fake month used 63% of the real rows.
+                Without replacement, every fake month would just be the same data shuffled.
+            </p>
+<pre><code>rng = np.random.default_rng(42)
+n = len(fraud)
+boot = {name: [] for name in rules}
+
+for _ in range(1000):
+    idx = rng.integers(0, n, size=n)      # one fake month: 555,719 rows, with replacement
+    fr = fraud[idx]
+    for name, flag in rules.items():
+        boot[name].append(fr[flag[idx]].mean())   # every rule scored on the SAME fake month
+
+boot = {name: np.array(v) for name, v in boot.items()}
+
+low, high = np.percentile(boot["P7b"], [2.5, 97.5])   # the 95% range
+gap = boot["P7b"] - boot["P7a"]                        # the gap, fake month by fake month</code></pre>
+            <p>
+                The middle 95% of a rule's 1,000 precisions is its 95%
+                <span class="term-wrap"><a class="term" href="glossary.html#confidence-interval" aria-describedby="tip-confidence-interval">confidence interval</a><span class="term-tip" role="tooltip" id="tip-confidence-interval">A range that the true value very likely sits in, worked out from a sample.</span></span>.
+                Because every rule is scored on the same fake month each time, two rules can be subtracted month by
+                month. If the range of that gap includes zero, I can't tell the rules apart.
+            </p>
+            <div class="callout">
+                <strong>Bugs I hit:</strong> my first loop appended all seven rules' results to every rule's list, so
+                each list held 7,000 mixed values and every range came out the same blur. Later, every rule's formula
+                check came out at about 1.1%. I was dividing by <code>alerts</code> left over from an earlier loop,
+                which held the last rule's count, 1,876, for every rule. Neither raised an error.
+            </div>
+        </section>
+
+        <section aria-labelledby="step-4">
+            <span class="step-label">Step 4</span>
+            <h2 id="step-4">The picture: results and findings</h2>
+            <p>Each rule's precision with its 95% range, from 1,000 resampled months:</p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Rule</th>
+                        <th scope="col">Alerts</th>
+                        <th scope="col">Precision</th>
+                        <th scope="col">95% range</th>
+                        <th scope="col">Width</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Baseline: $300 or more</td><td>12,148</td><td>11.5%</td><td>11.0% to 12.0%</td><td>1.0 pts</td></tr>
+                    <tr><td><a href="project1.html">P1</a>: night + over $300</td><td>3,600</td><td>33.3%</td><td>32.0% to 34.9%</td><td>2.9 pts</td></tr>
+                    <tr><td><a href="project2.html">P2</a>: + four risky categories</td><td>2,637</td><td>42.9%</td><td>41.1% to 44.8%</td><td>3.6 pts</td></tr>
+                    <tr class="highlight"><td><a href="project3.html">P3</a>: + within 30 minutes</td><td>689</td><td>64.9%</td><td>61.3% to 68.5%</td><td>7.2 pts</td></tr>
+                    <tr><td><a href="project6.html">P6</a>: $300+ and 10&times; faster than normal</td><td>1,208</td><td>34.4%</td><td>31.6% to 37.3%</td><td>5.7 pts</td></tr>
+                    <tr><td><a href="project7.html">P7a</a>: 24-hour spend $2,000+ and $300+</td><td>1,620</td><td>56.6%</td><td>54.5% to 58.9%</td><td>4.4 pts</td></tr>
+                    <tr><td><a href="project7.html">P7b</a>: night + over $300 + 24-hour spend $1,000+</td><td>1,876</td><td>56.8%</td><td>54.8% to 59.1%</td><td>4.3 pts</td></tr>
+                </tbody>
+            </table></div>
+            <p>And the three gaps I wanted to check:</p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Gap</th>
+                        <th scope="col">Average</th>
+                        <th scope="col">95% range of the gap</th>
+                        <th scope="col">Months the other rule won</th>
+                        <th scope="col">Verdict</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>P7b over P2</td><td>+13.9 pts</td><td>+12.3 to +15.6</td><td>0%</td><td>Real</td></tr>
+                    <tr class="highlight"><td>P7b over P7a</td><td>+0.2 pts</td><td>&minus;2.2 to +2.5</td><td>44%</td><td>A tie</td></tr>
+                    <tr><td>P3 over P7b</td><td>+8.1 pts</td><td>+4.7 to +11.7</td><td>0%</td><td>Real</td></tr>
+                </tbody>
+            </table></div>
+            <ul>
+                <li><strong>Fewer alerts, wider range.</strong> The baseline rests on 12,148 alerts and is pinned within
+                    half a point. P3 rests on 689, and its true precision could be anywhere from 61% to 68.5%. The swing
+                    shrinks with the square root of the alert count: 5.2 times the alerts gives about 2.3 times less
+                    swing.</li>
+                <li><strong>Two gaps are real.</strong> P7b beat Project 2 and P3 beat P7b in every one of the 1,000
+                    fake months. Even P3, the noisiest rule, stays ahead: its 8-point lead is far bigger than its
+                    noise.</li>
+                <li><strong>One gap is luck.</strong> P7b's 0.2-point lead over P7a is ten times smaller than the
+                    swing, and P7a won 44% of the fake months, close to a coin flip.</li>
+                <li><strong>The formula agrees.</strong> The textbook standard error, &radic;(p&nbsp;&times;&nbsp;(1&nbsp;&minus;&nbsp;p)&nbsp;&divide;&nbsp;alerts),
+                    matched the bootstrap for every rule (0.29 against 0.28 points for the baseline, 1.82 against 1.80
+                    for P3). The bootstrap's advantage is that it works for anything, not just a rate: dollars saved, a
+                    gap, a ratio.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="step-5">
+            <span class="step-label">Step 5</span>
+            <h2 id="step-5">Why it matters: business impact</h2>
+            <ul>
+                <li><strong>The rule I'd keep, and why.</strong> P7a and P7b tie on precision, so precision can't choose
+                    between them. Recall can: P7b catches 1,065 frauds to P7a's 917, a 6.9-point lead (95% range +5.1 to
+                    +8.7) that P7a didn't win in a single fake month. Same precision, about 150 more frauds caught, for
+                    256 more alerts.</li>
+                <li><strong>How I'd report a rule now.</strong> Never one number on its own: "56.8% precision, likely
+                    between 52.5% and 61%, from 1,876 alerts", using the card-level range from the cautions below. The alert count goes next to it, because it decides how
+                    sure the number is.</li>
+                <li><strong>Narrow rules need the most care.</strong> A rule with a few hundred alerts can look great or
+                    terrible by chance. Before replacing a rule, check the gap against the noise, the same check a
+                    champion/challenger test makes. I'll cover that properly in A/B testing, after statistics.</li>
+            </ul>
+            <div class="callout">
+                <strong>Cautions:</strong> the data is simulated. And resampling single transactions treats every
+                purchase as independent, but a card's frauds come in bursts. So I re-ran it resampling whole cards
+                (924 of them) instead. Every range roughly doubled: P7b's went from 4.3 to 8.4 points wide, and P3's
+                from 7.2 to 9.9. The verdicts didn't move, because both rules in a gap shift together within the same
+                fake month: the two big gaps stayed real, and P7b against P7a stayed a coin flip. The ranges in the
+                table above are the optimistic ones.
+            </div>
+        </section>
+
+        <section aria-labelledby="next-build">
+            <span class="step-label">Next build</span>
+            <h2 id="next-build">What I'd do next</h2>
+            <ul>
+                <li>Report the card-level ranges as the main numbers, since they're the honest ones.</li>
+                <li>Bootstrap the dollars of fraud caught, not only the count.</li>
+                <li>Put a range on <a href="project8.html">Project 8</a>'s gain from switching rules off in travel and
+                    misc_pos, to check it's more than luck.</li>
+            </ul>
+            <p class="feedback-note">Spotted something I missed, or would have built this rule differently? <a href="https://www.linkedin.com/in/dhruv-sharmaokstate" target="_blank" rel="noopener noreferrer">Tell me on LinkedIn</a>.</p>
+        </section>
+
+        </div>
+        </div>
+        </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built by hand with HTML and CSS while learning to code.</span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
+    </body>
+</html>

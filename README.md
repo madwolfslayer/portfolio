@@ -1,9 +1,9 @@
 # Dhruv Sharma: fraud strategy portfolio
 
 My portfolio site. I'm a fraud strategy leader (9+ years in fraud across banking,
-fintech and retail, including JPMorgan Chase and Navan) learning Python and Pandas
-in public. The site holds my fraud case studies, my Pandas guide, my SQL-to-Pandas
-practice and my learning log.
+fintech and retail, including JPMorgan Chase and Navan) learning Python, Pandas and NumPy
+in public. The site holds my fraud case studies, my Pandas and NumPy guides, my
+SQL-to-Pandas practice and my learning log.
 
 Live site: https://madwolfslayer.github.io/portfolio/
 
@@ -27,7 +27,9 @@ link is relative.
 | `project6.html` | Case study: tuning a velocity rule, one time window vs each card's own pace |
 | `project7.html` | Case study: a 24-hour spend window per card, and a leaderboard of every rule |
 | `project8.html` | Case study: every rule scored by merchant category, and an exclusion list tested on a second file |
+| `project9.html` | Case study: bootstrap ranges around every rule's precision, and which gaps between rules are real |
 | `pandas.html` | Pandas guide: one topic per article, mapped from SQL |
+| `numpy.html` | NumPy guide: arrays, broadcasting, random sampling, sorting and dot products |
 | `practice.html` | SQL to Pandas practice questions, plus SQL questions solved live on YouTube |
 | `lessons.html` | Learning log: Python basics through fraud examples |
 | `glossary.html` | Fraud glossary: terms in alphabetical order, with plain-English definitions |
@@ -40,7 +42,7 @@ link is relative.
 | `og-image.png` | 1200x630 preview image used when a page is shared on LinkedIn and other sites |
 | `apple-touch-icon.png` | Icon used when the site is saved to a phone's home screen |
 
-The data in the case studies and the Pandas guide comes from a public, simulated
+The data in the case studies and the guides comes from a public, simulated
 Kaggle dataset ([kartik2112/fraud-detection](https://www.kaggle.com/datasets/kartik2112/fraud-detection)).
 
 ## Preview locally

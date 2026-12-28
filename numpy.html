@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>NumPy for Fraud Analysts | Dhruv Sharma</title>
+        <meta name="description" content="A NumPy guide for fraud analysts: arrays, broadcasting, random sampling, sorting and dot products, each applied to 555,719 simulated card transactions, with the mistakes I made.">
+        <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/numpy.html">
+
+        <meta property="og:type" content="article">
+        <meta property="og:site_name" content="Dhruv Sharma">
+        <meta property="og:title" content="NumPy for Fraud Analysts | Dhruv Sharma">
+        <meta property="og:description" content="A NumPy guide for fraud analysts: arrays, broadcasting, random sampling, sorting and dot products, each applied to 555,719 simulated card transactions, with the mistakes I made.">
+        <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/numpy.html">
+        <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="NumPy for Fraud Analysts | Dhruv Sharma">
+        <meta name="twitter:description" content="A NumPy guide for fraud analysts: arrays, broadcasting, random sampling, sorting and dot products, each applied to 555,719 simulated card transactions, with the mistakes I made.">
+        <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+
+        <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="style.css?v=2026-12-26">
+        <script src="site.js?v=2026-12-22" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-nav">
+            <a class="brand" href="index.html">
+                <svg class="brand-mark" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><rect x="4" y="0" width="7" height="6" rx="1.5"/><rect x="15" y="0" width="7" height="6" rx="1.5"/><rect x="0" y="4" width="26" height="18" rx="3"/></svg>
+                Dhruv Sharma
+            </a>
+            <nav aria-label="Main">
+                <a href="projects.html">Projects</a>
+                <a href="lessons.html">Learning Log</a>
+                <a href="pandas.html">Pandas</a>
+                <a href="numpy.html" aria-current="page">NumPy</a>
+                <a href="practice.html">Practice</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <main id="main">
+        <section class="band page-head">
+            <div class="wrap studs">
+                <h1>NumPy for Fraud Analysts</h1>
+                <p class="hero-sub">After <a href="pandas.html">Pandas</a>, I learned the library underneath it. Every Pandas column is a NumPy array with a name and an index attached, so most of this was about seeing what Pandas had been doing for me. Each topic is applied to the same public, simulated dataset of 555,719 card transactions, and ends with the mistake I actually made.</p>
+            </div>
+        </section>
+
+        <div class="read">
+
+        <ol class="toc">
+            <li><a href="#arrays">Arrays: what a Pandas column really is</a></li>
+            <li><a href="#broadcasting">Speed and broadcasting: whole columns at once, and shapes that have to fit</a></li>
+            <li><a href="#random-sampling">Random sampling: how much a fraud rate swings by luck</a></li>
+            <li><a href="#copies-sorting">Copies, missing values and sorting: are the biggest purchases fraud?</a></li>
+            <li><a href="#dot-products">Dot products: a fraud score, and why adding can't make an AND</a></li>
+        </ol>
+
+        <!-- ================= ARRAYS ================= -->
+        <article class="lesson" id="arrays">
+            <span class="card-label">NumPy &middot; Arrays</span>
+            <h2>Arrays: what a Pandas column really is</h2>
+            <p>
+                An array looks like a Python list, but it holds one type of value, packed side by side in memory, and
+                maths on it applies to every item at once. Pull a column out of a Pandas table and that's what you get:
+                <code>amt</code> came back as 555,719 decimal numbers with shape <code>(555719,)</code>, one dimension,
+                and no index.
+            </p>
+
+            <div class="table-wrap"><table class="mapping">
+                <thead>
+                    <tr><th>Pandas</th><th>NumPy</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>df["amt"]</code></td><td><code>amt = df["amt"].to_numpy()</code></td></tr>
+                    <tr><td><code>df[df["amt"] &gt;= 300]</code></td><td><code>amt[amt &gt;= 300]</code>: the same True/False mask</td></tr>
+                    <tr><td><code>s.quantile([0.5, 0.9])</code></td><td><code>np.percentile(a, [50, 90])</code>: 0 to 100, not 0 to 1</td></tr>
+                    <tr><td><code>df.sum()</code> / <code>df.sum(axis=1)</code></td><td><code>a.sum(axis=0)</code> per column / <code>a.sum(axis=1)</code> per row</td></tr>
+                    <tr><td><code>s.value_counts()</code></td><td><code>np.unique(a, return_counts=True)</code></td></tr>
+                    <tr><td><code>CASE WHEN amt &gt;= 300 THEN 'alert' ELSE 'pass' END</code> (SQL)</td><td><code>np.where(amt &gt;= 300, "alert", "pass")</code></td></tr>
+                </tbody>
+            </table></div>
+
+            <span class="code-label">NumPy</span>
+<pre><code>amt   = fraud_data["amt"].to_numpy()
+fraud = fraud_data["is_fraud"].to_numpy()
+
+alert = amt &gt;= 300               # True/False for all 555,719 purchases
+alert.sum()                      # alerts: True counts as 1
+fraud[alert].sum()               # frauds caught
+fraud[alert].mean()              # precision: the mean of 0s and 1s is the share of 1s
+fraud[alert].sum() / fraud.sum() # recall</code></pre>
+            <p>
+                Four lines, no table, and the same numbers as <a href="project1.html">Project 1</a>'s $300 baseline:
+                12,148 alerts, 1,399 caught, 11.5% precision, 65.2% recall. Pandas had been running NumPy underneath
+                all along.
+            </p>
+            <div class="callout">
+                <strong>Mistakes I made:</strong> I wrote <code>fraud_data.to_numpy("amt")</code>, and Python said
+                <code>data type 'amt' not understood</code>: <code>to_numpy()</code> takes a data type, not a column, so
+                the column is picked first. Then I counted alerts with <code>.count()</code>, which is Pandas only. And
+                <code>1399 / alert</code> divided 1,399 by every single True and False, giving 555,719 answers, most of
+                them infinity (anything divided by False, which counts as 0). Dividing by <code>alert.sum()</code>, one
+                number, fixed it.
+            </div>
+            <div class="callout">
+                <strong>What the data said:</strong> the median fraud is $372 and the median normal purchase $47, about
+                8 times smaller. But the normal 99th percentile is $482, so about 5,500 good purchases sit above it,
+                more than all 2,145 frauds in the file. That's why an amount on its own can't get much past 11%
+                precision. Fraud also stops early: 99% of it is under $1,160.
+            </div>
+        </article>
+
+        <!-- ================= BROADCASTING ================= -->
+        <article class="lesson" id="broadcasting">
+            <span class="card-label">NumPy &middot; Vectorizing</span>
+            <h2>Speed and broadcasting: whole columns at once, and shapes that have to fit</h2>
+            <p>
+                I timed the same job two ways: multiplying every amount by 1.18, once with a Python loop and once as
+                one array. NumPy was about 8 times faster (7.5 to 11 times across runs; very short timings are noisy).
+                The loop checks each value's type one at a time; NumPy already knows every value is a decimal and runs
+                one tight loop in C. It's the same reason <code>apply</code> was slow in Pandas: it's a Python loop in
+                disguise.
+            </p>
+
+            <span class="code-label">NumPy</span>
+<pre><code>amounts = np.array([[10, 250, 40],      # card 1: three purchases
+                    [900, 15, 60]])     # card 2
+
+amounts.sum(axis=0)                     # [910 265 100]  one total per column
+amounts.sum(axis=1)                     # [300 975]      one total per card
+
+card_avg = amounts.mean(axis=1, keepdims=True)   # shape (2, 1)
+amounts - card_avg                      # each purchase vs its own card's average</code></pre>
+            <p>
+                <code>axis</code> is the direction you squash: <code>axis=0</code> squashes the rows together and leaves
+                one answer per column; <code>axis=1</code> squashes across a row. The last line is broadcasting: a
+                <code>(2, 1)</code> column of averages is stretched across the 3 purchases, so card 1's $250 becomes
+                +150 and card 2's $900 becomes +575. In Pandas that took <code>groupby().transform()</code>.
+            </p>
+            <div class="callout">
+                <strong>Gotcha:</strong> without <code>keepdims=True</code>, the averages come back as shape
+                <code>(2,)</code> and NumPy refuses: <code>operands could not be broadcast together with shapes (2,3)
+                (2,)</code>. Shapes are compared from the right, and each pair must match or be 1. Two averages lined up
+                against three columns don't fit. My first try at showing that error printed the word "error" outside the
+                <code>try</code>, so it printed whether or not anything failed. <code>except Exception as e:
+                print(e)</code> shows the real message, which is the useful part.
+            </div>
+        </article>
+
+        <!-- ================= RANDOM SAMPLING ================= -->
+        <article class="lesson" id="random-sampling">
+            <span class="card-label">NumPy &middot; Random numbers</span>
+            <h2>Random sampling: how much a fraud rate swings by luck</h2>
+            <p>
+                The true fraud rate in the file is 0.39%. I pretended I could only check 1,000 random transactions,
+                worked out their fraud rate, and repeated that 1,000 times. Nothing about the fraud changed between the
+                samples, only which 1,000 rows were picked.
+            </p>
+
+            <span class="code-label">NumPy</span>
+<pre><code>rng = np.random.default_rng(42)          # the seed: the same "random" numbers on every run
+
+sample_rates = np.array([
+    fraud[rng.choice(len(fraud), size=1000, replace=False)].mean()
+    for _ in range(1000)
+])
+np.percentile(sample_rates, [2.5, 97.5])   # the middle 95% of samples</code></pre>
+
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">1,000 samples of 1,000 transactions</th>
+                        <th scope="col">Fraud rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>True rate, whole file</td><td>0.39%</td></tr>
+                    <tr><td>Average of the samples</td><td>0.39%</td></tr>
+                    <tr><td>Lowest sample</td><td>0.0% (16 samples found no fraud at all)</td></tr>
+                    <tr><td>Highest sample</td><td>1.2%, three times the true rate</td></tr>
+                    <tr class="highlight"><td>Middle 95% of samples</td><td>0.1% to 0.8%</td></tr>
+                </tbody>
+            </table></div>
+            <p>
+                The samples' typical swing was 0.19 points. That is the
+                <span class="term-wrap"><a class="term" href="glossary.html#standard-error" aria-describedby="tip-standard-error">standard error</a><span class="term-tip" role="tooltip" id="tip-standard-error">How much a number worked out from a sample would typically move if you took the sample again.</span></span>,
+                and the textbook formula, &radic;(p&nbsp;&times;&nbsp;(1&nbsp;&minus;&nbsp;p)&nbsp;&divide;&nbsp;n), predicts
+                0.20 without any simulation. I'll meet that formula properly in statistics; this was the first time I saw
+                it come true.
+            </p>
+            <div class="callout callout-insight">
+                <strong>Fraud takeaway:</strong> if someone checks 1,000 transactions, sees 0.8% fraud and says fraud
+                has doubled, chance alone does that often: 45 of my 1,000 samples, about 1 in 22, came out at 0.8% or
+                more with nothing changed. With rare events like fraud, small samples swing wildly. This is the idea
+                behind <a href="project9.html">Project 9</a>.
+            </div>
+        </article>
+
+        <!-- ================= COPIES, NaN, SORTING ================= -->
+        <article class="lesson" id="copies-sorting">
+            <span class="card-label">NumPy &middot; Copies and sorting</span>
+            <h2>Copies, missing values and sorting: are the biggest purchases fraud?</h2>
+
+            <h3>1. Views and copies</h3>
+            <span class="code-label">NumPy</span>
+<pre><code>a = np.arange(12)
+b = a[0:3];  b[0] = 999      # a slice is a VIEW: a[0] is now 999 too
+
+a = np.arange(12)
+c = a[a &lt; 3]; c[0] = 999     # a mask makes a COPY: a is unchanged
+d = a[0:3].copy()            # .copy() forces a copy</code></pre>
+            <p>
+                A slice is a window onto the same memory, so changing it changes the original, silently. That's the
+                problem behind Pandas' <code>SettingWithCopyWarning</code>: Pandas can't tell whether you meant to change
+                the original table or a throwaway copy, and <code>df.loc[mask, "col"] = value</code> is the safe form.
+            </p>
+            <div class="callout">
+                <strong>Mistake I made:</strong> I created <code>a</code> once and ran all three experiments on it. The
+                first one set <code>a[0]</code> to 999, so the other two printed 999 as well and looked like they had
+                changed it too. Each experiment needs a fresh start, or a leftover change looks like a result.
+            </div>
+
+            <h3>2. Missing values</h3>
+            <p>
+                One NaN turns a NumPy <code>sum()</code> or <code>mean()</code> into NaN; <code>np.nansum</code> and
+                <code>np.nanmean</code> skip it. Pandas skips NaN by default, which is why I'd never seen this before.
+                And <code>np.nan == np.nan</code> is False, because one unknown isn't known to equal another, so
+                missing values are found with <code>np.isnan()</code>, never with <code>==</code>.
+            </p>
+
+            <h3>3. Sorting with argsort</h3>
+            <span class="code-label">NumPy</span>
+<pre><code>order = np.argsort(amt)[::-1]    # POSITIONS, biggest amount first
+fraud[order[:10]]                # the fraud flags of the 10 biggest purchases</code></pre>
+            <p>
+                <code>argsort</code> returns positions, not values, so the order found on one array can be used on
+                another: sort by amount, read the fraud flags. The answer surprised me.
+            </p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Biggest purchases in the file</th>
+                        <th scope="col">Frauds among them</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="highlight"><td>Top 10 ($12,882 to $22,768)</td><td>0</td></tr>
+                    <tr><td>Top 100</td><td>0</td></tr>
+                    <tr><td>Top 1,000</td><td>14 (1.4%)</td></tr>
+                    <tr><td>Everything at $300 or more, for comparison</td><td>11.5%</td></tr>
+                </tbody>
+            </table></div>
+            <div class="callout callout-insight">
+                <strong>Fraud takeaway:</strong> risk rises with the amount up to about $1,200, then falls. The very
+                biggest purchases are some of the safest in the file. A score that treats "more money" as "more risk"
+                forever would put them at the top of the alert queue, which is why the score in the next topic caps
+                the amount at $1,200.
+            </div>
+        </article>
+
+        <!-- ================= DOT PRODUCTS ================= -->
+        <article class="lesson" id="dot-products">
+            <span class="card-label">NumPy &middot; Matrix maths</span>
+            <h2>Dot products: a fraud score, and why adding can't make an AND</h2>
+            <p>
+                Every rule I'd built was a yes/no filter. A score works differently: every purchase gets points, and
+                the analysts review the highest scores first. A dot product does that for every row at once, and it's
+                the maths inside logistic regression and every layer of a neural network.
+            </p>
+
+            <span class="code-label">NumPy</span>
+<pre><code>amt_capped = np.clip(amt, 0, 1200) / 100       # amount in hundreds, capped at $1,200
+night = np.isin(hour, [22, 23, 0, 1, 2, 3]).astype(int)
+risky = fraud_data["category"].isin(["shopping_net", "misc_net",
+                                     "grocery_pos", "shopping_pos"]).to_numpy().astype(int)
+
+X = np.column_stack([amt_capped, night, risky])   # 555,719 rows x 3 features
+w = np.array([1, 3, 1])                           # points per feature
+score = X @ w                                     # one score per purchase
+
+top = np.argsort(score)[::-1][:3600]              # the same budget as Project 1: 3,600 alerts
+fraud[top].mean()                                 # precision</code></pre>
+            <p>
+                To compare a score with a rule fairly, I gave it the same number of alerts as
+                <a href="project1.html">Project 1</a>'s night rule and counted what each catches:
+            </p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">The same 3,600 alerts</th>
+                        <th scope="col">Caught</th>
+                        <th scope="col">Precision</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Project 1 rule: night AND over $300</td><td>1,200</td><td>33.3%</td></tr>
+                    <tr><td>Score: amount + 3 &times; night + risky category</td><td>1,005</td><td>27.9%</td></tr>
+                    <tr><td>Score: amount + 5 &times; night + risky category</td><td>985</td><td>27.4%</td></tr>
+                    <tr><td>Interaction: amount &times; night</td><td>1,200</td><td>33.3%</td></tr>
+                    <tr><td>Interaction plus half a point for a risky category</td><td>1,254</td><td>34.8%</td></tr>
+                    <tr class="highlight"><td>Score: amount + 10 &times; night + risky category</td><td>1,291</td><td>35.9%</td></tr>
+                </tbody>
+            </table></div>
+            <p>
+                The first score knows more than the rule, the category, and still caught 195 fewer frauds. The reason
+                is that a sum lets one strong feature make up for a missing one. A $1,100 daytime purchase scores 11; a
+                $350 night purchase scores 6.5. The AND would never alert on the first, but the score ranks it higher.
+                1,669 of the score's 3,600 alerts were daytime purchases, and only 8% of those were fraud.
+            </p>
+            <div class="callout callout-insight">
+                <strong>What it taught me about models:</strong> two things beat the rule. A night weight of 10, close to
+                the biggest capped amount of 12, pushed night purchases so far up that all 3,600 top scores were at
+                night: an AND in disguise, but one I found by trial and error. An interaction feature, amount &times; night, scores amount only at
+                night. A straight-line model, like linear or
+                <span class="term-wrap"><a class="term" href="glossary.html#logistic-regression" aria-describedby="tip-logistic-regression">logistic regression</a><span class="term-tip" role="tooltip" id="tip-logistic-regression">A simple statistical model that estimates the probability of a yes-or-no outcome, such as fraud or not fraud.</span></span>,
+                can only add things up, so someone has to build features like that by hand. Decision trees and neural
+                networks learn ANDs by themselves, and training picks the weights instead of me guessing them.
+            </div>
+            <div class="callout">
+                <strong>Mistakes I made:</strong> <code>hour.isin(...)</code> failed because <code>isin</code> is a
+                Pandas method; on an array it's <code>np.isin(hour, [...])</code>. And I typed one category as
+                "shopping_amt". That raised no error: <code>isin</code> simply matched nothing, and the score would have
+                quietly lost shopping_net, the riskiest category of all. A typo in a value never complains.
+            </div>
+        </article>
+        </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built by hand with HTML and CSS while learning to code.</span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
+    </body>
+</html>

@@ -40,6 +40,7 @@
                 <a href="projects.html">Projects</a>
                 <a href="lessons.html">Learning Log</a>
                 <a href="pandas.html">Pandas</a>
+                <a href="numpy.html">NumPy</a>
                 <a href="practice.html">Practice</a>
                 <a href="glossary.html" aria-current="page">Glossary</a>
                 <a href="index.html#connect">Connect</a>
@@ -103,6 +104,14 @@
                     <p class="term-def">The first 6 to 8 digits of a card number. They identify the bank that issued the card, and usually the card type and country.</p>
                     <p class="term-why"><strong>Why it matters in fraud:</strong> grouping activity by BIN can reveal attacks aimed at one issuer's cards, and fraudsters use known BINs to generate card numbers for card testing.</p>
                 </article>
+
+                <article class="term-entry brick-blue" id="bootstrap">
+                    <span class="card-label">Measurement</span>
+                    <h3>Bootstrap</h3>
+                    <p class="term-def">A way to measure how much a result could move by luck, by recomputing it many times on data resampled from your own. Each resample picks rows at random, with replacement, so it acts like a slightly different month of data.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> a rule's precision comes from one month of alerts. The bootstrap shows how far it could swing, and whether one rule really beats another or only looks better by chance.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="project9.html#step-3">Project 9, Step 3</a></p>
+                </article>
             </div>
         </section>
 
@@ -139,6 +148,14 @@
                     <h3>Chargeback</h3>
                     <p class="term-def">When a cardholder disputes a transaction and the card issuer reverses it, taking the money back from the merchant.</p>
                     <p class="term-why"><strong>Why it matters in fraud:</strong> chargebacks are one of the main ways fraud is confirmed after the fact. Merchants lose the money and pay fees, and a high chargeback rate can bring penalties from the card networks.</p>
+                </article>
+
+                <article class="term-entry brick-blue" id="confidence-interval">
+                    <span class="card-label">Measurement</span>
+                    <h3>Confidence interval</h3>
+                    <p class="term-def">A range that the true value very likely sits in, worked out from a sample. A 95% confidence interval is built so that it captures the true value 95 times out of 100.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> "56.8% precision, likely between 52.5% and 61%" is more honest than "56.8%", and a rule with few alerts has a much wider range than one with many.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="project9.html#step-4">Project 9, Step 4</a></p>
                 </article>
             </div>
         </section>
@@ -225,7 +242,7 @@
                     <h3>Logistic regression</h3>
                     <p class="term-def">A simple statistical model that estimates the probability of a yes-or-no outcome, such as fraud or not fraud, from several inputs at once.</p>
                     <p class="term-why"><strong>Why it matters in fraud:</strong> it is a common first model because it is fast to build and easy to explain, which helps when a decision has to be justified to a customer or a regulator.</p>
-                    <p class="term-used"><strong>Used in:</strong> <a href="project1.html#next-build">Project 1, Next build</a></p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="project1.html#next-build">Project 1, Next build</a>, <a href="numpy.html#dot-products">NumPy guide: dot products</a></p>
                 </article>
 
                 <article class="term-entry brick-red" id="lookahead">
@@ -344,6 +361,14 @@
                     <h3>Smishing <span class="term-expand">(SMS phishing)</span></h3>
                     <p class="term-def">Phishing by text message, such as a fake delivery notice or bank alert with a link to a fake website.</p>
                     <p class="term-why"><strong>Why it matters in fraud:</strong> texts feel personal and urgent, and links are hard to check on a phone, which makes this a common route to stolen card details and account takeover.</p>
+                </article>
+
+                <article class="term-entry brick-blue" id="standard-error">
+                    <span class="card-label">Measurement</span>
+                    <h3>Standard error</h3>
+                    <p class="term-def">How much a number worked out from a sample would typically move if you took the sample again. For a rate, it shrinks with the square root of the sample size: four times the data halves it.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> fraud is rare, so fraud rates from small samples swing a lot. A jump smaller than a couple of standard errors is often just noise.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="numpy.html#random-sampling">NumPy guide: random sampling</a>, <a href="project9.html#step-4">Project 9, Step 4</a></p>
                 </article>
 
                 <article class="term-entry brick-red" id="synthetic-identity">

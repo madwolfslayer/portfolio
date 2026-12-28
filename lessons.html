@@ -4,13 +4,13 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Learning Log | Dhruv Sharma</title>
-        <meta name="description" content="Python basics taught through fraud examples: if statements, functions, loops and Pandas, with the mistakes I made along the way.">
+        <meta name="description" content="Python basics taught through fraud examples: if statements, functions, loops, Pandas and NumPy, with the mistakes I made along the way.">
         <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/lessons.html">
 
         <meta property="og:type" content="article">
         <meta property="og:site_name" content="Dhruv Sharma">
         <meta property="og:title" content="Learning Log | Dhruv Sharma">
-        <meta property="og:description" content="Python basics taught through fraud examples: if statements, functions, loops and Pandas, with the mistakes I made along the way.">
+        <meta property="og:description" content="Python basics taught through fraud examples: if statements, functions, loops, Pandas and NumPy, with the mistakes I made along the way.">
         <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/lessons.html">
         <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
         <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
         <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Learning Log | Dhruv Sharma">
-        <meta name="twitter:description" content="Python basics taught through fraud examples: if statements, functions, loops and Pandas, with the mistakes I made along the way.">
+        <meta name="twitter:description" content="Python basics taught through fraud examples: if statements, functions, loops, Pandas and NumPy, with the mistakes I made along the way.">
         <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
 
         <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
@@ -41,6 +41,7 @@
                 <a href="projects.html">Projects</a>
                 <a href="lessons.html" aria-current="page">Learning Log</a>
                 <a href="pandas.html">Pandas</a>
+                <a href="numpy.html">NumPy</a>
                 <a href="practice.html">Practice</a>
                 <a href="glossary.html">Glossary</a>
                 <a href="index.html#connect">Connect</a>
@@ -62,6 +63,7 @@
             <li><a href="#functions">Functions: a reusable rule</a></li>
             <li><a href="#loops">Lists and loops: scoring many transactions</a></li>
             <li><a href="#pandas">Pandas: finding hidden bias in missing data</a></li>
+            <li><a href="#numpy">NumPy: how much a fraud rate moves by chance</a></li>
         </ol>
 
         <article class="lesson" id="if-statements">
@@ -175,6 +177,27 @@ print(titanic.groupby(["age_group"])["survived"].mean())
 print(titanic[titanic["age_group"] == "Unknown"].value_counts("pclass"))
 
 print(titanic[titanic["age_group"] == "Unknown"].value_counts(["pclass", "sex"]))</code></pre>
+        </article>
+
+        <article class="lesson" id="numpy">
+            <span class="card-label">Lesson 5 &middot; NumPy</span>
+            <h2>NumPy: how much a fraud rate moves by chance</h2>
+            <p>I took 1,000 random samples of 1,000 transactions each from the fraud test file and worked out the fraud rate in every one. The true rate is about 0.39%, and the samples averaged 0.386%. But single samples ranged from 0% to 1.2%, and 16 of them had no fraud at all. The middle 95% fell between 0.1% and 0.8%.</p>
+            <div class="callout callout-insight">
+                <strong>Fraud takeaway:</strong> a small sample can show double the real fraud rate, or none, by pure chance. Before trusting a rate from a small month or a narrow rule, check its <span class="term-wrap"><a class="term" href="glossary.html#standard-error" aria-describedby="tip-standard-error">standard error</a><span class="term-tip" role="tooltip" id="tip-standard-error">How much a number worked out from a sample would typically move if you took the sample again.</span></span>. More in my <a href="numpy.html#random-sampling">NumPy guide</a>.
+            </div>
+<pre><code>amt = fraud_data_test["amt"].to_numpy()
+fraud = fraud_data_test["is_fraud"].to_numpy()
+
+rng = np.random.default_rng(42)
+sample_rates = np.array([fraud[rng.choice(len(fraud), size = 1000, replace = False)].mean() for x in range(1000) ])
+
+print(sample_rates.mean())
+print(sample_rates.std())
+print(sample_rates.min())
+print(sample_rates.max())
+print(np.percentile(sample_rates, [2.5,97.5]))
+print((sample_rates==0).sum())</code></pre>
         </article>
         </div>
         </main>
