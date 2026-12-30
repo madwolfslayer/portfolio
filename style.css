@@ -361,8 +361,8 @@ strong { font-weight: 650; }
 }
 /* Fewer, wider cards per row: wraps to a new row instead of squeezing */
 .card-grid-roomy { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
-.card-grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
-.guides-wrap { max-width: 880px; }
+.card-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .card-grid-3 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); } }
 .guides-next { margin-top: var(--sp-4); }
 
 .card {
