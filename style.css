@@ -772,6 +772,13 @@ a.term:hover { color: var(--blue); }
 
 @media (max-width: 600px) {
     body { font-size: 1rem; }
+    /* Phones: the hero text is taller here, so start the photo lower (keeps the face clear of the buttons) */
+    .hero-photo {
+        background-image: linear-gradient(var(--navy) 150px, rgba(10, 17, 32, 0.55) 260px, rgba(10, 17, 32, 0.2) 700px, var(--navy) 1000px), url("hero-beach.jpg");
+        background-size: 100% 1030px, auto 880px;
+        background-position: 0 0, 50% 150px;
+    }
+    .hero-gap { height: 380px; }
     .site-nav { position: static; padding-block: 12px 6px; }
     .site-nav nav { gap: 0 16px; flex-wrap: wrap; width: 100%; }
     .site-nav nav a { font-size: 0.9rem; flex: none; }
