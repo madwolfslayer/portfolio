@@ -17,8 +17,9 @@ link is relative.
 
 | File | What it is |
 |---|---|
-| `index.html` | Home: intro over a photo, resume at a glance, key figures, about, experience, skills (incl. AI tools), what I'm building now, contact |
-| `projects.html` | All case studies, the 23% / 84% readout, and links to the learning pages |
+| `index.html` | Home: intro and resume at a glance, results at JPMorgan Chase, featured case studies, leadership, experience, skills, about, what I'm building now, contact |
+| `fraudlab.html`, `fraudlab.js`, `fraudlab-data.js` | Fraud Lab: an interactive review simulator for the night-time rule, on simulated data (no external calls) |
+| `projects.html` | Featured decisions, all case studies, the 23% / 84% readout, and links to the learning pages |
 | `project1.html` | Case study: Night-time fraud rule, finding the right amount threshold |
 | `project2.html` | Case study: adding merchant category to the night-time rule |
 | `project3.html` | Case study: velocity (time since the card's last purchase) as a priority signal |

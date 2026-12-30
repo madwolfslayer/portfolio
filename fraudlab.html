@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Fraud Lab: When Does Reviewing an Alert Cost More Than It Saves? | Dhruv Sharma</title>
+        <meta name="description" content="An interactive fraud review simulator on simulated card transactions: set a night-time rule threshold, review costs, customer friction and daily review capacity, and see the net benefit of each threshold.">
+        <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/fraudlab.html">
+
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Dhruv Sharma">
+        <meta property="og:title" content="Fraud Lab: When Does Reviewing an Alert Cost More Than It Saves? | Dhruv Sharma">
+        <meta property="og:description" content="An interactive fraud review simulator on simulated card transactions: set a night-time rule threshold, review costs, customer friction and daily review capacity, and see the net benefit of each threshold.">
+        <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/fraudlab.html">
+        <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Fraud Lab: When Does Reviewing an Alert Cost More Than It Saves? | Dhruv Sharma">
+        <meta name="twitter:description" content="An interactive fraud review simulator on simulated card transactions: set a night-time rule threshold, review costs, customer friction and daily review capacity, and see the net benefit of each threshold.">
+        <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+
+        <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="style.css?v=2026-12-31">
+        <script src="site.js?v=2026-12-31" defer></script>
+        <script src="fraudlab-data.js?v=2026-12-31" defer></script>
+        <script src="fraudlab.js?v=2026-12-31" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-nav">
+            <a class="brand" href="index.html">
+                <svg class="brand-mark" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><rect x="4" y="0" width="7" height="6" rx="1.5"/><rect x="15" y="0" width="7" height="6" rx="1.5"/><rect x="0" y="4" width="26" height="18" rx="3"/></svg>
+                Dhruv Sharma
+            </a>
+            <nav aria-label="Main">
+                <a href="projects.html">Projects</a>
+                <a href="fraudlab.html" aria-current="page">Fraud Lab</a>
+                <a href="index.html#leadership">Leadership</a>
+                <a href="index.html#experience">Experience</a>
+                <details class="nav-menu">
+                    <summary>Learning Hub</summary>
+                    <div class="nav-menu-panel">
+                        <a href="lessons.html">Learning Log</a>
+                        <a href="guides.html">Guides</a>
+                        <a href="practice.html">Practice</a>
+                        <a href="glossary.html">Glossary</a>
+                    </div>
+                </details>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <main id="main">
+        <section class="band page-head page-head-wide">
+            <div class="wrap studs">
+                <span class="card-label">Fraud Lab &middot; <span class="sim-tag">Simulated data</span></span>
+                <h1>Fraud Lab: When Does Reviewing an Alert Cost More Than It Saves?</h1>
+                <p class="tagline">Change the rule, the costs and the review team&rsquo;s capacity, and see which threshold earns the most</p>
+            </div>
+        </section>
+
+        <div class="read read-wide lab">
+
+        <div class="callout">
+            <strong>Simulated, not employer results.</strong> Everything here runs on 555,719 simulated card transactions from a
+            public dataset (June 21 to December 31, 2020, in US dollars). The costs are assumptions you can change. None of it
+            comes from JPMorgan Chase, Navan or any real customer.
+        </div>
+
+        <section aria-labelledby="lab-try">
+            <h2 id="lab-try">Try it</h2>
+            <p>
+                The rule is the night-time rule from <a href="project1.html">Project 1</a>: flag any purchase between 10 pm and
+                4 am at or above an amount threshold. Each night&rsquo;s alerts go into a review queue. Reviewers take the biggest
+                amounts first, up to the night&rsquo;s capacity, and anything left over passes without review.
+            </p>
+
+            <form id="lab-form" class="lab-controls" novalidate hidden>
+                <div class="lab-field lab-field-wide">
+                    <label for="lab-threshold">Amount threshold: <output id="lab-threshold-out" for="lab-threshold">$300</output> and above</label>
+                    <input type="range" id="lab-threshold" min="150" max="1000" step="50" value="300" aria-describedby="lab-threshold-hint">
+                    <span class="lab-hint" id="lab-threshold-hint">Tested from $150 to $1,000 in $50 steps. Project 1 chose $300.</span>
+                </div>
+                <div class="lab-field">
+                    <label for="lab-review">Cost per review ($)</label>
+                    <input type="number" id="lab-review" min="0" step="1" value="10" inputmode="decimal" aria-describedby="lab-review-hint">
+                    <span class="lab-hint" id="lab-review-hint">Paid on every reviewed alert. Project 11 assumed $10.</span>
+                </div>
+                <div class="lab-field">
+                    <label for="lab-friction">Cost per good customer reviewed ($)</label>
+                    <input type="number" id="lab-friction" min="0" step="1" value="25" inputmode="decimal" aria-describedby="lab-friction-hint">
+                    <span class="lab-hint" id="lab-friction-hint">Friction on top of the review: a held payment, a call, some goodwill. $25 is one of the values Project 11 tested.</span>
+                </div>
+                <div class="lab-field">
+                    <label for="lab-capacity">Reviews per night</label>
+                    <input type="number" id="lab-capacity" min="0" step="1" value="50" inputmode="numeric" aria-describedby="lab-capacity-hint">
+                    <span class="lab-hint" id="lab-capacity-hint">50 covers the busiest night at $300 (46 alerts). It resets every night.</span>
+                </div>
+                <div class="lab-field">
+                    <label for="lab-prevention">Share of reviewed fraud dollars stopped (%)</label>
+                    <input type="number" id="lab-prevention" min="0" max="100" step="5" value="100" inputmode="numeric" aria-describedby="lab-prevention-hint">
+                    <span class="lab-hint" id="lab-prevention-hint">Project 11 counted a caught fraud as fully saved (100%). Real reviews stop less.</span>
+                </div>
+                <div class="lab-field lab-field-wide lab-buttons">
+                    <button type="button" class="btn btn-ghost" id="lab-reset">Reset to the defaults</button>
+                </div>
+            </form>
+
+            <!-- Shown when JavaScript runs -->
+            <div id="lab-live" hidden>
+                <p class="lab-summary" id="lab-summary" aria-live="polite"></p>
+
+                <h3>Your choice against the baseline and the best tested option</h3>
+                <p class="lab-hint">The baseline is Project 1&rsquo;s $300 rule under your same costs and capacity.</p>
+                <div class="table-wrap"><table class="lab-table">
+                    <thead><tr><th scope="col">Measure</th><th scope="col" id="lab-col-sel">Your choice</th><th scope="col">Baseline: $300+</th><th scope="col" id="lab-col-best">Best tested</th></tr></thead>
+                    <tbody id="lab-compare-body"></tbody>
+                </table></div>
+
+                <figure class="lab-figure">
+                    <svg id="lab-chart" role="img" aria-labelledby="lab-chart-title" focusable="false"><title id="lab-chart-title">Net benefit by threshold</title></svg>
+                    <figcaption>Net benefit at each tested threshold under your assumptions. The bigger dot is your choice; the zero line is doing nothing. Hover a dot for its numbers, or open the table below.</figcaption>
+                </figure>
+                <details class="lab-details">
+                    <summary>Show the chart as a table</summary>
+                    <div class="table-wrap"><table class="lab-table">
+                        <thead><tr><th scope="col">Threshold</th><th scope="col">Reviewed</th><th scope="col">Not reviewed</th><th scope="col">Good customers reviewed</th><th scope="col">Prevented</th><th scope="col">Costs</th><th scope="col">Net benefit</th></tr></thead>
+                        <tbody id="lab-rows-body"></tbody>
+                    </table></div>
+                </details>
+            </div>
+
+            <!-- Shown when JavaScript doesn't run: a worked example at the defaults -->
+            <div id="lab-static">
+                <p class="lab-summary">The simulator needs JavaScript. Here is the same calculation at the default settings: $10 a review, $25 per good customer reviewed, 50 reviews a night and 100% of reviewed fraud dollars stopped.</p>
+                <div class="table-wrap"><table class="lab-table">
+                    <thead><tr><th scope="col">Measure</th><th scope="col">$300+ (Project 1)</th><th scope="col">$250+ (best tested)</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Alerts flagged</th><td>3,600</td><td>4,459</td></tr>
+                        <tr><th scope="row">Alerts reviewed</th><td>3,600</td><td>4,458</td></tr>
+                        <tr><th scope="row">Alerts not reviewed (they pass)</th><td>0</td><td>1</td></tr>
+                        <tr><th scope="row">Good customers reviewed</th><td>2,400</td><td>3,115</td></tr>
+                        <tr><th scope="row">Frauds reviewed</th><td>1,200</td><td>1,343</td></tr>
+                        <tr><th scope="row">Fraud dollars reviewed</th><td>$902,362</td><td>$942,567</td></tr>
+                        <tr><th scope="row">Dollar capture (of all fraud dollars)</th><td>79.6%</td><td>83.2%</td></tr>
+                        <tr><th scope="row">Estimated prevented loss</th><td>$902,362</td><td>$942,567</td></tr>
+                        <tr><th scope="row">Review costs</th><td>$36,000</td><td>$44,580</td></tr>
+                        <tr><th scope="row">Customer friction costs</th><td>$60,000</td><td>$77,875</td></tr>
+                        <tr class="highlight"><th scope="row">Net benefit</th><td>$806,362</td><td>$820,112</td></tr>
+                    </tbody>
+                </table></div>
+                <p>
+                    Worked through for $300: 3,600 reviews &times; $10 = $36,000, plus 2,400 good customers &times; $25 = $60,000.
+                    The 1,200 frauds reviewed add up to $902,362, all stopped at 100%. Net: $902,362 &minus; $36,000 &minus;
+                    $60,000 = $806,362.
+                </p>
+            </div>
+        </section>
+
+        <section aria-labelledby="lab-how">
+            <h2 id="lab-how">How it works</h2>
+            <ol>
+                <li><strong>Alerts.</strong> Every purchase between 10 pm and 4 am at or above the threshold is an alert. A
+                    purchase exactly at the threshold counts.</li>
+                <li><strong>The queue.</strong> A night runs from 10 pm to 4 am, and its alerts form one queue. Reviewers take
+                    them from the biggest amount to the smallest, and the earlier one first when two amounts match. Whether a
+                    purchase is fraud is never used to order the queue; the simulator only knows that afterwards, to score it.</li>
+                <li><strong>Capacity.</strong> Only the first alerts in each night&rsquo;s queue, up to the capacity, get reviewed.
+                    The rest pass. Capacity starts again the next night.</li>
+                <li><strong>Two separate costs.</strong> Every reviewed alert costs a review. A reviewed alert that turns out to
+                    be a good customer also costs friction. Frauds that pass unreviewed cost nothing extra here, but they
+                    aren&rsquo;t stopped either.</li>
+            </ol>
+            <div class="callout callout-insight">
+                <strong>The maths</strong>
+                <ul>
+                    <li>Estimated prevented loss = fraud dollars reviewed &times; share stopped</li>
+                    <li>Net benefit = prevented loss &minus; reviews &times; cost per review &minus; good customers reviewed &times; friction cost</li>
+                    <li>Dollar capture = fraud dollars reviewed &divide; all fraud dollars in the period ($1,133,325). Capture is
+                        what the reviews saw; prevention is what they stopped.</li>
+                    <li>The best option compares every tested threshold and doing nothing ($0), under the same assumptions. A tie
+                        goes to the option with fewer reviews.</li>
+                </ul>
+            </div>
+            <p>
+                For more on where the costs come from, see <a href="project11.html">Project 11: What Is an Alert Worth?</a>,
+                which values seven rules the same way without a capacity limit.
+            </p>
+        </section>
+
+        <section aria-labelledby="lab-limits">
+            <h2 id="lab-limits">What this can&rsquo;t tell you</h2>
+            <ul>
+                <li>The data is simulated, so the amounts and fraud rates aren&rsquo;t a real bank&rsquo;s.</li>
+                <li>Only thresholds from $150 to $1,000 are tested, in $50 steps. The page doesn&rsquo;t guess what happens between or outside them.</li>
+                <li>It models review only, not declines, so it doesn&rsquo;t report approval rates.</li>
+                <li>Every cost is an assumption. A fraud operations team&rsquo;s own figures would change the answer, which is the point of changing them.</li>
+            </ul>
+            <p class="feedback-note">Would you model the queue differently? <a href="https://www.linkedin.com/in/dhruv-sharmaokstate" target="_blank" rel="noopener noreferrer">Tell me on LinkedIn</a>.</p>
+        </section>
+
+        </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built by Dhruv Sharma &middot; <a href="index.html#about">How I built this site</a></span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
+    </body>
+</html>
