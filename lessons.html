@@ -4,13 +4,13 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Learning Log | Dhruv Sharma</title>
-        <meta name="description" content="Python basics taught through fraud examples: if statements, functions, loops, Pandas, NumPy and Matplotlib, with the mistakes I made along the way.">
+        <meta name="description" content="Python basics taught through fraud examples: if statements, functions, loops, Pandas, NumPy, Matplotlib and Math, with the mistakes I made along the way.">
         <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/lessons.html">
 
         <meta property="og:type" content="article">
         <meta property="og:site_name" content="Dhruv Sharma">
         <meta property="og:title" content="Learning Log | Dhruv Sharma">
-        <meta property="og:description" content="Python basics taught through fraud examples: if statements, functions, loops, Pandas, NumPy and Matplotlib, with the mistakes I made along the way.">
+        <meta property="og:description" content="Python basics taught through fraud examples: if statements, functions, loops, Pandas, NumPy, Matplotlib and Math, with the mistakes I made along the way.">
         <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/lessons.html">
         <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
         <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
         <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Learning Log | Dhruv Sharma">
-        <meta name="twitter:description" content="Python basics taught through fraud examples: if statements, functions, loops, Pandas, NumPy and Matplotlib, with the mistakes I made along the way.">
+        <meta name="twitter:description" content="Python basics taught through fraud examples: if statements, functions, loops, Pandas, NumPy, Matplotlib and Math, with the mistakes I made along the way.">
         <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
 
         <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
@@ -43,6 +43,7 @@
                 <a href="pandas.html">Pandas</a>
                 <a href="numpy.html">NumPy</a>
                 <a href="matplotlib.html">Matplotlib</a>
+                <a href="math.html">Math</a>
                 <a href="practice.html">Practice</a>
                 <a href="glossary.html">Glossary</a>
                 <a href="index.html#connect">Connect</a>
@@ -66,6 +67,7 @@
             <li><a href="#pandas">Pandas: finding hidden bias in missing data</a></li>
             <li><a href="#numpy">NumPy: how much a fraud rate moves by chance</a></li>
             <li><a href="#matplotlib">Matplotlib: fraud comes in bursts</a></li>
+            <li><a href="#math">Math: precision depends on how rare fraud is</a></li>
         </ol>
 
         <article class="lesson" id="if-statements">
@@ -222,6 +224,24 @@ ax.annotate(f"Worst day: {worst_count} frauds", xy = (worst_day, worst_count), x
 ax.set_title("Frauds per day")
 ax.set_ylim(0,None)
 fig.savefig("charts/daily_frauds_annotated.png", dpi = 150, bbox_inches = "tight")</code></pre>
+        </article>
+
+        <article class="lesson" id="math">
+            <span class="card-label">Lesson 7 &middot; Math</span>
+            <h2>Math: precision depends on how rare fraud is</h2>
+            <p>I took a made-up detector that flags 99% of fraud and only 1% of good customers, and worked out its precision with Bayes&rsquo; rule at three fraud rates. When half the transactions are fraud, 99% of its alerts are right. At 10%, 91.7%. At this file&rsquo;s real rate, 0.39%, only 27.7%: almost three alerts in four would be good customers.</p>
+            <div class="callout callout-insight">
+                <strong>Fraud takeaway:</strong> &ldquo;catches 99% of fraud&rdquo; says nothing about how many good customers get blocked. Fraud is so rare that even a tiny false alarm rate swamps the real catches, so always ask for precision at the real fraud rate. More in my <a href="math.html#bayes">Math guide</a>.
+            </div>
+<pre><code>hit = 0.99
+false_alarm = 0.01
+def precision_at(base):
+    p_alert = hit*base + false_alarm * (1-base)
+    return hit * base / p_alert
+
+print(f"Precision at 10% fraud: {precision_at(0.10):.2%}")
+print(f"Precision at 50% fraud: {precision_at(0.50):.2%}")
+print(f"Precision at this file's rate ({p_fraud:.2%}): {precision_at(p_fraud):.2%}")</code></pre>
         </article>
         </div>
         </main>

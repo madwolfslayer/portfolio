@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Project 11: What Is an Alert Worth? | Dhruv Sharma</title>
+        <meta name="description" content="Case study: ranking seven fraud rules by the money they save, after review and false-alarm costs, and finding the false-alarm cost that decides between them, on 555,719 simulated card transactions.">
+        <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/project11.html">
+
+        <meta property="og:type" content="article">
+        <meta property="og:site_name" content="Dhruv Sharma">
+        <meta property="og:title" content="Project 11: What Is an Alert Worth? | Dhruv Sharma">
+        <meta property="og:description" content="Case study: ranking seven fraud rules by the money they save, after review and false-alarm costs, and finding the false-alarm cost that decides between them, on 555,719 simulated card transactions.">
+        <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/project11.html">
+        <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Project 11: What Is an Alert Worth? | Dhruv Sharma">
+        <meta name="twitter:description" content="Case study: ranking seven fraud rules by the money they save, after review and false-alarm costs, and finding the false-alarm cost that decides between them, on 555,719 simulated card transactions.">
+        <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+
+        <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="style.css?v=2026-12-28b">
+        <script src="site.js?v=2026-12-22" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-nav">
+            <a class="brand" href="index.html">
+                <svg class="brand-mark" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><rect x="4" y="0" width="7" height="6" rx="1.5"/><rect x="15" y="0" width="7" height="6" rx="1.5"/><rect x="0" y="4" width="26" height="18" rx="3"/></svg>
+                Dhruv Sharma
+            </a>
+            <nav aria-label="Main">
+                <a href="projects.html" aria-current="page">Projects</a>
+                <a href="lessons.html">Learning Log</a>
+                <a href="pandas.html">Pandas</a>
+                <a href="numpy.html">NumPy</a>
+                <a href="matplotlib.html">Matplotlib</a>
+                <a href="math.html">Math</a>
+                <a href="practice.html">Practice</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <main id="main">
+        <section class="band page-head page-head-wide">
+            <div class="wrap studs">
+                <span class="card-label">Case study &middot; Project 11</span>
+                <h1>Project 11: What Is an Alert Worth?</h1>
+                <p class="tagline">Ranking seven fraud rules by money instead of precision, and finding the one number that decides between them</p>
+            </div>
+        </section>
+
+        <div class="read read-wide">
+        <div class="case-layout">
+
+        <aside class="glance" aria-labelledby="glance-title">
+            <h2 id="glance-title">At a glance</h2>
+            <dl>
+                <div><dt>Question</dt><dd>After paying for reviews and for the good customers it blocks, which rule saves the most money?</dd></div>
+                <div><dt>Data</dt><dd>555,719 simulated card transactions with 2,145 frauds ($1.13M) on 924 cards, and seven rules from Projects 1 to 7</dd></div>
+                <div><dt>Method</dt><dd>Expected value with assumed costs, break-even points, marginal vs average alerts, and a card-level bootstrap</dd></div>
+                <div><dt>Decision</dt><dd>Run the night + 24-hour spend rule, unless a blocked good customer costs less than about $31</dd></div>
+                <div><dt>Tools</dt><dd class="chips"><span class="chip">Python</span><span class="chip">NumPy</span><span class="chip">Pandas</span><span class="chip">Matplotlib</span></dd></div>
+            </dl>
+        </aside>
+
+        <div class="case-body">
+
+        <div class="stats">
+            <div class="stat stat-hot brick-red">
+                <span class="stat-value">$31</span>
+                <span class="stat-label">the cost of a false alarm above which P7b is worth the most of all seven rules</span>
+            </div>
+            <div class="stat brick-yellow">
+                <span class="stat-value">$18</span>
+                <span class="stat-label">fraud stopped by each of the 8,548 extra alerts in the $300 baseline, against $87 for its average alert</span>
+            </div>
+            <div class="stat brick-blue">
+                <span class="stat-value">97%</span>
+                <span class="stat-label">of 2,000 resampled months in which P7b wins, at a $50 false-alarm cost</span>
+            </div>
+        </div>
+
+        <section aria-labelledby="step-1">
+            <span class="step-label">Step 1</span>
+            <h2 id="step-1">The clue: the problem</h2>
+            <p>
+                Projects 7 to 10 picked a rule on precision and recall. <a href="project10.html">Project 10</a> ended with a
+                to-do: add the dollars caught. A manager&rsquo;s question is money. Every alert costs a review, and every false
+                alarm blocks a good customer. Which rule is worth the most once both are paid for?
+            </p>
+            <p>
+                Having just covered expected value in my <a href="math.html#expected-value">Math guide</a>, I could answer it
+                with one line per rule. The catch is that the costs aren&rsquo;t in the data.
+            </p>
+        </section>
+
+        <section aria-labelledby="step-2">
+            <span class="step-label">Step 2</span>
+            <h2 id="step-2">The pieces: the data</h2>
+            <p>
+                The same saved table from <a href="project8.html">Project 8</a> and the same seven rules as
+                <a href="project9.html">Project 9</a>, checked against their published counts (P7b: 1,876 alerts, 1,065
+                caught). Together the 2,145 frauds add up to $1,133,325.
+            </p>
+            <div class="callout">
+                <strong>Assumptions:</strong> these costs are made up for the exercise, not real figures. A review costs
+                <strong>$10</strong> an alert. A false alarm costs <strong>F</strong> dollars on top: a blocked good customer,
+                a call, some goodwill. Nobody knows F for sure, so rather than guess one number, I tried every value from $0 to
+                $1,000. And a caught fraud counts as its full amount saved.
+            </div>
+        </section>
+
+        <section aria-labelledby="step-3">
+            <span class="step-label">Step 3</span>
+            <h2 id="step-3">Assembly: the method</h2>
+            <p>
+                Each rule&rsquo;s value is the fraud it stops, less its reviews, less its false alarms. Two rules are worth the
+                same where their lines cross, and solving for that point is one line of algebra: the extra fraud dollars, less
+                the extra reviews, divided by the extra false alarms.
+            </p>
+<pre><code>REVIEW = 10                                         # assumed $ per review
+
+def value(F):                                       # F = assumed $ per false alarm
+    return t["dollars"] - REVIEW * t["alerts"] - F * t["false_alarms"]
+
+def flip(a, b):                                     # the F where a and b are worth the same
+    d = t.loc[a] - t.loc[b]
+    return (d["dollars"] - REVIEW * d["alerts"]) / d["false_alarms"]
+
+extra = rules["Baseline"] &amp; ~rules["P1"]           # the alerts the bigger rule ADDS
+amt[extra &amp; fraud].sum() / extra.sum()              # $18.4 per extra alert</code></pre>
+            <p>
+                For how sure the winner is, I reused <a href="project10.html">Project 10</a>&rsquo;s card-level bootstrap, adding
+                a third per-card table for the dollars caught: 2,000 fake months, each a dot product.
+            </p>
+        </section>
+
+        <section aria-labelledby="step-4">
+            <span class="step-label">Step 4</span>
+            <h2 id="step-4">The picture: results and findings</h2>
+            <p>
+                <strong>The twist first.</strong> Counting only the $10 review, the crudest rule wins:
+            </p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Rule</th>
+                        <th scope="col">Alerts</th>
+                        <th scope="col">Precision</th>
+                        <th scope="col">Share of fraud $ stopped</th>
+                        <th scope="col">Value, review cost only</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="highlight"><td>Baseline: $300+</td><td>12,148</td><td>11.5%</td><td>93.5%</td><td>$938,558</td></tr>
+                    <tr><td>P1: night + over $300</td><td>3,600</td><td>33.3%</td><td>79.6%</td><td>$866,362</td></tr>
+                    <tr><td>P2: P1 in four risky categories</td><td>2,637</td><td>42.9%</td><td>76.2%</td><td>$837,482</td></tr>
+                    <tr><td>P7b: P1 + 24-hour spend $1,000+</td><td>1,876</td><td>56.8%</td><td>73.8%</td><td>$817,604</td></tr>
+                    <tr><td>P7a: $300+ and 24-hour spend $2,000+</td><td>1,620</td><td>56.6%</td><td>64.4%</td><td>$713,657</td></tr>
+                    <tr><td>P3: P1 within 30 minutes of the last purchase</td><td>689</td><td>64.9%</td><td>31.6%</td><td>$351,239</td></tr>
+                    <tr><td>P6: $300+ and 10&times; faster than the card&rsquo;s normal pace</td><td>1,208</td><td>34.4%</td><td>28.9%</td><td>$314,971</td></tr>
+                </tbody>
+            </table></div>
+            <p>
+                The baseline stops the most fraud dollars, and a $10 review is cheap next to a $750 fraud. But its 10,749 false
+                alarms cost nothing in that sum, and blocking a good customer is never free. Adding the false-alarm cost changes
+                the winner:
+            </p>
+            <figure>
+                <img src="project11_value.png" width="1771" height="979" loading="lazy" alt="Line chart of each rule's total value against the assumed cost of a false alarm, from $0 to $100. The Baseline line starts highest, near $940k, and falls steeply, below zero by about $87. P1 starts near $866k and falls gently; it crosses above the Baseline at $9. P7b starts near $818k and is almost flat; it crosses above P1 at $31 and stays on top, ending near $737k. P2 and P7a follow just below P7b, P3 and P6 sit near $350k and $300k.">
+                <figcaption><strong>Which rule.</strong> The steeper the line, the more false alarms a rule makes. P7b barely slopes, so it holds its value as false alarms get dearer.</figcaption>
+            </figure>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Cost of one false alarm</th>
+                        <th scope="col">Rule worth the most</th>
+                        <th scope="col">Where it hands over: 95% range (cards)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Under $8.65</td><td>Baseline</td><td>$5.01 to $12.32</td></tr>
+                    <tr><td>$8.65 to $30.68</td><td>P1</td><td>$22.50 to $39.80</td></tr>
+                    <tr class="highlight"><td>$30.68 to $819.62</td><td>P7b</td><td>$680 to $989</td></tr>
+                    <tr><td>Above $819.62</td><td>P3</td><td></td></tr>
+                </tbody>
+            </table></div>
+            <ul>
+                <li><strong>P7b wins across by far the widest range</strong> of costs, from about $31 up to about $820 a false alarm.</li>
+                <li><strong>Close calls stay close.</strong> At $25 the top three are within $9,000 of each other, and P1 wins 81%
+                    of the resampled months. At $50, P7b wins 97% of them; at $100, every one.</li>
+            </ul>
+            <figure>
+                <img src="project11_margin.png" width="1782" height="819" loading="lazy" alt="Horizontal bar chart of fraud dollars stopped per alert, before costs. Averages in beige: P7b $446, P1 $251, Baseline $87. Extra alerts in red: the 1,724 alerts P1 adds to P7b stop $38 each, and the 8,548 alerts the Baseline adds to P1 stop $18 each, just above a dashed line at the $10 review cost.">
+                <figcaption><strong>Why the baseline only looks good.</strong> Its average alert hides the 8,548 extra alerts that are worth almost nothing.</figcaption>
+            </figure>
+            <ul>
+                <li><strong>Judge the extra alerts, not the average one.</strong> Every P1 alert is also a baseline alert. The 8,548
+                    the baseline adds on top are only 2.3% fraud, and stop $18.40 each. After the $10 review, that leaves $8.40 to
+                    pay for the good customer each one almost certainly blocks: the $8.65 switch point, seen from the other side.</li>
+                <li>The 1,724 alerts P1 adds on top of P7b are 7.8% fraud and stop $38.30 each.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="step-5">
+            <span class="step-label">Step 5</span>
+            <h2 id="step-5">Why it matters: business impact</h2>
+            <ul>
+                <li><strong>One number decides it.</strong> Run P7b unless a blocked good customer costs us less than about $31. So
+                    the question for the business isn&rsquo;t &ldquo;which rule?&rdquo;, it&rsquo;s &ldquo;what does a false
+                    alarm cost us?&rdquo;. Pin that number down and the maths turns it straight into a decision.</li>
+                <li><strong>Precision on its own can&rsquo;t pick a rule.</strong> The most precise rule, P3, only wins if a false
+                    alarm costs over $800; the least precise wins if false alarms are nearly free. The money depends on precision,
+                    the amounts caught and the costs together.</li>
+                <li><strong>Widening a rule is a marginal decision.</strong> Before adding alerts, look at what the added alerts
+                    catch, not at the new average. Averages hide a weak tail.</li>
+            </ul>
+            <div class="callout">
+                <strong>Cautions:</strong> the data is simulated and both costs are assumptions. A caught fraud is counted as fully
+                saved, which overstates the savings if some would have been recovered anyway. The resampled months reuse one
+                period&rsquo;s cards, so a real change in fraud patterns isn&rsquo;t in these ranges.
+            </div>
+        </section>
+
+        <section aria-labelledby="next-build">
+            <span class="step-label">Next build</span>
+            <h2 id="next-build">What I&rsquo;d do next</h2>
+            <ul>
+                <li>Replace the assumed costs with a range a fraud operations team would sign off on, and rerun the chart.</li>
+                <li>Value the small-amount rule from Project 10&rsquo;s next build the same way: small frauds need far higher precision to pay for their reviews.</li>
+                <li>Test P7b against P1 with an A/B test, once I&rsquo;ve covered statistics.</li>
+            </ul>
+            <p class="feedback-note">Spotted something I missed, or would have valued these rules differently? <a href="https://www.linkedin.com/in/dhruv-sharmaokstate" target="_blank" rel="noopener noreferrer">Tell me on LinkedIn</a>.</p>
+        </section>
+
+        </div>
+        </div>
+        </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built by hand with HTML and CSS while learning to code.</span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Math for Fraud Analysts | Dhruv Sharma</title>
+        <meta name="description" content="A math guide for fraud analysts: probability and Bayes, the value of an alert, spread and error bars, logs and odds, and how a model learns, each worked in Python on 555,719 simulated card transactions, with the mistakes I made.">
+        <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/math.html">
+
+        <meta property="og:type" content="article">
+        <meta property="og:site_name" content="Dhruv Sharma">
+        <meta property="og:title" content="Math for Fraud Analysts | Dhruv Sharma">
+        <meta property="og:description" content="A math guide for fraud analysts: probability and Bayes, the value of an alert, spread and error bars, logs and odds, and how a model learns, each worked in Python on 555,719 simulated card transactions, with the mistakes I made.">
+        <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/math.html">
+        <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Math for Fraud Analysts | Dhruv Sharma">
+        <meta name="twitter:description" content="A math guide for fraud analysts: probability and Bayes, the value of an alert, spread and error bars, logs and odds, and how a model learns, each worked in Python on 555,719 simulated card transactions, with the mistakes I made.">
+        <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+
+        <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="style.css?v=2026-12-28b">
+        <script src="site.js?v=2026-12-22" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-nav">
+            <a class="brand" href="index.html">
+                <svg class="brand-mark" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><rect x="4" y="0" width="7" height="6" rx="1.5"/><rect x="15" y="0" width="7" height="6" rx="1.5"/><rect x="0" y="4" width="26" height="18" rx="3"/></svg>
+                Dhruv Sharma
+            </a>
+            <nav aria-label="Main">
+                <a href="projects.html">Projects</a>
+                <a href="lessons.html">Learning Log</a>
+                <a href="pandas.html">Pandas</a>
+                <a href="numpy.html">NumPy</a>
+                <a href="matplotlib.html">Matplotlib</a>
+                <a href="math.html" aria-current="page">Math</a>
+                <a href="practice.html">Practice</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <main id="main">
+        <section class="band page-head">
+            <div class="wrap studs">
+                <h1>Math for Fraud Analysts</h1>
+                <p class="hero-sub">After <a href="matplotlib.html">Matplotlib</a>, and before statistics and machine learning, I went back to the maths underneath them. Each idea is worked in Python on the same public, simulated dataset of 555,719 card transactions, and ends with the mistake I actually made.</p>
+            </div>
+        </section>
+
+        <div class="read">
+
+        <ol class="toc">
+            <li><a href="#probability">Probability: and, or, and &ldquo;given&rdquo;</a></li>
+            <li><a href="#bayes">Bayes and base rates: why a 99% detector can be wrong most of the time</a></li>
+            <li><a href="#expected-value">Expected value: what one alert is worth</a></li>
+            <li><a href="#spread">Spread and error bars: how sure is a fraud rate?</a></li>
+            <li><a href="#logs-odds">Logs and odds: the language of fraud scores</a></li>
+            <li><a href="#learning">How a model learns: slopes, loss and gradient descent</a></li>
+        </ol>
+
+        <!-- ================= PROBABILITY ================= -->
+        <article class="lesson" id="probability">
+            <span class="card-label">Math &middot; Probability</span>
+            <h2>Probability: and, or, and &ldquo;given&rdquo;</h2>
+            <p>
+                A True/False column already is a probability: its <code>.mean()</code> is the share of rows that are True.
+                <code>&amp;</code> means both, <code>|</code> means either, and a filter means &ldquo;given&rdquo;:
+                <code>fraud[night].mean()</code> is the fraud rate <em>among night transactions only</em>.
+            </p>
+            <span class="code-label">Python</span>
+<pre><code>fraud = fraud_data_test["is_fraud"] == 1
+night = fraud_data_test["is_night"]           # 10 pm to 4 am
+
+p_fraud = fraud.mean()                        # 0.39%
+p_night = night.mean()                        # 23.42%
+p_both  = (fraud &amp; night).mean()              # 0.33%
+
+p_fraud_given_night = fraud[night].mean()     # 1.39%
+p_night_given_fraud = night[fraud].mean()     # 84.24%
+
+lift  = p_both / (p_fraud * p_night)          # 3.6: how far from "unrelated"
+ratio = fraud[night].mean() / fraud[~night].mean()  # 17.5x: night vs day</code></pre>
+            <p>
+                The two &ldquo;given&rdquo; numbers sound alike and aren&rsquo;t. 84% of fraud happens at night, but only 1.4%
+                of night transactions are fraud. The first is the share of the fraud a night rule could reach (its best possible
+                recall); the second is roughly how often an alert on it would be right.
+            </p>
+            <div class="callout callout-insight">
+                <strong>What the data said:</strong> if fraud and time of day were unrelated, &ldquo;fraud and night&rdquo;
+                would happen 0.39% &times; 23.42% of the time. It happens 3.6 times that often. Put another way, a night
+                transaction is 17.5 times as likely to be fraud as a day one: 1.39% against 0.08%.
+            </div>
+            <div class="callout">
+                <strong>Mistakes I made:</strong> I wrote <code>P(fraud) = ...</code>, which Python reads as calling a function
+                named P, and an error. I flipped a column with <code>~"is_night"</code>, the column&rsquo;s name in quotes,
+                instead of <code>~night</code>, the column itself. And I printed the lift with a % sign, but 3.6 is a
+                multiple, not a percentage.
+            </div>
+        </article>
+
+        <!-- ================= BAYES ================= -->
+        <article class="lesson" id="bayes">
+            <span class="card-label">Math &middot; Bayes</span>
+            <h2>Bayes and base rates: why a 99% detector can be wrong most of the time</h2>
+            <p>
+                <span class="term-wrap"><a class="term" href="glossary.html#precision" aria-describedby="tip-precision">Precision</a><span class="term-tip" role="tooltip" id="tip-precision">Of all the transactions a rule flags, the share that are really fraud.</span></span>
+                is P(fraud | alert).
+                <span class="term-wrap"><a class="term" href="glossary.html#recall" aria-describedby="tip-recall">Recall</a><span class="term-tip" role="tooltip" id="tip-recall">Of all the fraud, the share a rule catches.</span></span>
+                is the other way round, P(alert | fraud). Bayes&rsquo; rule turns one into the other, and the bridge is the
+                fraud rate itself:
+            </p>
+            <span class="code-label">Python</span>
+<pre><code>rule = night &amp; (fraud_data_test["amt"] &gt; 300)     # the Project 1 rule
+
+precision = fraud[rule].mean()        # 33.33%   P(fraud | alert)
+recall    = rule[fraud].mean()        # 55.94%   P(alert | fraud)
+bayes     = recall * p_fraud / rule.mean()   # 33.33% again, from the other side
+
+# a made-up detector: flags 99% of fraud, and 1% of good customers
+def precision_at(base):
+    p_alert = 0.99 * base + 0.01 * (1 - base)
+    return 0.99 * base / p_alert</code></pre>
+            <p>
+                That made-up detector sounds excellent. Its precision depends almost entirely on how much fraud there is to find:
+            </p>
+            <table>
+                <thead>
+                    <tr><th scope="col">Share of transactions that are fraud</th><th scope="col">Precision of the &ldquo;99%&rdquo; detector</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>50%</td><td>99.0%</td></tr>
+                    <tr><td>10%</td><td>91.7%</td></tr>
+                    <tr class="highlight"><td>0.39% (this file)</td><td>27.7%</td></tr>
+                </tbody>
+            </table>
+            <div class="callout callout-insight">
+                <strong>What the data said:</strong> at this file&rsquo;s fraud rate, almost three alerts in four would be good
+                customers, from a detector that is wrong about only 1% of them. With 553,574 good transactions, 1% is still
+                thousands of people. The real night rule shows the same thing: it flags just 0.43% of good customers, and that
+                is still 2,400 false alarms against 1,200 frauds caught. Rare fraud makes every false alarm rate look bigger
+                than it sounds.
+            </div>
+            <div class="callout">
+                <strong>Mistakes I made:</strong> I worked out precision as <code>fraud[night].mean()</code>, the fraud rate at
+                night, instead of <code>fraud[rule].mean()</code>, the fraud rate among the alerts. It&rsquo;s the slip I made
+                most often across all three sessions: reaching for P(night) or P(fraud | night) when the question was about the
+                rule.
+            </div>
+        </article>
+
+        <!-- ================= EXPECTED VALUE ================= -->
+        <article class="lesson" id="expected-value">
+            <span class="card-label">Math &middot; Expected value</span>
+            <h2>Expected value: what one alert is worth</h2>
+            <p>
+                Expected value is each outcome&rsquo;s value times its chance, added up. For an alert: the chance it&rsquo;s
+                fraud, times the fraud it stops, minus the cost of reviewing it. The $10 review cost here is my assumption for
+                the exercise, not a real figure.
+            </p>
+            <span class="code-label">Python</span>
+<pre><code>review_cost = 10                                                 # assumed, $ per alert
+avg_caught  = fraud_data_test["amt"][rule &amp; fraud].mean()        # $752
+
+ev_per_alert = precision * avg_caught - review_cost             # $241
+total_ev     = ev_per_alert * rule.sum()                         # $866,362 over 3,600 alerts
+break_even   = review_cost / avg_caught                          # 1.33% precision</code></pre>
+            <div class="callout callout-insight">
+                <strong>What the data said:</strong> because the frauds this rule catches are large, an alert pays for its review
+                once precision passes 1.33%. The rule runs at 33%, far above that. It also flips the question: a rule that
+                catches $30 frauds needs 25 times the precision to break even. Precision on its own doesn&rsquo;t say whether a
+                rule is worth running; precision times the amount caught does.
+            </div>
+            <div class="callout">
+                <strong>The risk:</strong> the $752 is the average fraud amount <em>caught</em>, which isn&rsquo;t the same as
+                money saved, and the $10 is a guess. A real business case needs the loss that would actually have been taken and
+                the real cost of a review; the sums stay the same.
+            </div>
+        </article>
+
+        <!-- ================= SPREAD ================= -->
+        <article class="lesson" id="spread">
+            <span class="card-label">Math &middot; Spread</span>
+            <h2>Spread and error bars: how sure is a fraud rate?</h2>
+            <p>
+                Variance is the average squared distance from the mean; the standard deviation (SD) is its square root, back in
+                dollars. A z-score is a distance measured in SDs. Then the step that matters for rules: the
+                <span class="term-wrap"><a class="term" href="glossary.html#standard-error" aria-describedby="tip-standard-error">standard error</a><span class="term-tip" role="tooltip" id="tip-standard-error">How much a number worked out from a sample would typically move if you took the sample again.</span></span>
+                of a rate, which is how far it would move on another month&rsquo;s data.
+            </p>
+            <span class="code-label">Python</span>
+<pre><code>amt = fraud_data_test["amt"]
+z_max     = (amt.max() - amt.mean()) / amt.std()            # 144.8
+within_1  = ((amt - amt.mean()).abs() &lt;= amt.std()).mean()  # 96.7%
+
+n = rule.sum()                         # 3,600 alerts
+p = fraud[rule].mean()                 # 33.33% precision
+se = np.sqrt(p * (1 - p) / n)          # 0.79 points
+low, high = p - 1.96 * se, p + 1.96 * se   # 31.8% to 34.9%</code></pre>
+            <p>
+                The standard error shrinks with the square root of the sample. Four times the alerts only halves it, which I
+                checked by simulation: the spread of average amounts was $16.2 at 100 transactions, $7.8 at 400 and $3.9 at
+                1,600, against $15.7, $7.8 and $3.9 from the formula.
+            </p>
+            <div class="callout callout-insight">
+                <strong>What the data said:</strong> card amounts don&rsquo;t follow a bell curve. A bell curve puts about 68%
+                within one SD; here it&rsquo;s 96.7%, with a long tail out to a purchase 145 SDs above the mean. A bell curve
+                would put about 750 purchases more than 3 SDs out; there are 5,115. So an &ldquo;over 3 SDs&rdquo; outlier rule
+                built on bell-curve sums would fire far more than planned. For the night rule, the quick formula gives 31.8% to
+                34.9%, close to the 32.0% to 34.9% the bootstrap gave in <a href="project9.html">Project 9</a>. And a small
+                pilot is shakier than it feels: 40 alerts at 50% precision is really &plusmn;15 points.
+            </div>
+            <div class="callout">
+                <strong>Mistakes I made:</strong> I added up the plain deviations from the mean instead of the squared ones,
+                and got 0, which they always add up to. I built the 3-SD cutoff from the share within one SD instead of the SD
+                itself. And for the standard error I used every night transaction and the night fraud rate, when the question
+                was about the 3,600 alerts and their precision.
+            </div>
+        </article>
+
+        <!-- ================= LOGS AND ODDS ================= -->
+        <article class="lesson" id="logs-odds">
+            <span class="card-label">Math &middot; Logs and odds</span>
+            <h2>Logs and odds: the language of fraud scores</h2>
+            <p>
+                A log turns multiplying into adding: log(20 &times; 50) = log(20) + log(50). That makes logs right for amounts,
+                which grow by multiples. Odds are p / (1 &minus; p), and log-odds are what a
+                <span class="term-wrap"><a class="term" href="glossary.html#logistic-regression" aria-describedby="tip-logistic-regression">logistic regression</a><span class="term-tip" role="tooltip" id="tip-logistic-regression">A simple statistical model that estimates the probability of a yes-or-no outcome, such as fraud or not fraud.</span></span>
+                adds up inside. The sigmoid, 1 / (1 + e<sup>&minus;x</sup>), turns them back into a probability.
+            </p>
+            <span class="code-label">Python</span>
+<pre><code>geo_mean = 10 ** np.log10(amt).mean()        # $31.54 (mean $69.39, median $47.29)
+
+p_n, p_d = fraud[night].mean(), fraud[~night].mean()
+odds_night, odds_day = p_n / (1 - p_n), p_d / (1 - p_d)
+odds_ratio = odds_night / odds_day           # 17.7x
+np.log(odds_night) - np.log(odds_day)        # 2.87 = log(odds ratio)
+
+back = 1 / (1 + np.exp(-np.log(0.9 / 0.1)))  # 0.9: the sigmoid undoes the log-odds</code></pre>
+            <div class="callout callout-insight">
+                <strong>What the data said:</strong> the geometric mean, $31.54, sits below both the mean and the median,
+                because one $22,768 purchase pulls the plain mean up a lot and the log mean very little. For fraud, odds and
+                probabilities nearly agree: the odds ratio is 17.7x against a probability ratio of 17.5x, because both rates
+                are small. They split apart as rates grow, which is why a model&rsquo;s &ldquo;odds ratio&rdquo; can&rsquo;t be
+                read as &ldquo;times as likely&rdquo; for common outcomes. And night adds 2.87 to the log-odds: a logistic regression with night as
+                its only signal would give it a weight of exactly 2.87.
+            </div>
+            <div class="callout">
+                <strong>Mistakes I made:</strong> I wrote <code>np.log10[...]</code> with square brackets, which Python reads
+                as picking an item, not calling the function. I mixed <code>np.log</code> (base e) with
+                <code>np.log10</code> (base 10) in one sum. And for the night odds I used <code>night.mean()</code>, the share
+                of transactions at night, three times before switching to <code>fraud[night].mean()</code>, the fraud rate at
+                night. The same slip as in Bayes.
+            </div>
+        </article>
+
+        <!-- ================= HOW A MODEL LEARNS ================= -->
+        <article class="lesson" id="learning">
+            <span class="card-label">Math &middot; Learning</span>
+            <h2>How a model learns: slopes, loss and gradient descent</h2>
+            <p>
+                A model learns by trying weights, measuring how wrong they are (the <strong>loss</strong>), and stepping
+                downhill. The slope of the loss says which way is down; the <strong>learning rate</strong> says how big a
+                step to take. Then a fraud score is just a dot product: each signal times its weight, added up.
+            </p>
+            <span class="code-label">Python</span>
+<pre><code>def loss(m): return (m - 3) ** 2 + 1     # lowest at m = 3
+
+for lr in [0.1, 0.01, 1.1]:
+    m = 0                                # every run starts from the same place
+    for step in range(50):
+        m = m - lr * 2 * (m - 3)         # 2(m - 3) is the slope of the loss
+
+X = np.column_stack([night, big, hot])   # three 0/1 signals per transaction
+w = np.array([2, 1, 3])                  # a weight for each
+score = X @ w                            # 0 to 6, for all 555,719 rows at once</code></pre>
+            <table>
+                <thead>
+                    <tr><th scope="col">Learning rate</th><th scope="col">m after 50 steps</th><th scope="col">What happened</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>0.01</td><td>1.91</td><td>Too timid: still on the way down</td></tr>
+                    <tr class="highlight"><td>0.1</td><td>3.00</td><td>Reached the bottom</td></tr>
+                    <tr><td>1.1</td><td>&minus;27,298</td><td>Overshot further every step and blew up</td></tr>
+                </tbody>
+            </table>
+            <p>
+                The score&rsquo;s alert threshold is a business choice, not a maths one. Here &ldquo;big&rdquo; is over $300 and
+                &ldquo;hot&rdquo; is 24-hour card spend above $1,000:
+            </p>
+            <table>
+                <thead>
+                    <tr><th scope="col">Alert when score is</th><th scope="col">Alerts</th><th scope="col">Precision</th><th scope="col">Recall</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>4 or more</td><td>11,931</td><td>13.6%</td><td>75.5%</td></tr>
+                    <tr><td>5 or more</td><td>8,872</td><td>16.4%</td><td>67.8%</td></tr>
+                    <tr class="highlight"><td>6 (all three signals)</td><td>1,876</td><td>56.8%</td><td>49.7%</td></tr>
+                </tbody>
+            </table>
+            <p>
+                Last, I fitted a line to daily spend against daily transaction counts with the same downhill steps, on
+                matrices this time. It landed on the same answer as NumPy&rsquo;s own <code>np.polyfit</code>: $67.76 per
+                transaction plus $4,686 a day.
+            </p>
+            <div class="callout callout-insight">
+                <strong>What the data said:</strong> a score of 6 is exactly the three-signal rule from
+                <a href="project7.html">Project 7</a>, same 1,876 alerts. So a rule is a score with hand-picked weights and a
+                threshold, and the two can be compared on the same table. Training a model is the same downhill walk, picking
+                the weights from the data instead of by hand. That&rsquo;s where machine learning starts.
+            </div>
+            <div class="callout">
+                <strong>Mistakes I made:</strong> I worked out a slope from one point; a slope needs two. I set
+                <code>m = 0</code> once, above the loop, so each learning rate started where the last one finished and the
+                comparison meant nothing. I indented my <code>print</code> inside the inner loop, twice, and got pages of
+                output. And I read my line&rsquo;s numbers off the last run, which was the one that had blown up to 10<sup>200</sup>.
+            </div>
+        </article>
+
+        <div class="callout">
+            <strong>Next:</strong> statistics, in depth, with Seaborn for the charts, then A/B testing. The standard
+            error and the base-rate table above are where it starts.
+        </div>
+        </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built by hand with HTML and CSS while learning to code.</span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
+    </body>
+</html>
