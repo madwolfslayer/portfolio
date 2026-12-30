@@ -361,6 +361,9 @@ strong { font-weight: 650; }
 }
 /* Fewer, wider cards per row: wraps to a new row instead of squeezing */
 .card-grid-roomy { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.card-grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.guides-wrap { max-width: 880px; }
+.guides-next { margin-top: var(--sp-4); }
 
 .card {
     display: flex;
@@ -421,6 +424,7 @@ a.card:active { transform: translateY(0); box-shadow: var(--shadow-brick); }
 }
 .page-head .wrap { max-width: 880px; }
 .page-head .card-label { color: var(--red-ink); margin-bottom: 12px; }
+.page-head .back-link { display: inline-block; font-family: var(--font-head); font-size: var(--fs-1); font-weight: 600; letter-spacing: 0.04em; margin-bottom: 12px; color: var(--blue); }
 .page-head h1 { max-width: 24ch; }
 .page-head .hero-sub, .page-head .tagline { color: var(--muted); margin: 0; }
 .page-head .tagline { font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.4; font-family: var(--font-body); font-weight: 400; }

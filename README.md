@@ -30,6 +30,7 @@ link is relative.
 | `project9.html` | Case study: bootstrap ranges around every rule's precision, and which gaps between rules are real |
 | `project10.html` | Case study: the rule scorecard as three charts, with card-level ranges and what the chosen rule misses |
 | `project11.html` | Case study: the seven rules ranked by money after review and false-alarm costs, with the break-even false-alarm cost |
+| `guides.html` | Guides hub: one card per guide (Pandas, NumPy, Matplotlib, Math), linked from the nav |
 | `pandas.html` | Pandas guide: one topic per article, mapped from SQL |
 | `numpy.html` | NumPy guide: arrays, broadcasting, random sampling, sorting and dot products |
 | `matplotlib.html` | Matplotlib guide: figures and axes, bar charts, histograms, time series, styling for the web |
