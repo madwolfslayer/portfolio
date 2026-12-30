@@ -4,13 +4,13 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Dhruv Sharma | Fraud Strategy &amp; Analytics</title>
-        <meta name="description" content="Dhruv Sharma, fraud strategy and analytics leader with 9+ years across banking, fintech and retail, including JPMorgan Chase and Navan. Experience, skills and fraud case studies built in Python.">
+        <meta name="description" content="Dhruv Sharma, fraud strategy and analytics leader in banking, fintech and retail, including JPMorgan Chase and Navan. Experience, leadership and fraud case studies built in Python on simulated data.">
         <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/">
 
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="Dhruv Sharma">
         <meta property="og:title" content="Dhruv Sharma | Fraud Strategy &amp; Analytics">
-        <meta property="og:description" content="I've spent 9+ years designing fraud rules in banking, fintech and retail, including at JPMorgan Chase and Navan.">
+        <meta property="og:description" content="I design fraud controls that catch more fraud while letting legitimate customers transact, most recently at JPMorgan Chase and Navan.">
         <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/">
         <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
         <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
         <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Dhruv Sharma | Fraud Strategy &amp; Analytics">
-        <meta name="twitter:description" content="I've spent 9+ years designing fraud rules in banking, fintech and retail, including at JPMorgan Chase and Navan.">
+        <meta name="twitter:description" content="I design fraud controls that catch more fraud while letting legitimate customers transact, most recently at JPMorgan Chase and Navan.">
         <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
 
         <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
@@ -26,8 +26,8 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
-        <link rel="stylesheet" href="style.css?v=2026-12-30b">
-        <script src="site.js?v=2026-12-22" defer></script>
+        <link rel="stylesheet" href="style.css?v=2026-12-31">
+        <script src="site.js?v=2026-12-31" defer></script>
     </head>
     <body class="home">
         <a class="skip-link" href="#main">Skip to content</a>
@@ -39,10 +39,17 @@
             </a>
             <nav aria-label="Main">
                 <a href="projects.html">Projects</a>
-                <a href="lessons.html">Learning Log</a>
-                <a href="guides.html">Guides</a>
-                <a href="practice.html">Practice</a>
-                <a href="glossary.html">Glossary</a>
+                <a href="index.html#leadership">Leadership</a>
+                <a href="index.html#experience">Experience</a>
+                <details class="nav-menu">
+                    <summary>Learning Hub</summary>
+                    <div class="nav-menu-panel">
+                        <a href="lessons.html">Learning Log</a>
+                        <a href="guides.html">Guides</a>
+                        <a href="practice.html">Practice</a>
+                        <a href="glossary.html">Glossary</a>
+                    </div>
+                </details>
                 <a href="index.html#connect">Connect</a>
             </nav>
         </header>
@@ -53,11 +60,12 @@
         <section class="band hero-band hero-photo">
             <div class="wrap hero hero-intro">
                 <div class="hero-text">
-                    <p class="hero-eyebrow">Fraud Strategy &middot; Team Leadership &middot; Analytics</p>
                     <h1>Dhruv Sharma</h1>
-                    <p class="hero-lead">I&rsquo;ve spent 9+ years designing fraud rules in banking, fintech and retail, including at JPMorgan Chase and Navan.</p>
+                    <p class="hero-role">Fraud Strategy &amp; Analytics Leader</p>
+                    <p class="hero-lead">I design fraud controls that catch more fraud while letting legitimate customers transact. At JPMorgan Chase, I managed three analysts. At Navan, I owned wallet fraud strategy and developed card fraud controls.</p>
                     <div class="actions">
-                        <a class="btn" href="projects.html">See my work</a>
+                        <a class="btn" href="#featured">Explore case studies</a>
+                        <a class="btn btn-ghost" href="Dhruv_Sharma_Resume.pdf">Download r&eacute;sum&eacute; (PDF)</a>
                         <a class="btn btn-ghost" href="#connect">Connect</a>
                     </div>
                 </div>
@@ -71,58 +79,101 @@
                             <li><span class="resume-role">Lead, Fraud Strategy</span><span class="resume-org">Navan</span><span class="resume-when">2026</span></li>
                             <li><span class="resume-role">AVP, Fraud Strategy</span><span class="resume-org">JPMorgan Chase</span><span class="resume-when">2021&ndash;2025</span></li>
                             <li><span class="resume-role">Senior Data Analyst</span><span class="resume-org">Office Depot</span><span class="resume-when">2019&ndash;2020</span></li>
-                            <li><span class="resume-role">M.S. Business Analytics</span><span class="resume-org">Oklahoma State University</span><span class="resume-when">2017&ndash;2019</span></li>
                             <li><span class="resume-role">Data Analyst</span><span class="resume-org">Cybage Software</span><span class="resume-when">2015&ndash;2017</span></li>
+                        </ol>
+                        <p class="readout-kicker resume-edu-head">Education</p>
+                        <ol class="resume-list">
+                            <li><span class="resume-role">M.S. Business Analytics</span><span class="resume-org">Oklahoma State University</span><span class="resume-when">2017&ndash;2019</span></li>
                         </ol>
                         <p class="readout-note"><a href="#experience">Full experience</a> &middot; <a href="#skills">Skills</a></p>
                     </div>
                 </div>
             </div>
         </section>
-        <!-- ================= KEY FIGURES ================= -->
-        <section class="band band-alt" aria-label="Key figures">
-            <div class="wrap figures figures-4">
-                <div class="figure brick-yellow">
-                    <span class="figure-value">9+</span>
-                    <span class="figure-label">years in fraud and analytics across banking, fintech and retail</span>
-                </div>
+
+        <!-- ================= EVIDENCE: results from the job (not the simulated projects) ================= -->
+        <section class="band band-alt" aria-label="Results at JPMorgan Chase">
+            <div class="wrap figures">
                 <div class="figure figure-hot brick-red">
                     <span class="figure-value">18%</span>
-                    <span class="figure-label">fewer <span class="term-wrap"><a class="term" href="glossary.html#false-positive" aria-describedby="tip-false-positive">false positives</a><span class="term-tip" role="tooltip" id="tip-false-positive">A good transaction that a rule or model wrongly flags as fraud.</span></span> and 22% more fraud caught at JPMorgan Chase</span>
+                    <span class="figure-label">fewer <span class="term-wrap"><a class="term" href="glossary.html#false-positive" aria-describedby="tip-false-positive">false positives</a><span class="term-tip" role="tooltip" id="tip-false-positive">A good transaction that a rule or model wrongly flags as fraud.</span></span> at JPMorgan Chase</span>
                 </div>
                 <div class="figure brick-blue">
-                    <span class="figure-value">~$2M</span>
-                    <span class="figure-label">in fraud prevented at Navan in six months, through new rules</span>
+                    <span class="figure-value">22%</span>
+                    <span class="figure-label">improvement in fraud capture at JPMorgan Chase</span>
                 </div>
                 <div class="figure brick-yellow">
-                    <span class="figure-value">4.5</span>
-                    <span class="figure-label">years leading a team of 3 fraud analysts</span>
+                    <span class="figure-value">3</span>
+                    <span class="figure-label">analysts managed at JPMorgan Chase, for 4.5 years</span>
                 </div>
             </div>
         </section>
 
-        <!-- ================= ABOUT ================= -->
-        <section class="band" id="about">
-            <div class="wrap split">
-                <div class="section-head studs brick-blue">
-                    <h2>About</h2>
+        <!-- ================= FEATURED CASES (same three cards as on projects.html) ================= -->
+        <section class="band" id="featured">
+            <div class="wrap">
+                <div class="section-head studs brick-red">
+                    <h2>Featured case studies</h2>
+                    <p>Three fraud decisions I worked through in Python on simulated card transactions from a public dataset. Each ends with a recommendation and the trade-off behind it.</p>
                 </div>
-                <div>
-                    <p>
-                        I have spent over 9 years fighting fraud across banking, fintech, and retail. As an Assistant Vice President of Fraud Strategy at JPMorgan Chase, I led a team of analysts, built rules that prevented millions of dollars in losses, and cut false positives by 18%. Most recently, I led fraud strategy at Navan, where I designed controls for card and wallet fraud.
-                    </p>
-                    <p>
-                        I love building things and solving puzzles, and that's why I do fraud work: every case is a set of clues that has to click into a pattern.
-                    </p>
-                    <p>
-                        This site documents my journey learning Python from scratch and applying it to fraud problems. It starts with the basics, like variables and if statements, and builds up to complete fraud detection projects. I build everything here, the Python projects and this website, with Claude Code as my AI coding partner. If you work in fraud or risk and want to start coding, you can learn alongside me.
-                    </p>
+                <div class="card-grid card-grid-3">
+                    <a class="card feature-card brick-red" href="project11.html">
+                        <img class="feature-chart" src="project11_value.png" width="1771" height="979" loading="lazy" alt="Line chart of seven fraud rules' total value as the assumed cost of a false alarm rises from $0 to $100. The night + 24-hour spend rule falls the least and is on top from about $31.">
+                        <span class="card-label">Project 11 <span class="sim-tag">Simulated data</span></span>
+                        <h3 class="card-title">What is an alert worth?</h3>
+                        <span class="card-text">I compared seven rules by financial value and tested how the cost of a false alarm changes the choice.</span>
+                        <span class="card-finding"><strong>Decision:</strong> run the night + 24-hour spend rule, unless a blocked good customer costs less than about $31.</span>
+                        <span class="card-link">Read Project 11: what an alert is worth &rarr;</span>
+                    </a>
+                    <a class="card feature-card brick-blue" href="project1.html">
+                        <img class="feature-chart" src="precision_recall_tradeoff.png" width="1036" height="703" loading="lazy" alt="Precision and recall of the night-time rule across amount thresholds from $50 to $1,000, with recall dropping sharply between $300 and $350.">
+                        <span class="card-label">Project 1 <span class="sim-tag">Simulated data</span></span>
+                        <h3 class="card-title">Where should a night-time fraud rule draw the line?</h3>
+                        <span class="card-text">I tested 20 amount thresholds for a night-time rule and measured precision and recall at each one.</span>
+                        <span class="card-finding"><strong>Trade-off:</strong> $300 catches 56% of fraud with about 1 in 3 alerts being fraud; moving to $350 misses 255 more frauds for no gain in precision.</span>
+                        <span class="card-link">Read Project 1: the night-time threshold &rarr;</span>
+                    </a>
+                    <a class="card feature-card brick-yellow" href="project9.html">
+                        <img class="feature-chart" src="project10_gaps.png" width="1780" height="779" loading="lazy" alt="Four gaps between fraud rules, each a dot with a 95% range. Three ranges stay clear of zero; Project 7's 0.2-point precision gap crosses zero, a tie.">
+                        <span class="card-label">Project 9 <span class="sim-tag">Simulated data</span></span>
+                        <h3 class="card-title">Is the better rule really better?</h3>
+                        <span class="card-text">I put a 95% range around each rule's precision with the bootstrap, to see which gaps between rules were more than luck.</span>
+                        <span class="card-finding"><strong>Decision:</strong> two gaps were real, but Project 7's 0.2-point precision win was a tie, so I kept that rule for its recall.</span>
+                        <span class="card-link">Read Project 9: testing whether a win is real &rarr;</span>
+                    </a>
+                </div>
+                <div class="actions">
+                    <a class="btn btn-ghost" href="projects.html">See all case studies</a>
+                    <a class="btn btn-ghost" href="project1.html">Start with Project 1</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= LEADERSHIP ================= -->
+        <section class="band band-alt" id="leadership">
+            <div class="wrap">
+                <div class="section-head studs brick-blue">
+                    <h2>How I lead fraud analytics teams</h2>
+                </div>
+                <div class="card-grid card-grid-3">
+                    <div class="card brick-blue">
+                        <h3 class="card-title">Leading analysts at JPMorgan Chase</h3>
+                        <p class="card-text">I managed three analysts for 4.5 years. Our root cause analysis shortened the time to identify fraud spikes from weeks to 48 hours.</p>
+                    </div>
+                    <div class="card brick-yellow">
+                        <h3 class="card-title">Making reporting consistent</h3>
+                        <p class="card-text">At JPMorgan Chase, I standardized 40+ fraud, risk and operations KPIs and automated 15+ executive Tableau dashboards.</p>
+                    </div>
+                    <div class="card brick-red">
+                        <h3 class="card-title">Working with Fraud Operations at Navan</h3>
+                        <p class="card-text">I co-developed procedures for expense and wallet fraud cases with Fraud Operations for a team of 15, and delivered four monitoring dashboards.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- ================= EXPERIENCE ================= -->
-        <section class="band band-alt" id="experience">
+        <section class="band" id="experience">
             <div class="wrap">
                 <div class="section-head studs brick-red">
                     <h2>Experience</h2>
@@ -162,15 +213,6 @@
                             </ul>
                         </div>
                     </li>
-                    <li class="job brick-blue">
-                        <div class="job-when">Jul 2017 &ndash; May 2019</div>
-                        <div class="job-what">
-                            <h3>M.S. Business Analytics <span class="job-org">Oklahoma State University</span></h3>
-                            <ul>
-                                <li>Coursework in machine learning, predictive analytics, advanced statistics, fraud analytics and risk modeling.</li>
-                            </ul>
-                        </div>
-                    </li>
                     <li class="job brick-red">
                         <div class="job-when">Feb 2015 &ndash; Apr 2017</div>
                         <div class="job-what">
@@ -182,11 +224,24 @@
                         </div>
                     </li>
                 </ol>
+
+                <h3 class="timeline-sub">Education</h3>
+                <ol class="timeline">
+                    <li class="job brick-blue">
+                        <div class="job-when">Jul 2017 &ndash; May 2019</div>
+                        <div class="job-what">
+                            <h3>M.S. Business Analytics <span class="job-org">Oklahoma State University</span></h3>
+                            <ul>
+                                <li>Coursework in machine learning, predictive analytics, advanced statistics, fraud analytics and risk modeling.</li>
+                            </ul>
+                        </div>
+                    </li>
+                </ol>
             </div>
         </section>
 
         <!-- ================= SKILLS ================= -->
-        <section class="band" id="skills">
+        <section class="band band-alt" id="skills">
             <div class="wrap">
                 <div class="section-head studs brick-yellow">
                     <h2>Skills</h2>
@@ -216,19 +271,34 @@
             </div>
         </section>
 
-        <!-- ================= WHAT I'M BUILDING NOW ================= -->
+
+        <!-- ================= ABOUT ================= -->
+        <section class="band" id="about">
+            <div class="wrap split">
+                <div class="section-head studs brick-blue">
+                    <h2>About</h2>
+                </div>
+                <div>
+                    <p>
+                        I love building things and solving puzzles, and that's why I do fraud work: every case is a set of clues that has to click into a pattern. I build everything here, the Python projects and this website, with Claude Code as my AI coding partner.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= LEARNING: what I'm building now ================= -->
         <section class="band band-alt" id="building">
             <div class="wrap">
-                <div class="section-head studs brick-blue">
+                <div class="section-head studs brick-yellow">
                     <h2>What I'm building now</h2>
-                    <p>I'm learning Python from scratch and using it to test fraud rules on simulated card transactions, writing up every project and every mistake.</p>
+                    <p>I use Python and SQL to test fraud rules on simulated transactions. My learning log walks through the code, the mistakes and the decisions behind each project.</p>
                 </div>
                 <div class="card-grid card-grid-roomy">
-                    <a class="card brick-red" href="project11.html">
-                        <span class="card-label">Latest case study &middot; Project 11</span>
-                        <h3 class="card-title">What Is an Alert Worth?</h3>
-                        <span class="card-text">Seven rules ranked by money, not precision, and the one cost that decides between them: what a false alarm costs.</span>
-                        <span class="card-link">Read the case study &rarr;</span>
+                    <a class="card brick-red" href="lessons.html">
+                        <span class="card-label">Learning log</span>
+                        <h3 class="card-title">Python Basics for Fraud Analysts</h3>
+                        <span class="card-text">If statements, functions, loops, Pandas, NumPy, Matplotlib and Math, each taught through a fraud example, with the mistakes I made along the way.</span>
+                        <span class="card-link">Open the log &rarr;</span>
                     </a>
                     <a class="card brick-yellow" href="math.html">
                         <span class="card-label">Math guide</span>
@@ -262,7 +332,7 @@
                     </a>
                 </div>
                 <div class="actions">
-                    <a class="btn btn-ghost" href="projects.html">See all case studies</a>
+                    <a class="btn btn-ghost" href="guides.html">All guides</a>
                 </div>
             </div>
         </section>
@@ -271,13 +341,16 @@
         <section class="band connect-band" id="connect">
             <div class="wrap connect">
                 <div>
-                    <h2>Connect with me</h2>
-                    <p>Find me on LinkedIn, download my resume, or watch me solve SQL questions live on YouTube.</p>
+                    <h2>Let&rsquo;s connect</h2>
+                    <p>I&rsquo;m interested in Fraud Strategy, Risk Analytics and Decision Science roles where I can lead analysts and stay close to the data.</p>
+                    <p class="connect-where">Based in Bengaluru, India</p>
                 </div>
-                <div class="actions">
-                    <a class="btn" href="https://www.linkedin.com/in/dhruv-sharmaokstate" target="_blank" rel="noopener noreferrer">Visit my LinkedIn profile</a>
-                    <a class="btn btn-ghost" href="Dhruv_Sharma_Resume.pdf" download>Download my resume (PDF)</a>
-                    <a class="btn btn-ghost" href="https://www.youtube.com/@thatdatanerd" target="_blank" rel="noopener noreferrer">YouTube: That Data Nerd</a>
+                <div class="connect-actions">
+                    <div class="actions">
+                        <a class="btn" href="https://www.linkedin.com/in/dhruv-sharmaokstate" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a class="btn" href="Dhruv_Sharma_Resume.pdf">Download r&eacute;sum&eacute; (PDF)</a>
+                    </div>
+                    <p class="connect-more">Also on YouTube: <a href="https://www.youtube.com/@thatdatanerd" target="_blank" rel="noopener noreferrer">That Data Nerd</a>, where I solve SQL questions live.</p>
                 </div>
             </div>
         </section>
@@ -286,7 +359,7 @@
 
         <footer class="site-footer">
             <div class="wrap">
-                <span>Built by hand with HTML and CSS while learning to code.</span>
+                <span>Built by Dhruv Sharma &middot; <a href="index.html#about">How I built this site</a></span>
                 <span>&copy; Dhruv Sharma</span>
             </div>
         </footer>

@@ -26,8 +26,8 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
-        <link rel="stylesheet" href="style.css?v=2026-12-30b">
-        <script src="site.js?v=2026-12-22" defer></script>
+        <link rel="stylesheet" href="style.css?v=2026-12-31">
+        <script src="site.js?v=2026-12-31" defer></script>
     </head>
     <body>
         <a class="skip-link" href="#main">Skip to content</a>
@@ -39,10 +39,17 @@
             </a>
             <nav aria-label="Main">
                 <a href="projects.html" aria-current="page">Projects</a>
-                <a href="lessons.html">Learning Log</a>
-                <a href="guides.html">Guides</a>
-                <a href="practice.html">Practice</a>
-                <a href="glossary.html">Glossary</a>
+                <a href="index.html#leadership">Leadership</a>
+                <a href="index.html#experience">Experience</a>
+                <details class="nav-menu">
+                    <summary>Learning Hub</summary>
+                    <div class="nav-menu-panel">
+                        <a href="lessons.html">Learning Log</a>
+                        <a href="guides.html">Guides</a>
+                        <a href="practice.html">Practice</a>
+                        <a href="glossary.html">Glossary</a>
+                    </div>
+                </details>
                 <a href="index.html#connect">Connect</a>
             </nav>
         </header>
@@ -246,7 +253,7 @@ rule = (fraud_data["amt"] &gt;= 300) &amp; (fraud_data["gap_ratio"] &lt; 0.1)</c
 
         <footer class="site-footer">
             <div class="wrap">
-                <span>Built by hand with HTML and CSS while learning to code.</span>
+                <span>Built by Dhruv Sharma &middot; <a href="index.html#about">How I built this site</a></span>
                 <span>&copy; Dhruv Sharma</span>
             </div>
         </footer>

@@ -1,7 +1,7 @@
 # Dhruv Sharma: fraud strategy portfolio
 
-My portfolio site. I'm a fraud strategy leader (9+ years in fraud across banking,
-fintech and retail, including JPMorgan Chase and Navan) learning Python, Pandas, NumPy and Matplotlib
+My portfolio site. I'm a fraud strategy leader (banking, fintech and retail,
+including JPMorgan Chase and Navan) learning Python, Pandas, NumPy and Matplotlib
 in public. The site holds my fraud case studies, my Pandas, NumPy and Matplotlib guides, my
 SQL-to-Pandas practice and my learning log.
 
