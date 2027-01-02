@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Project 12: Is Today a Fraud Spike? | Dhruv Sharma</title>
+        <meta name="description" content="Case study: why a textbook Poisson alarm on daily fraud counts fires one day in nine, and how alarming on newly compromised cards instead catches breaches sooner with fewer false alarms, on 555,719 simulated card transactions.">
+        <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/project12.html">
+
+        <meta property="og:type" content="article">
+        <meta property="og:site_name" content="Dhruv Sharma">
+        <meta property="og:title" content="Project 12: Is Today a Fraud Spike? | Dhruv Sharma">
+        <meta property="og:description" content="Case study: why a textbook Poisson alarm on daily fraud counts fires one day in nine, and how alarming on newly compromised cards instead catches breaches sooner with fewer false alarms, on 555,719 simulated card transactions.">
+        <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/project12.html">
+        <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Project 12: Is Today a Fraud Spike? | Dhruv Sharma">
+        <meta name="twitter:description" content="Case study: why a textbook Poisson alarm on daily fraud counts fires one day in nine, and how alarming on newly compromised cards instead catches breaches sooner with fewer false alarms, on 555,719 simulated card transactions.">
+        <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+
+        <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="style.css?v=2026-12-31">
+        <script src="site.js?v=2026-12-31" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-nav">
+            <a class="brand" href="index.html">
+                <svg class="brand-mark" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><rect x="4" y="0" width="7" height="6" rx="1.5"/><rect x="15" y="0" width="7" height="6" rx="1.5"/><rect x="0" y="4" width="26" height="18" rx="3"/></svg>
+                Dhruv Sharma
+            </a>
+            <nav aria-label="Main">
+                <a href="projects.html" aria-current="page">Projects</a>
+                <a href="fraudlab.html">Fraud Lab</a>
+                <a href="index.html#leadership">Leadership</a>
+                <a href="index.html#experience">Experience</a>
+                <details class="nav-menu">
+                    <summary>Learning Hub</summary>
+                    <div class="nav-menu-panel">
+                        <a href="lessons.html">Learning Log</a>
+                        <a href="guides.html">Guides</a>
+                        <a href="practice.html">Practice</a>
+                        <a href="glossary.html">Glossary</a>
+                    </div>
+                </details>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <main id="main">
+        <section class="band page-head page-head-wide">
+            <div class="wrap studs">
+                <span class="card-label">Case study &middot; Project 12</span>
+                <h1>Project 12: Is Today a Fraud Spike?</h1>
+                <p class="tagline">Why the textbook daily alarm cries wolf, and what to count instead</p>
+            </div>
+        </section>
+
+        <div class="read read-wide">
+        <div class="case-layout">
+
+        <aside class="glance" aria-labelledby="glance-title">
+            <h2 id="glance-title">At a glance</h2>
+            <dl>
+                <div><dt>Question</dt><dd>What should a daily fraud alarm count, and where should its line be, so it stays quiet on normal days and still catches a breach?</dd></div>
+                <div><dt>Data</dt><dd>555,719 simulated card transactions with 2,145 frauds on 218 compromised cards, over 185 days</dd></div>
+                <div><dt>Method</dt><dd>Poisson and negative binomial thresholds, a variance-to-mean check, and 3,000 simulated breaches per size to measure how often each alarm catches one</dd></div>
+                <div><dt>Decision</dt><dd>Alarm on newly compromised cards, not on the raw fraud count: fewer false alarms, and about twice as likely to catch a 4-card breach</dd></div>
+                <div><dt>Tools</dt><dd class="chips"><span class="chip">Python</span><span class="chip">SciPy</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Matplotlib</span></dd></div>
+            </dl>
+        </aside>
+
+        <div class="case-body">
+
+        <div class="stats">
+            <div class="stat stat-hot brick-red">
+                <span class="stat-value">21</span>
+                <span class="stat-label">days the textbook alarm fired, where about 2 were expected</span>
+            </div>
+            <div class="stat brick-yellow">
+                <span class="stat-value">10</span>
+                <span class="stat-label">frauds from a typical compromised card, all within 2 days</span>
+            </div>
+            <div class="stat brick-blue">
+                <span class="stat-value">73%</span>
+                <span class="stat-label">of 4-card breaches caught within 2 days by the new-card alarm, against 38% for the fraud-count alarm</span>
+            </div>
+        </div>
+
+        <section aria-labelledby="step-1">
+            <span class="step-label">Step 1</span>
+            <h2 id="step-1">The clue: the problem</h2>
+            <p>
+                A fraud team wants a daily alarm: tell me when today&rsquo;s fraud count is unusually high, so a breach or a new
+                attack is caught in a day or two, not at month-end. The alarm has two jobs that pull against each other. It
+                should stay quiet on normal days, about 1 day in 100, or the team learns to ignore it. And it should fire when
+                something real happens.
+            </p>
+            <p>
+                The textbook answer for &ldquo;is this count unusual?&rdquo; is the Poisson distribution, from my
+                <a href="stats.html#distributions">Statistics guide</a>. My <a href="lessons.html#matplotlib">Matplotlib
+                lesson</a> had already shown fraud arriving in waves, so I expected trouble.
+            </p>
+        </section>
+
+        <section aria-labelledby="step-2">
+            <span class="step-label">Step 2</span>
+            <h2 id="step-2">The pieces: the data</h2>
+            <p>
+                The saved table from <a href="project8.html">Project 8</a>, counted per calendar day: 2,145 frauds on 218
+                compromised cards, an average of 11.59 a day. The busiest day, 4 October, had 40.
+            </p>
+            <div class="callout">
+                <strong>Assumptions:</strong> the alarm knows at the end of each day which transactions were fraud. In real
+                life fraud is confirmed late, so a live version would count confirmed or high-score alerts. And the file&rsquo;s
+                fraud labels stop on 22 December, so I counted 185 days, to the last day with fraud: the 9 empty days after it
+                are the end of the simulation, not quiet days.
+            </div>
+        </section>
+
+        <section aria-labelledby="step-3">
+            <span class="step-label">Step 3</span>
+            <h2 id="step-3">Assembly: the method</h2>
+            <p>
+                A Poisson count has one number, its average, and its variance equals that average. So the first check is
+                cheap: compare the two. Then each alarm gets a line at its 99th percentile, the count only 1 quiet day in 100
+                should go above.
+            </p>
+<pre><code>daily = fraud.groupby("day").size().reindex(days, fill_value=0)
+daily.mean(), daily.var()                              # 11.59 and 65.58
+
+line_pois = stats.poisson.ppf(0.99, daily.mean())      # 20: the textbook line
+
+r = mean ** 2 / (var - mean)                           # negative binomial: a Poisson
+line_nb = stats.nbinom.ppf(0.99, r, r / (r + mean))    # with extra spread -> 37
+
+new = first_fraud_day.value_counts().reindex(days, fill_value=0)
+line_new = stats.poisson.ppf(0.99, new.mean())         # 4 new compromised cards</code></pre>
+            <p>
+                To see which alarm catches a real spike, I simulated breaches: on a random day, add 1 to 6 extra compromised
+                cards, each copying a real card&rsquo;s two-day burst, and check whether the alarm fires that day or the next.
+                3,000 breaches for each size.
+            </p>
+        </section>
+
+        <section aria-labelledby="step-4">
+            <span class="step-label">Step 4</span>
+            <h2 id="step-4">The picture: results and findings</h2>
+            <p>
+                <strong>The textbook alarm cries wolf.</strong> The variance is 5.7 times the mean. A Poisson line at 20
+                frauds should fire on about 2 of 185 days; it fired on 21, one day in nine.
+            </p>
+            <figure>
+                <img src="project12_timeline.png" width="1977" height="899" loading="lazy" alt="Bar chart of daily fraud counts from 21 June to 22 December 2020. A red dashed line at 20 frauds marks the textbook Poisson alarm; 21 bars above it are red, spread across every month. A dark dashed line at 37 marks the calibrated alarm, which only 4 days cross, the highest being 40 on 4 October.">
+                <figcaption><strong>One day in nine.</strong> A line built for independent events fires every week or so, because fraud doesn&rsquo;t arrive independently.</figcaption>
+            </figure>
+            <ul>
+                <li><strong>Adjusting for traffic made it worse.</strong> Scaling the expected count by each day&rsquo;s
+                    transactions fired on 36 days. In this data fraud barely moves with volume (r = 0.06).</li>
+                <li><strong>The reason is bursts.</strong> Each compromised card makes a median of 10 frauds, about 5 on its
+                    first day and 5 on its second, then stops. One card moves a day&rsquo;s count by 5, and today&rsquo;s
+                    count predicts tomorrow&rsquo;s (r = 0.37).</li>
+            </ul>
+            <figure>
+                <img src="project12_fit.png" width="2178" height="859" loading="lazy" alt="Two charts. Left: a histogram of frauds per day, spread from 0 to 40, with the Poisson curve for an average of 11.6 drawn as a narrow peak between 5 and 20 that misses both tails. Right: days by number of newly compromised cards, 0 to 4, with bars of 51, 74, 43, 10 and 7 days, and Poisson points close to each bar.">
+                <figcaption><strong>Count the independent thing.</strong> Frauds per day are far too spread out for a Poisson. New compromised cards per day fit it almost exactly.</figcaption>
+            </figure>
+            <p>
+                The cards themselves are compromised independently: 1.18 a day on average, a variance of 1.04, and no
+                day-to-day pattern. So I built two honest alarms, each with a 99% line, and set them against the simulated
+                breaches.
+            </p>
+            <div class="table-wrap"><table>
+                <thead>
+                    <tr>
+                        <th scope="col">Alarm</th>
+                        <th scope="col">Fires when</th>
+                        <th scope="col">Quiet days it fired on</th>
+                        <th scope="col">3-card breach caught</th>
+                        <th scope="col">4-card breach caught</th>
+                        <th scope="col">5-card breach caught</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Fraud count, calibrated</td><td>More than 37 frauds</td><td>4 of 185 (2.2%)</td><td>19%</td><td>38%</td><td>62%</td></tr>
+                    <tr class="highlight"><td>New compromised cards</td><td>More than 4 new cards</td><td>0 of 185</td><td>33%</td><td>73%</td><td>100%</td></tr>
+                </tbody>
+            </table></div>
+            <figure>
+                <img src="project12_power.png" width="1777" height="899" loading="lazy" alt="Line chart of the share of simulated breaches caught within 2 days, for breaches of 1 to 6 extra compromised cards. Both alarms catch under 10% of 1- and 2-card breaches. From 3 cards the new-card alarm pulls ahead: 33% against 19% at 3 cards, 73% against 38% at 4, and 100% against 62% at 5.">
+                <figcaption><strong>Fewer false alarms, and more breaches caught.</strong> The new-card alarm wins from 3 extra cards up.</figcaption>
+            </figure>
+            <ul>
+                <li><strong>Neither alarm sees a 1- or 2-card breach.</strong> A day with 2 or 3 new cards is normal luck
+                    here. Small breaches need a different tool, such as rules at the merchant or card level.</li>
+                <li><strong>The textbook alarm &ldquo;catches&rdquo; more</strong> only because it is always ringing: it
+                    flagged 43% of 1-card breaches, about what firing on one day in nine gives anyway.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="step-5">
+            <span class="step-label">Step 5</span>
+            <h2 id="step-5">Why it matters: business impact</h2>
+            <ul>
+                <li><strong>Don&rsquo;t alarm on the raw fraud count with a Poisson line.</strong> It fires every week or so,
+                    the team stops trusting it, and the one real spike gets ignored with the rest.</li>
+                <li><strong>Count what arrives independently.</strong> Newly compromised cards, not fraud transactions. It
+                    raised no false alarms in 185 days and caught a 4-card breach about twice as often as the calibrated
+                    fraud-count alarm.</li>
+                <li><strong>Check variance against the mean before trusting any count model.</strong> It takes one line, and
+                    here it showed the textbook line would fire about ten times too often.</li>
+            </ul>
+            <div class="callout">
+                <strong>Cautions:</strong> the data is simulated, and it gives every card a burst of exactly two days, which is
+                cleaner than real life. The breaches are simulated too, by copying real cards&rsquo; bursts onto random days.
+                And a live alarm only learns of a fraud once it is confirmed or alerted, so its counts would arrive later and
+                noisier than these.
+            </div>
+        </section>
+
+        <section aria-labelledby="next-build">
+            <span class="step-label">Next build</span>
+            <h2 id="next-build">What I&rsquo;d do next</h2>
+            <ul>
+                <li>Rebuild the new-card alarm on what a team sees live: cards with a high-score alert that day, rather than
+                    confirmed fraud.</li>
+                <li>Track the count over a rolling few days, not one day, so a slow-building breach adds up instead of hiding
+                    under the daily line.</li>
+                <li>Use the same card-level thinking in A/B testing: test rules by card, not by transaction, because a
+                    card&rsquo;s frauds aren&rsquo;t independent.</li>
+            </ul>
+            <p class="feedback-note">Spotted something I missed, or would have built this alarm differently? <a href="https://www.linkedin.com/in/dhruv-sharmaokstate" target="_blank" rel="noopener noreferrer">Tell me on LinkedIn</a>.</p>
+        </section>
+
+        </div>
+        </div>
+        </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built by Dhruv Sharma &middot; <a href="index.html#about">How I built this site</a></span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
+    </body>
+</html>

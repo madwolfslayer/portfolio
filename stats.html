@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Statistics for Fraud Analysts | Dhruv Sharma</title>
+        <meta name="description" content="A statistics guide for fraud analysts: medians and quantile cutoffs, outlier fences and skew, Seaborn, correlation, binomial and Poisson counts, confidence intervals for rare events and hypothesis tests, each worked in Python on 555,719 simulated card transactions.">
+        <link rel="canonical" href="https://madwolfslayer.github.io/portfolio/stats.html">
+
+        <meta property="og:type" content="article">
+        <meta property="og:site_name" content="Dhruv Sharma">
+        <meta property="og:title" content="Statistics for Fraud Analysts | Dhruv Sharma">
+        <meta property="og:description" content="A statistics guide for fraud analysts: medians and quantile cutoffs, outlier fences and skew, Seaborn, correlation, binomial and Poisson counts, confidence intervals for rare events and hypothesis tests, each worked in Python on 555,719 simulated card transactions.">
+        <meta property="og:url" content="https://madwolfslayer.github.io/portfolio/stats.html">
+        <meta property="og:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Night has 23% of the transactions but 84% of the fraud, from 555,719 simulated card transactions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Statistics for Fraud Analysts | Dhruv Sharma">
+        <meta name="twitter:description" content="A statistics guide for fraud analysts: medians and quantile cutoffs, outlier fences and skew, Seaborn, correlation, binomial and Poisson counts, confidence intervals for rare events and hypothesis tests, each worked in Python on 555,719 simulated card transactions.">
+        <meta name="twitter:image" content="https://madwolfslayer.github.io/portfolio/og-image.png">
+
+        <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20x='7'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='18'%20y='5'%20width='7'%20height='6'%20rx='1.5'%20fill='%23b3362c'/%3E%3Crect%20x='2'%20y='9'%20width='28'%20height='18'%20rx='3'%20fill='%23b3362c'/%3E%3C/svg%3E">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+        <link rel="stylesheet" href="style.css?v=2026-12-31">
+        <script src="site.js?v=2026-12-31" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-nav">
+            <a class="brand" href="index.html">
+                <svg class="brand-mark" viewBox="0 0 26 22" aria-hidden="true" focusable="false"><rect x="4" y="0" width="7" height="6" rx="1.5"/><rect x="15" y="0" width="7" height="6" rx="1.5"/><rect x="0" y="4" width="26" height="18" rx="3"/></svg>
+                Dhruv Sharma
+            </a>
+            <nav aria-label="Main">
+                <a href="projects.html">Projects</a>
+                <a href="fraudlab.html">Fraud Lab</a>
+                <a href="index.html#leadership">Leadership</a>
+                <a href="index.html#experience">Experience</a>
+                <details class="nav-menu is-current">
+                    <summary>Learning Hub</summary>
+                    <div class="nav-menu-panel">
+                        <a href="lessons.html">Learning Log</a>
+                        <a href="guides.html" aria-current="page">Guides</a>
+                        <a href="practice.html">Practice</a>
+                        <a href="glossary.html">Glossary</a>
+                    </div>
+                </details>
+                <a href="index.html#connect">Connect</a>
+            </nav>
+        </header>
+
+        <main id="main">
+        <section class="band page-head">
+            <div class="wrap studs">
+                <a class="back-link" href="guides.html">&larr; All guides</a>
+                <h1>Statistics for Fraud Analysts</h1>
+                <p class="hero-sub">After the <a href="math.html">Math guide</a>, the statistics that fraud decisions rest on: describing skewed money honestly, seeing the shape with Seaborn, counts and their distributions, confidence intervals for rare events, and my first hypothesis tests. Each idea is worked in Python on the same public, simulated dataset of 555,719 card transactions. This is the ground A/B testing is built on.</p>
+            </div>
+        </section>
+
+        <div class="read">
+
+        <ol class="toc">
+            <li><a href="#centre">Median and quantiles: a cutoff with a known cost</a></li>
+            <li><a href="#outliers">Outlier fences and skew: &ldquo;unusual&rdquo; isn&rsquo;t &ldquo;fraud&rdquo;</a></li>
+            <li><a href="#seaborn">Seaborn: seeing the shape of fraud</a></li>
+            <li><a href="#correlation">Correlation: why a small r can hide a big signal</a></li>
+            <li><a href="#distributions">Binomial and Poisson: is today&rsquo;s count unusual?</a></li>
+            <li><a href="#confidence">Confidence intervals that work for rare events</a></li>
+            <li><a href="#testing">Hypothesis tests: could it be luck?</a></li>
+        </ol>
+
+        <!-- ================= CENTRE ================= -->
+        <article class="lesson" id="centre">
+            <span class="card-label">Stats &middot; Centre and quantiles</span>
+            <h2>Median and quantiles: a cutoff with a known cost</h2>
+            <p>
+                The mean adds everything up, so one $5,000 purchase drags it. The median is the middle value, and barely
+                moves. A quantile is the value a given share of the data sits below: the 0.99 quantile of good customers&rsquo;
+                spending is a cutoff that only 1% of them ever reach.
+            </p>
+            <span class="code-label">Python</span>
+<pre><code>grp = df.groupby("is_fraud")["amt"].agg(["mean", "median"])
+grp_quantiles = (df.groupby("is_fraud")["amt"]
+                   .quantile([0.25, 0.5, 0.75, 0.9, 0.99]).round(2).unstack())
+
+value = normal["amt"].quantile(0.99)                    # $481.61
+percent = (100 * (fraud["amt"] &gt; value).mean()).round(2)  # 48.58</code></pre>
+            <div class="callout callout-insight">
+                <strong>What the data said:</strong> almost half of all fraud (48.6%) is above a line, $481.61, that only 1%
+                of good transactions cross. That&rsquo;s the point of a quantile cutoff: the business picks the false-alarm
+                rate first (&ldquo;1% of good customers&rdquo;) and the data gives the amount. The mean-to-median ratio, on the
+                other hand, was about 1.4 for both groups, so on its own it couldn&rsquo;t tell their shapes apart.
+            </div>
+        </article>
+
+        <!-- ================= OUTLIERS ================= -->
+        <article class="lesson" id="outliers">
+            <span class="card-label">Stats &middot; IQR and skew</span>
+            <h2>Outlier fences and skew: &ldquo;unusual&rdquo; isn&rsquo;t &ldquo;fraud&rdquo;</h2>
+            <p>
+                The IQR is the width of the middle half of the data (Q3 minus Q1). The textbook outlier rule flags anything
+                above Q3 + 1.5 &times; IQR; it&rsquo;s what a boxplot&rsquo;s whiskers show. Skew puts a number on how lopsided
+                the data is: around 0 is balanced, above 0 is a long tail of big values.
+            </p>
+            <span class="code-label">Python</span>
+<pre><code>normal_q1 = normal["amt"].quantile(0.25)
+normal_q3 = normal["amt"].quantile(0.75)
+normal_upper_fence = normal_q3 + 1.5 * (normal_q3 - normal_q1)   # $192.15
+
+fraud_cnts  = (fraud["amt"] &gt; normal_upper_fence).sum()
+normal_cnts = (normal["amt"] &gt; normal_upper_fence).sum()
+precision = fraud_cnts / (fraud_cnts + normal_cnts)               # 5.74%
+
+normal["amt"].skew()          # 40.20
+fraud["amt"].skew()           # 0.04
+np.log10(df["amt"]).skew()    # -0.46</code></pre>
+            <div class="callout callout-insight">
+                <strong>What the data said:</strong> as a fraud rule, the fence catches 75% of fraud but flags 4.8% of good
+                customers, 26,498 of them, so only 5.7% of its alerts are fraud: about 16 good customers per fraud. The
+                1.5 &times; IQR is a convention for &ldquo;unusual&rdquo;, not a cost anyone chose. And fraud&rsquo;s skew is
+                almost exactly 0, not because it&rsquo;s bell-shaped, but because its clumps of small and large amounts
+                balance out. Skew 0 means balanced, not normal.
+            </div>
+            <div class="callout">
+                <strong>Mistakes I made:</strong> I printed the fence results under labels that still said &ldquo;0.99
+                Quantile&rdquo;, copied from the step before, so the output described the wrong cutoff. And I built a second
+                fence from the fraud rows too. A rule&rsquo;s cutoff has to come from good customers only: the fraud side is
+                what you measure it against.
+            </div>
+        </article>
+
+        <!-- ================= SEABORN ================= -->
+        <article class="lesson" id="seaborn">
+            <span class="card-label">Stats &middot; Seaborn</span>
+            <h2>Seaborn: seeing the shape of fraud</h2>
+            <p>
+                Seaborn sits on top of Matplotlib: you hand it a DataFrame and column names, and it does the grouping, colors
+                and legend. The option that matters here is <code>common_norm=False</code>: it scales each group to its own
+                total, so 2,145 frauds aren&rsquo;t flattened by 553,574 normal rows.
+            </p>
+            <span class="code-label">Python</span>
+<pre><code>fig, ax = plt.subplots(figsize=(9, 5))
+sns.histplot(data=df, x="amt", hue="is_fraud", log_scale=True, bins=60,
+             stat="density", common_norm=False, element="step", ax=ax)
+
+order = fraud.groupby("category")["amt"].median().sort_values().index.tolist()
+sns.boxplot(data=fraud, x="amt", y="category", order=order, log_scale=True, ax=ax)</code></pre>
+            <figure>
+                <img src="stats_amounts.png" width="1778" height="899" loading="lazy" alt="Histogram of transaction amounts on a log scale, each group scaled to its own total. Normal spending forms two humps, around $8 and around $70. Fraud forms three clumps: $5 to $25, $250 to $400, and the biggest at $700 to $1,100, with almost no fraud between $30 and $200.">
+                <figcaption><strong>Three clumps.</strong> Small test charges, a block at $250&ndash;$400 and big hits at $700&ndash;$1,100. Fraud is almost absent from $30&ndash;$200, where most good spending is.</figcaption>
+            </figure>
+            <div class="callout callout-insight">
+                <strong>What the data said:</strong> the boxplots split the categories cleanly. Fraud in travel, gas and
+                health_fitness is small, with medians under $22 that look like card testing. In shopping_net, shopping_pos
+                and misc_net the median fraud is $800&ndash;$1,000. So one amount threshold across every category is the wrong
+                shape for this data.
+            </div>
+        </article>
+
+        <!-- ================= CORRELATION ================= -->
+        <article class="lesson" id="correlation">
+            <span class="card-label">Stats &middot; Correlation</span>
+            <h2>Correlation: why a small r can hide a big signal</h2>
+            <p>
+                Correlation (r) runs from &minus;1 to +1 and measures how well two columns line up in a straight line.
+                Pearson uses the raw values, so a few huge amounts can push it around. Spearman ranks the values first, so the
+                biggest purchase is just &ldquo;rank 1&rdquo;.
+            </p>
+            <span class="code-label">Python</span>
+<pre><code>pair = df[["amt", "spend_24h"]]
+pair.corr().loc["amt", "spend_24h"]                       # Pearson 0.381
+pair.corr(method="spearman").loc["amt", "spend_24h"]      # Spearman 0.292
+
+cols = ["amt", "spend_24h", "is_night", "mins_since_prev", "gap_ratio", "city_pop"]
+df[cols + ["is_fraud"]].corr()["is_fraud"].drop("is_fraud").sort_values(ascending=False)
+# spend_24h 0.275, amt 0.182, is_night 0.089, the rest about 0</code></pre>
+            <div class="callout callout-insight">
+                <strong>What the data said:</strong> night has r = 0.09 with fraud, which sounds like nothing. Yet a night
+                transaction is 17.5 times as likely to be fraud as a day one (<a href="math.html#probability">Math guide</a>).
+                Both are true: fraud is 0.4% of rows, so even at night almost every row is a good one, and no column can line up
+                with fraud row by row. For rule design, compare rates, precision and lift, not r.
+            </div>
+        </article>
+
+        <!-- ================= DISTRIBUTIONS ================= -->
+        <article class="lesson" id="distributions">
+            <span class="card-label">Stats &middot; Distributions</span>
+            <h2>Binomial and Poisson: is today&rsquo;s count unusual?</h2>
+            <p>
+                A binomial counts the yeses in n independent tries: the frauds among 50 alerts from a rule with 10% precision.
+                A Poisson counts rare events in a window, a day or an hour, when they happen independently at a steady rate.
+                A Poisson has one number, the average, and its variance equals that average. That equality is a test in
+                itself.
+            </p>
+            <span class="code-label">Python</span>
+<pre><code>from scipy import stats
+stats.binom.pmf(0, 50, 0.10)     # 0.52%: a day with no fraud in 50 alerts
+stats.binom.sf(9, 50, 0.10)      # 2.45%: 10 or more (sf(k) means MORE than k)
+stats.poisson.ppf(0.99, 3)       # 8: the count only 1 day in 100 should go above
+
+daily.mean(), daily.var()        # frauds per day: 11.59 and 65.58
+new_cards.mean(), new_cards.var()   # newly compromised cards per day: 1.18 and 1.04</code></pre>
+            <div class="callout callout-insight">
+                <strong>What the data said:</strong> frauds per day have a variance almost six times their mean, so they
+                aren&rsquo;t independent events. Newly compromised cards per day pass the test almost exactly. Each card gets
+                compromised on its own, then produces a burst of about 10 frauds over 2 days. That one fact decides how to
+                build a spike alarm: see <a href="project12.html">Project 12</a>.
+            </div>
+            <div class="callout">
+                <strong>What to watch for:</strong> in scipy, <code>sf(k)</code> is &ldquo;more than k&rdquo;, so &ldquo;k or
+                more&rdquo; is <code>sf(k - 1)</code>. And the last 9 days of this file have no fraud because the simulated
+                labels stop on 22 December. Counting them as quiet days would fake extra spread, so the daily counts stop at
+                the last fraud day.
+            </div>
+        </article>
+
+        <!-- ================= CONFIDENCE ================= -->
+        <article class="lesson" id="confidence">
+            <span class="card-label">Stats &middot; Confidence intervals</span>
+            <h2>Confidence intervals that work for rare events</h2>
+            <p>
+                The central limit theorem says the average of a big enough sample is close to a bell curve, whatever the data
+                looks like. That&rsquo;s why a 95%
+                <span class="term-wrap"><a class="term" href="glossary.html#confidence-interval" aria-describedby="tip-ci">confidence interval</a><span class="term-tip" role="tooltip" id="tip-ci">A range built so that it captures the true value 95 times out of 100.</span></span>
+                is so often &ldquo;estimate &plusmn; 1.96 standard errors&rdquo;. For rare events in small samples that
+                shortcut breaks, and the Wilson interval is the fix.
+            </p>
+            <span class="code-label">Python</span>
+<pre><code>means = np.array([rng.choice(amts, 50).mean() for _ in range(5000)])
+means.std(), amts.std() / np.sqrt(50)   # $23.02 vs $22.17; skew still 5.0 at n = 50, 1.6 at n = 500
+
+ci = stats.binomtest(k, n).proportion_ci(method="wilson")   # ci.low, ci.high
+
+# coverage: 2,000 fake samples of 2,000 rows, how often does each 95% interval hold the truth?
+# normal-approx 94.4%, Wilson 95.6%</code></pre>
+            <figure>
+                <img src="stats_category_ci.png" width="1781" height="1059" loading="lazy" alt="Dot chart of fraud rate by merchant category with 95% Wilson intervals. shopping_net 1.21%, misc_net 0.98% and grocery_pos 0.92% sit far to the right of the 0.39% overall line. shopping_pos is just above it, and the other ten, from gas_transport 0.27% down to home 0.13%, sit below it with overlapping intervals.">
+                <figcaption><strong>Where the bars overlap, the order doesn&rsquo;t mean much.</strong> Three categories are clearly riskier; the ranking of the bottom nine is mostly noise.</figcaption>
+            </figure>
+            <div class="callout callout-insight">
+                <strong>What the data said:</strong> amounts are so skewed that the sample mean still isn&rsquo;t bell-shaped at
+                50 transactions; the formula for its spread was right anyway. On a sample of 2,000 rows with 6 frauds, the quick
+                interval ran 0.06% to 0.54% and Wilson 0.14% to 0.65%: Wilson knows a rate can&rsquo;t go below zero, but can
+                easily be much higher. And a pilot rule with 8 frauds in its first 40 alerts (20%) has a Wilson range of 10% to
+                35%, which still includes an old rule&rsquo;s 12%.
+            </div>
+            <div class="callout">
+                <strong>What to watch for:</strong> a 95% interval doesn&rsquo;t mean &ldquo;95% chance the truth is in this
+                range&rdquo;. The truth is fixed; the method catches it in 95% of samples. For fraud rates, use Wilson (or the
+                <a href="numpy.html#random-sampling">bootstrap</a>), not the &plusmn; 1.96 shortcut.
+            </div>
+        </article>
+
+        <!-- ================= TESTING ================= -->
+        <article class="lesson" id="testing">
+            <span class="card-label">Stats &middot; Hypothesis tests</span>
+            <h2>Hypothesis tests: could it be luck?</h2>
+            <p>
+                A test starts from the null hypothesis, &ldquo;there&rsquo;s no real difference&rdquo;, and asks how often luck
+                alone would produce a gap this big. That share is the
+                <span class="term-wrap"><a class="term" href="glossary.html#p-value" aria-describedby="tip-p">p-value</a><span class="term-tip" role="tooltip" id="tip-p">If there were no real difference, how often luck alone would give a result at least this extreme.</span></span>.
+                The permutation test needs no formula: if the labels don&rsquo;t matter, shuffling them shouldn&rsquo;t matter.
+            </p>
+            <span class="code-label">Python</span>
+<pre><code>is_weekend = (df["t"].dt.day_of_week &gt;= 5).to_numpy()
+observed = y[is_weekend].mean() - y[~is_weekend].mean()     # +0.036 points
+
+shuffled = np.empty(2000)
+for i in range(2000):
+    lab = rng.permutation(is_weekend)                       # break any real link
+    shuffled[i] = y[lab].mean() - y[~lab].mean()
+p_perm = (np.abs(shuffled) &gt;= abs(observed)).mean()         # 0.058
+# the two-proportion z-test, the formula version, gives 0.052</code></pre>
+            <div class="callout callout-insight">
+                <strong>What the data said:</strong> weekend fraud runs at 0.412% against 0.376% on weekdays, p = 0.06: it
+                could be luck. And the real evidence is weaker still. Every test assumes independent rows, but one stolen card
+                makes about 10 frauds in two days, so the 2,145 frauds are closer to 218 independent stories. Counted by card,
+                31.7% of compromised cards start on a weekend, against 28.6% of days: nowhere near proof.
+            </div>
+            <div class="callout">
+                <strong>What to watch for:</strong> in 1,000 A/A tests, random 50/50 splits where nothing differs, about 1 in 20
+                came out &ldquo;significant&rdquo; at p &lt; 0.05, just as the threshold promises. Test 20 segments or 20 rule
+                tweaks and one will &ldquo;win&rdquo; by luck, so decide what you&rsquo;re testing before you look. And a big
+                p-value means &ldquo;this data can&rsquo;t tell&rdquo;, not &ldquo;there&rsquo;s no effect&rdquo;.
+            </div>
+        </article>
+
+        <div class="callout">
+            <strong>Next:</strong> A/B testing, in depth: champion/challenger rule tests, how many alerts a test needs
+            (power), when it&rsquo;s safe to stop, and testing by card rather than by transaction.
+        </div>
+        </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap">
+                <span>Built by Dhruv Sharma &middot; <a href="index.html#about">How I built this site</a></span>
+                <span>&copy; Dhruv Sharma</span>
+            </div>
+        </footer>
+    </body>
+</html>

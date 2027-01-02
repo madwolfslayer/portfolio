@@ -31,11 +31,13 @@ link is relative.
 | `project9.html` | Case study: bootstrap ranges around every rule's precision, and which gaps between rules are real |
 | `project10.html` | Case study: the rule scorecard as three charts, with card-level ranges and what the chosen rule misses |
 | `project11.html` | Case study: the seven rules ranked by money after review and false-alarm costs, with the break-even false-alarm cost |
-| `guides.html` | Guides hub: one card per guide (Pandas, NumPy, Matplotlib, Math), linked from the nav |
+| `project12.html` | Case study: a daily fraud spike alarm, why a Poisson line on the fraud count cries wolf, and alarming on newly compromised cards instead |
+| `guides.html` | Guides hub: one card per guide (Pandas, NumPy, Matplotlib, Math, Statistics), linked from the nav |
 | `pandas.html` | Pandas guide: one topic per article, mapped from SQL |
 | `numpy.html` | NumPy guide: arrays, broadcasting, random sampling, sorting and dot products |
 | `matplotlib.html` | Matplotlib guide: figures and axes, bar charts, histograms, time series, styling for the web |
 | `math.html` | Math guide: probability and Bayes, expected value, spread and error bars, logs and odds, gradient descent |
+| `stats.html` | Statistics guide: quantile cutoffs, IQR and skew, Seaborn, correlation, binomial and Poisson, confidence intervals, hypothesis tests |
 | `practice.html` | SQL to Pandas practice questions, plus SQL questions solved live on YouTube |
 | `lessons.html` | Learning log: Python basics through fraud examples |
 | `glossary.html` | Fraud glossary: terms in alphabetical order, with plain-English definitions |
@@ -47,7 +49,9 @@ link is relative.
 | `daily_frauds.png` | Pandas guide chart: frauds per day with a 7-day average, made with Matplotlib from Session 4's daily table |
 | `project10_*.png` | Project 10 charts (trade-off, gaps, misses), made with Matplotlib by `Project 10.py` (kept outside this repo) |
 | `project11_*.png` | Project 11 charts (value vs false-alarm cost, extra vs average alerts), made by `Project 11.py` (kept outside this repo) |
+| `project12_*.png` | Project 12 charts (daily alarm timeline, Poisson fit, breaches caught), made by `Project 12.py` (kept outside this repo) |
 | `mpl_*.png` | Matplotlib guide charts, from my Matplotlib sessions |
+| `stats_*.png` | Statistics guide charts (amount shapes, category rates with Wilson intervals), made from my Stats sessions |
 | `og-image.png` | 1200x630 preview image used when a page is shared on LinkedIn and other sites |
 | `apple-touch-icon.png` | Icon used when the site is saved to a phone's home screen |
 

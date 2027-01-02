@@ -163,7 +163,7 @@
                     <h3>Confidence interval</h3>
                     <p class="term-def">A range that the true value very likely sits in, worked out from a sample. A 95% confidence interval is built so that it captures the true value 95 times out of 100.</p>
                     <p class="term-why"><strong>Why it matters in fraud:</strong> "56.8% precision, likely between 52.5% and 61%" is more honest than "56.8%", and a rule with few alerts has a much wider range than one with many.</p>
-                    <p class="term-used"><strong>Used in:</strong> <a href="project9.html#step-4">Project 9, Step 4</a></p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="project9.html#step-4">Project 9, Step 4</a>, <a href="stats.html#confidence">Statistics guide: confidence intervals</a></p>
                 </article>
             </div>
         </section>
@@ -310,6 +310,14 @@
                     <p class="term-why"><strong>Why it matters in fraud:</strong> details stolen this way feed account takeover and card fraud later, so phishing is often the first step of a bigger attack.</p>
                 </article>
 
+                <article class="term-entry brick-blue" id="poisson-distribution">
+                    <span class="card-label">Measurement</span>
+                    <h3>Poisson distribution</h3>
+                    <p class="term-def">How often each count turns up for rare events in a fixed window, such as a day, when they happen independently at a steady average rate. Its variance equals its average, which is a quick way to check whether it fits.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> fraud transactions come in bursts from each stolen card, so a Poisson line on the daily fraud count fires far too often. Newly compromised cards fit it much better.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="stats.html#distributions">Statistics guide: binomial and Poisson</a>, <a href="project12.html#step-4">Project 12, Step 4</a></p>
+                </article>
+
                 <article class="term-entry brick-yellow" id="pos">
                     <span class="card-label">Payments</span>
                     <h3>POS <span class="term-expand">&ndash; Point of Sale</span></h3>
@@ -332,6 +340,14 @@
                     <p class="term-def">A chart of precision against recall as a rule's or model's threshold moves.</p>
                     <p class="term-why"><strong>Why it matters in fraud:</strong> it shows the trade-off between catching fraud and creating false alerts in one picture, and it suits rare events like fraud better than accuracy does.</p>
                     <p class="term-used"><strong>Used in:</strong> <a href="project1.html#step-4">Project 1, Step 4</a>, <a href="project1.html#next-build">Next build</a></p>
+                </article>
+
+                <article class="term-entry brick-blue" id="p-value">
+                    <span class="card-label">Measurement</span>
+                    <h3>P-value</h3>
+                    <p class="term-def">If there were no real difference, how often luck alone would give a result at least as extreme as the one you saw. Below 0.05 is the usual line for &ldquo;unlikely to be luck&rdquo;. It is not the chance the difference is real, and not its size.</p>
+                    <p class="term-why"><strong>Why it matters in fraud:</strong> test 20 segments or 20 rule tweaks on pure noise and about one will come in under 0.05. Decide what you&rsquo;re testing before you look, and remember that one card&rsquo;s frauds aren&rsquo;t independent rows.</p>
+                    <p class="term-used"><strong>Used in:</strong> <a href="stats.html#testing">Statistics guide: hypothesis tests</a></p>
                 </article>
             </div>
         </section>
